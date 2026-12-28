@@ -1,32 +1,15 @@
-# Skill 02 — `architecture-audit`
+# Skill 02 — `architecture-audit` (v3.0)
 
-- **Estado**: `COMPLETED`
-- **Fuente de instrucciones**: Prompt Maestro v2 + `nyuk-hub-web/estandares/01-codigo.md` (sin `SKILL.md` externo instalado).
-- **Fecha**: 2026-12-28
-
-## Hallazgos
-
-| ID | Gravedad | Hallazgo | Resolución |
-| --- | --- | --- | --- |
-| AR-01 | Alta | `src/lib/site.ts` no validaba URLs ni normalizaba número de WhatsApp desde variables de entorno. | Añadidas funciones puras `normalizeSafeUrl` y `normalizeWhatsAppNumber` con fallback seguro y límite de longitud (600 chars) en `buildWhatsAppUrl`. |
-| AR-02 | Media | Ausencia de `src/app/error.tsx` para recuperación ante errores de runtime. | Creado error boundary editorial con `role="alert"`, código `digest` y acción `Reintentar`. |
-| AR-03 | Media | Envoltorio visual idéntico duplicado entre `/privacidad` y `/terminos`. | Extraído `src/components/LegalPageShell.tsx` (reutilizado en ambas páginas). |
-| AR-04 | Baja | Falta `canonical` explícito en páginas legales. | Añadido `alternates: { canonical: "/privacidad" }` y `"/terminos"`. |
-
-## Archivos modificados / creados
-
-- `src/app/error.tsx` (creado)
-- `src/components/LegalPageShell.tsx` (creado)
-- `src/app/privacidad/page.tsx` (actualizado)
-- `src/app/terminos/page.tsx` (actualizado)
-- `src/lib/site.ts` (endurecido)
-
-## Pruebas ejecutadas
-
-- `npm run lint`: OK (`0` errores / `0` advertencias).
-- `npx tsc --noEmit`: OK (`0` errores).
-- `npm run build`: OK (`9/9` rutas estáticas, compilado en 561ms).
-
-## Pendientes
-
-Mantener sin abstracciones innecesarias. Los tests unitarios de `normalizeSafeUrl` y `normalizeWhatsAppNumber` se añaden en Skill 17 (`testing-engineering`).
+- **Objetivo**: Cerrar la brecha de resiliencia en el segmento raíz (`layout.tsx`) sin añadir capas innecesarias.
+- **Archivos revisados**: `src/app/layout.tsx`, `src/app/error.tsx`, `src/components/LegalPageShell.tsx`, `src/lib/site.ts`.
+- **Hallazgos**: **Media** — existía `error.tsx` (que solo captura errores bajo `layout.tsx`), pero faltaba `src/app/global-error.tsx` con `<html>`/`<body>` propios para fallos en el layout raíz.
+- **Gravedad**: Media.
+- **Cambios realizados**: Creado `src/app/global-error.tsx` con estilos inline editoriales autocontenidos (resiste incluso fallos de carga CSS), `role="alert"`, referencia `digest` y acción `Reintentar`.
+- **Archivos modificados**: `src/app/global-error.tsx` (creado), `engineering/reports/skills/02-architecture-audit.md`, `engineering/SKILL_EXECUTION_TRACKER.md`.
+- **Dependencias añadidas/eliminadas**: Ninguna.
+- **Comandos ejecutados**: `npm run lint`, `npm run typecheck`, `npm run build`.
+- **Resultado de pruebas**: `0` errores/advertencias; `9/9` rutas estáticas prerenderizadas (`1771ms` compilación).
+- **Comparación antes/después**: Antes, un fallo en `layout.tsx` mostraba la pantalla genérica de error de Next.js; ahora muestra una recuperación coherente con la marca `nyuk.hub`.
+- **Pendientes**: Ninguno en arquitectura.
+- **Riesgos**: Ninguno.
+- **Estado final**: `COMPLETED`
