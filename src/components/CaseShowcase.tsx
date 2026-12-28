@@ -8,6 +8,7 @@ import { SITE, buildWhatsAppUrl } from "@/lib/site";
 
 export function CaseShowcase() {
   const [selected, setSelected] = useState<CaseBlueprint | null>(null);
+  const portalRef = useRef<HTMLDivElement | null>(null);
   const dialogRef = useRef<HTMLDivElement | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
   const lastTriggerRef = useRef<HTMLButtonElement | null>(null);
@@ -17,6 +18,22 @@ export function CaseShowcase() {
 
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+
+    // Aísla el fondo con `inert` para que lectores de pantalla y teclado no salgan del modal
+    const siblings = Array.from(document.body.children).filter(
+      (el): el is HTMLElement =>
+        el instanceof HTMLElement && el !== portalRef.current && !el.contains(portalRef.current)
+    );
+    const prevInert = siblings.map((el) => ({
+      el,
+      inert: el.inert,
+      ariaHidden: el.getAttribute("aria-hidden"),
+    }));
+    for (const el of siblings) {
+      el.inert = true;
+      el.setAttribute("aria-hidden", "true");
+    }
+
     closeBtnRef.current?.focus();
 
     const onKeyDown = (e: KeyboardEvent) => {
@@ -49,6 +66,14 @@ export function CaseShowcase() {
     window.addEventListener("keydown", onKeyDown);
     return () => {
       document.body.style.overflow = prevOverflow;
+      for (const item of prevInert) {
+        item.el.inert = item.inert;
+        if (item.ariaHidden === null) {
+          item.el.removeAttribute("aria-hidden");
+        } else {
+          item.el.setAttribute("aria-hidden", item.ariaHidden);
+        }
+      }
       window.removeEventListener("keydown", onKeyDown);
       lastTriggerRef.current?.focus();
     };
@@ -120,6 +145,7 @@ export function CaseShowcase() {
       {selected && typeof document !== "undefined"
         ? createPortal(
             <div
+              ref={portalRef}
               className="fixed inset-0 z-[100] flex items-center justify-center bg-ink/70 p-4 backdrop-blur-xs sm:p-6"
               role="dialog"
               aria-modal="true"
