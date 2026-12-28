@@ -43,7 +43,7 @@ export function normalizeWhatsAppNumber(
 
 const DEFAULT_SITE_URL = "https://nyuk-hub.amplify.app";
 const DEFAULT_WHATSAPP_NUMBER = "51934202560";
-const DEFAULT_CALENDAR_URL = "https://cal.com/nyukhub/sesion-estrategica";
+const DEFAULT_CALENDAR_URL = "https://cal.com/nyukhub/30min";
 
 /**
  * Configuración central de nyuk.hub.
