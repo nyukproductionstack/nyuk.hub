@@ -41,8 +41,8 @@ export function normalizeWhatsAppNumber(
   return fallback;
 }
 
-const DEFAULT_SITE_URL = "https://nyukhub.com";
-const DEFAULT_WHATSAPP_NUMBER = "573000000000";
+const DEFAULT_SITE_URL = "https://nyuk-hub.amplify.app";
+const DEFAULT_WHATSAPP_NUMBER = "51934202560";
 const DEFAULT_CALENDAR_URL = "https://cal.com/nyukhub/sesion-estrategica";
 
 /**
@@ -58,7 +58,7 @@ export const SITE = {
   locale: "es_ES",
   edition: "EDICIÓN 2026",
   location: "LATAM · Remoto Global",
-  email: "hola@nyukhub.com",
+  email: "nyukhub@gmail.com",
   whatsappNumber: normalizeWhatsAppNumber(
     process.env.NEXT_PUBLIC_WHATSAPP_NUMBER,
     DEFAULT_WHATSAPP_NUMBER
@@ -69,7 +69,7 @@ export const SITE = {
   ),
   social: {
     linkedin: "https://linkedin.com/company/nyukhub",
-    github: "https://github.com/nyukhub",
+    github: "https://github.com/nyukproductionstack",
     instagram: "https://instagram.com/nyukhub",
   },
 } as const;

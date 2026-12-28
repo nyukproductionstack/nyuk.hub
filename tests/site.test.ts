@@ -99,7 +99,7 @@ describe("buildWhatsAppUrl", () => {
       "https://wa.me/573001112233?text=Hola%20nyuk.hub%20%26%20equipo"
     );
     const defaultUrl = buildWhatsAppUrl("   ", "bad");
-    assert.match(defaultUrl, /^https:\/\/wa\.me\/573000000000\?text=.+/);
+    assert.match(defaultUrl, /^https:\/\/wa\.me\/51934202560\?text=.+/);
   });
 
   it("recorta mensajes excesivos a 600 puntos de código sin romper emojis (surrogate pairs)", () => {
