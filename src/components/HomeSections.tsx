@@ -14,6 +14,7 @@ import { LogoLoop } from "@/components/fx/LogoLoop";
 import { TextType } from "@/components/fx/TextType";
 import { StickyWords } from "@/components/fx/StickyWords";
 import { ScrollExpand } from "@/components/fx/ScrollExpand";
+import { MagicBento } from "@/components/fx/MagicBento";
 import {
   EditorialReveal,
   EditorialRule,
@@ -118,10 +119,27 @@ export function HomeSections() {
       {/* Enfoque: lista sticky limpia */}
       <StickyWords />
 
-      {/* Degradado Podemos → Casos */}
+      {/* Bento interactivo: cómo entregamos */}
+      <section className="bg-gradient-to-b from-[#280608] via-[#120406] to-[#2e0609] py-14 sm:py-20">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+          <div className="mb-8 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+            <h2 className="font-impact text-[clamp(2.2rem,4.5vw,3.6rem)] uppercase leading-none text-white">
+              {locale === "en" ? "Built end to end." : "Todo conectado."}
+            </h2>
+            <p className="max-w-sm text-sm text-white/65">
+              {locale === "en"
+                ? "Move over each card or click to interact."
+                : "Pasa el cursor o haz clic en cada tarjeta."}
+            </p>
+          </div>
+          <MagicBento />
+        </div>
+      </section>
+
+      {/* Degradado Bento → Casos */}
       <div
         aria-hidden="true"
-        className="h-20 bg-gradient-to-b from-[#280608] via-[#751014] to-[#c11d1f] sm:h-24"
+        className="h-20 bg-gradient-to-b from-[#2e0609] via-[#751014] to-[#c11d1f] sm:h-24"
       />
 
       {/* Casos de estudio */}
