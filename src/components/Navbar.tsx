@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import { Calendar, Menu, MessageCircle, X, ArrowUpRight } from "lucide-react";
 import { BrandMark } from "./BrandMark";
@@ -30,10 +31,30 @@ export function Navbar() {
   useEffect(() => {
     if (!open) return;
 
+    const drawerEl = drawerRef.current;
+    if (!drawerEl) return;
+
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
-    const firstLink = drawerRef.current?.querySelector<HTMLElement>(
+    const siblings = Array.from(document.body.children).filter(
+      (el): el is HTMLElement =>
+        el instanceof HTMLElement &&
+        el !== drawerEl &&
+        !el.contains(drawerEl) &&
+        el.tagName !== "SCRIPT"
+    );
+    const prevInert = siblings.map((el) => ({
+      el,
+      inert: el.inert,
+      ariaHidden: el.getAttribute("aria-hidden"),
+    }));
+    for (const el of siblings) {
+      el.inert = true;
+      el.setAttribute("aria-hidden", "true");
+    }
+
+    const firstLink = drawerEl.querySelector<HTMLElement>(
       "a[href], button:not([disabled])"
     );
     firstLink?.focus();
@@ -76,6 +97,14 @@ export function Navbar() {
     window.addEventListener("keydown", onKeyDown);
     return () => {
       document.body.style.overflow = prevOverflow;
+      for (const item of prevInert) {
+        item.el.inert = item.inert;
+        if (item.ariaHidden === null) {
+          item.el.removeAttribute("aria-hidden");
+        } else {
+          item.el.setAttribute("aria-hidden", item.ariaHidden);
+        }
+      }
       mq.removeEventListener("change", onResize);
       window.removeEventListener("keydown", onKeyDown);
     };
@@ -149,61 +178,81 @@ export function Navbar() {
         className="scroll-progress-bar pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-paper/85"
       />
 
-      {/* Mobile Drawer */}
-      {open ? (
-        <div
-          ref={drawerRef}
-          id="mobile-menu"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Menú de navegación móvil"
-          className="fixed inset-x-0 top-18 bottom-0 z-50 flex flex-col justify-between bg-red-deep px-6 py-8 lg:hidden"
-        >
-          <nav
-            aria-label="Navegación móvil"
-            className="flex flex-col border-t border-line-red"
-          >
-            {NAV_LINKS.map((link, idx) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={() => setOpen(false)}
-                className="flex items-center justify-between border-b border-line-red py-5 text-on-red focus:outline-none focus-visible:ring-2 focus-visible:ring-on-red"
-              >
-                <span className="font-display text-4xl leading-none">
-                  {link.label}
-                </span>
-                <span className="font-mono text-xs text-on-red-muted">
-                  0{idx + 1}
-                </span>
-              </Link>
-            ))}
-          </nav>
+      {/* Mobile Drawer vía Portal (evita recorte por backdrop-blur-md y permite inert en fondo) */}
+      {open && typeof document !== "undefined"
+        ? createPortal(
+            <div
+              ref={drawerRef}
+              id="mobile-menu"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Menú de navegación móvil"
+              className="fixed inset-0 z-[100] flex flex-col overflow-y-auto bg-red-deep lg:hidden"
+            >
+              <div className="mx-auto flex h-18 w-full max-w-7xl shrink-0 items-center justify-between border-b border-line-red px-5 sm:px-8">
+                <BrandMark tone="on-red" />
+                <button
+                  type="button"
+                  onClick={() => {
+                    setOpen(false);
+                    toggleBtnRef.current?.focus();
+                  }}
+                  aria-label="Cerrar menú"
+                  className="inline-flex h-10 w-10 items-center justify-center border border-line-red-strong text-on-red focus:outline-none focus-visible:ring-2 focus-visible:ring-on-red"
+                >
+                  <X className="h-5 w-5" aria-hidden="true" />
+                </button>
+              </div>
 
-          <div className="space-y-3 pt-6">
-            <a
-              href={SITE.calendarUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => setOpen(false)}
-              className="flex w-full items-center justify-between bg-paper px-5 py-4 text-sm font-semibold text-red-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-on-red"
-            >
-              <span>Agendar sesión estratégica</span>
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </a>
-            <a
-              href={buildWhatsAppUrl()}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => setOpen(false)}
-              className="flex w-full items-center justify-between border border-line-red-strong px-5 py-4 text-sm font-medium text-on-red focus:outline-none focus-visible:ring-2 focus-visible:ring-on-red"
-            >
-              <span>Escribir por WhatsApp</span>
-              <MessageCircle className="h-4 w-4" aria-hidden="true" />
-            </a>
-          </div>
-        </div>
-      ) : null}
+              <div className="flex flex-1 flex-col justify-between px-6 py-8">
+                <nav
+                  aria-label="Navegación móvil"
+                  className="flex flex-col border-t border-line-red"
+                >
+                  {NAV_LINKS.map((link, idx) => (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      onClick={() => setOpen(false)}
+                      className="flex items-center justify-between border-b border-line-red py-5 text-on-red focus:outline-none focus-visible:ring-2 focus-visible:ring-on-red"
+                    >
+                      <span className="font-display text-4xl leading-none">
+                        {link.label}
+                      </span>
+                      <span className="font-mono text-xs text-on-red-muted">
+                        0{idx + 1}
+                      </span>
+                    </Link>
+                  ))}
+                </nav>
+
+                <div className="space-y-3 pt-6">
+                  <a
+                    href={SITE.calendarUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setOpen(false)}
+                    className="flex w-full items-center justify-between bg-paper px-5 py-4 text-sm font-semibold text-red-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-on-red"
+                  >
+                    <span>Agendar sesión estratégica</span>
+                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  </a>
+                  <a
+                    href={buildWhatsAppUrl()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setOpen(false)}
+                    className="flex w-full items-center justify-between border border-line-red-strong px-5 py-4 text-sm font-medium text-on-red focus:outline-none focus-visible:ring-2 focus-visible:ring-on-red"
+                  >
+                    <span>Escribir por WhatsApp</span>
+                    <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
+            </div>,
+            document.body
+          )
+        : null}
     </header>
   );
 }
