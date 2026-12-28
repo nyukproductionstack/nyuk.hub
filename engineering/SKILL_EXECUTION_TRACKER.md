@@ -7,7 +7,7 @@ Cada cambio real se commitea localmente y se sincroniza en GitHub (`nyukproducti
 | --- | --- | --- | --- | --- |
 | 01 | web-project-audit | COMPLETED | v3 sincronizado | `engineering/reports/skills/01-web-project-audit.md` |
 | 02 | architecture-audit | COMPLETED | v3 sincronizado | `engineering/reports/skills/02-architecture-audit.md` |
-| 03 | clean-code-refactor | PENDING | — | `engineering/reports/skills/03-clean-code-refactor.md` |
+| 03 | clean-code-refactor | COMPLETED | v3 sincronizado | `engineering/reports/skills/03-clean-code-refactor.md` |
 | 04 | frontend-engineering | PENDING | — | `engineering/reports/skills/04-frontend-engineering.md` |
 | 05 | premium-ux-ui | PENDING | — | `engineering/reports/skills/05-premium-ux-ui.md` |
 | 06 | anti-generic-design | PENDING | — | `engineering/reports/skills/06-anti-generic-design.md` |

@@ -156,7 +156,7 @@ export default function HomePage() {
                   src="/images/editorial-hero.jpg"
                   alt="Composición arquitectónica minimalista en travertino y vidrio esmerilado sobre fondo rojo carmesí"
                   fill
-                  priority
+                  preload
                   fetchPriority="high"
                   sizes="(max-width: 1024px) 100vw, 420px"
                   className="object-cover transition-transform duration-700 hover:scale-[1.03]"
