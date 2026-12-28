@@ -87,30 +87,44 @@ export const metadata: Metadata = {
     apple: "/images/nyuk-hub-logo.png",
   },
   title: {
-    default: `${SITE.name} — ${SITE.tagline}`,
+    default: `${SITE.name} — Software a medida, automatización e IA para empresas`,
     template: `%s | ${SITE.name}`,
   },
-  description: SITE.description,
+  description:
+    "Creamos software a medida, plataformas web, apps móviles y automatizaciones con IA para escalar tu negocio. Agenda una llamada de 30 minutos.",
+  keywords: [
+    "software a medida",
+    "desarrollo web",
+    "automatización con IA",
+    "agencia tecnológica",
+    "apps móviles",
+    "diseño UX/UI",
+    "arquitectura cloud y APIs",
+    "consultoría tecnológica",
+    "nyuk.hub",
+  ],
   openGraph: {
     type: "website",
     locale: SITE.locale,
     url: SITE.url,
     siteName: SITE.name,
-    title: `${SITE.name} — ${SITE.tagline}`,
-    description: SITE.description,
+    title: `${SITE.name} — Software a medida, automatización e IA para empresas`,
+    description:
+      "Creamos software a medida, plataformas web, apps móviles y automatizaciones con IA para escalar tu negocio. Agenda una llamada de 30 minutos.",
     images: [
       {
         url: "/images/editorial-hero.jpg",
         width: 960,
         height: 1280,
-        alt: "nyuk.hub — Agencia de soluciones tecnológicas y desarrollo para empresas",
+        alt: "nyuk.hub — Software a medida, automatización e IA para empresas",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${SITE.name} — ${SITE.tagline}`,
-    description: SITE.description,
+    title: `${SITE.name} — Software a medida, automatización e IA para empresas`,
+    description:
+      "Creamos software a medida, plataformas web, apps móviles y automatizaciones con IA para escalar tu negocio.",
     images: ["/images/editorial-hero.jpg"],
   },
   robots: {

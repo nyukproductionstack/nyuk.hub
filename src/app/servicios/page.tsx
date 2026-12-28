@@ -13,11 +13,26 @@ import { SITE, buildWhatsAppUrl } from "@/lib/site";
 import { serializeJsonLd } from "@/lib/jsonld";
 
 export const metadata: Metadata = {
-  title: "Servicios tecnológicos",
+  title: "Servicios y proyectos tecnológicos",
   description:
-    "Software y web a medida, automatización con IA, cloud y APIs, apps móviles UX/UI y consultoría tecnológica para empresas.",
+    "Desarrollamos software a medida, plataformas web, automatizaciones con IA, apps móviles y arquitectura cloud. Alcance claro, entregas semanales y código propio.",
+  keywords: [
+    "servicios tecnológicos",
+    "software a medida",
+    "automatización con IA",
+    "desarrollo web empresarial",
+    "apps móviles",
+    "arquitectura cloud",
+    "consultoría tecnológica",
+  ],
   alternates: {
     canonical: "/servicios",
+  },
+  openGraph: {
+    title: "Servicios y proyectos tecnológicos | nyuk.hub",
+    description:
+      "Software a medida, automatización con IA, cloud y APIs, apps móviles y consultoría. Alcance claro y entregas cada semana.",
+    url: `${SITE.url}/servicios`,
   },
 };
 
@@ -58,18 +73,47 @@ export default function ServiciosPage() {
       </Link>
 
       <header className="mt-8 border-b border-line-red pb-12">
-        <p className="font-mono text-[0.7rem] uppercase tracking-[0.18em] text-on-red-muted">
-          CATÁLOGO COMPLETO · {SERVICES.length} LÍNEAS DE SOLUCIÓN
+        <p className="font-condensed text-[0.82rem] font-bold uppercase tracking-[0.14em] text-on-red-muted">
+          {SERVICES.length} líneas de servicio · alcance claro y código propio
         </p>
-        <h1 className="font-display mt-4 max-w-4xl text-[clamp(3rem,6.5vw,5.6rem)] leading-[0.95] text-on-red">
-          Soluciones diseñadas para <em className="italic">operar</em>, no solo
-          para impresionar.
+        <h1 className="font-impact mt-4 max-w-4xl text-[clamp(2.8rem,6.2vw,5.2rem)] uppercase leading-[0.98] text-on-red">
+          Tecnología hecha para{" "}
+          <span className="underline decoration-paper/60 decoration-4 underline-offset-8">
+            vender más y operar mejor
+          </span>
+          .
         </h1>
-        <p className="mt-6 max-w-2xl text-base leading-relaxed text-on-red-muted">
-          Cada servicio puede contratarse como un proyecto con alcance cerrado
-          por hitos o integrarse en un acompañamiento continuo junto a tu equipo
-          de dirección y producto.
+        <p className="mt-6 max-w-2xl text-lg font-medium leading-relaxed text-on-red">
+          Elige el área que necesitas resolver hoy. Trabajamos con{" "}
+          <strong className="font-extrabold text-white">
+            entregas semanales
+          </strong>
+          ,{" "}
+          <strong className="font-extrabold text-white">
+            presupuesto definido antes de empezar
+          </strong>{" "}
+          y{" "}
+          <strong className="font-extrabold text-white">
+            comunicación directa
+          </strong>{" "}
+          con el equipo técnico.
         </p>
+
+        <div className="mt-7 flex flex-wrap gap-3">
+          {[
+            "Llamada inicial de 30 min sin costo",
+            "Avances reales cada semana",
+            "100% código y accesos tuyos",
+          ].map((pill) => (
+            <span
+              key={pill}
+              className="inline-flex items-center gap-2 rounded-full bg-paper/15 px-4 py-1.5 text-xs font-bold text-on-red backdrop-blur-xs"
+            >
+              <Check className="h-3.5 w-3.5" strokeWidth={2.5} />
+              <span>{pill}</span>
+            </span>
+          ))}
+        </div>
 
         {/* Índice rápido de salto */}
         <nav
@@ -80,7 +124,7 @@ export default function ServiciosPage() {
             <a
               key={service.id}
               href={`#${service.id}`}
-              className="rounded-full border border-line-red-strong px-4 py-2 font-mono text-[0.68rem] uppercase tracking-[0.12em] text-on-red transition-colors hover:bg-paper hover:text-red-ink"
+              className="rounded-full border border-line-red-strong bg-black/15 px-4 py-2 font-condensed text-[0.78rem] font-bold uppercase tracking-[0.1em] text-on-red transition-colors hover:bg-paper hover:text-red-ink"
             >
               {service.index} · {service.shortTitle}
             </a>
@@ -98,23 +142,26 @@ export default function ServiciosPage() {
             <div className="grid gap-10 lg:grid-cols-12">
               <div className="lg:col-span-5">
                 <div className="flex items-center justify-between gap-4 border-b border-line-paper pb-4">
-                  <span className="font-mono text-xs uppercase tracking-[0.16em] text-red-ink">
-                    {service.index} / 05 — {service.category}
+                  <span className="font-condensed inline-flex items-center gap-2 text-[0.8rem] font-bold uppercase tracking-[0.12em] text-red-ink">
+                    <span className="inline-flex h-6 min-w-6 items-center justify-center rounded bg-red-ink/10 px-1.5 font-mono text-[0.7rem] font-bold">
+                      {service.index}
+                    </span>
+                    <span>{service.category}</span>
                   </span>
                 </div>
 
-                <h2 className="font-display mt-5 text-3xl leading-[1.03] text-ink sm:text-5xl">
+                <h2 className="font-display mt-5 text-3xl leading-[1.08] text-ink sm:text-4xl">
                   {service.title}
                 </h2>
-                <p className="mt-4 text-[0.98rem] leading-relaxed text-ink-muted">
+                <p className="mt-4 text-[1rem] font-medium leading-relaxed text-ink/85">
                   {service.description}
                 </p>
 
-                <div className="mt-6 border-l-2 border-red-ink pl-4">
-                  <p className="font-mono text-[0.66rem] uppercase tracking-[0.16em] text-red-ink">
+                <div className="mt-6 rounded-r-md border-l-4 border-red-ink bg-paper-soft px-4 py-3">
+                  <p className="font-condensed text-[0.74rem] font-bold uppercase tracking-[0.12em] text-red-ink">
                     Ideal para
                   </p>
-                  <p className="mt-1 text-sm leading-relaxed text-ink-muted">
+                  <p className="mt-1 text-sm font-medium leading-relaxed text-ink/85">
                     {service.idealFor}
                   </p>
                 </div>
@@ -123,10 +170,10 @@ export default function ServiciosPage() {
               <div className="flex flex-col justify-between gap-8 lg:col-span-7 lg:pl-6">
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line-paper pb-4">
-                    <span className="font-mono text-[0.7rem] uppercase tracking-[0.16em] text-ink-muted">
-                      Qué incluye habitualmente
+                    <span className="font-condensed text-[0.8rem] font-bold uppercase tracking-[0.12em] text-ink">
+                      Qué te entregamos
                     </span>
-                    <span className="inline-flex items-center gap-1.5 font-mono text-[0.7rem] text-red-ink">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-red-ink/10 px-3 py-1 font-condensed text-[0.74rem] font-bold uppercase tracking-[0.06em] text-red-ink">
                       <Clock className="h-3.5 w-3.5" />
                       {service.timeline}
                     </span>
@@ -136,9 +183,9 @@ export default function ServiciosPage() {
                     {service.deliverables.map((item) => (
                       <li
                         key={item}
-                        className="flex items-start gap-2.5 border border-line-paper bg-paper-soft/70 p-4 text-sm leading-snug text-ink"
+                        className="flex items-start gap-2.5 rounded-md border border-line-paper bg-paper-soft/75 p-4 text-sm font-semibold leading-snug text-ink"
                       >
-                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-red-ink" />
+                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-red-ink" strokeWidth={2.5} />
                         <span>{item}</span>
                       </li>
                     ))}
@@ -148,7 +195,7 @@ export default function ServiciosPage() {
                     {service.stack.map((tech) => (
                       <span
                         key={tech}
-                        className="border border-line-paper-strong bg-paper px-3 py-1 font-mono text-[0.68rem] text-ink-muted"
+                        className="rounded border border-line-paper-strong bg-paper px-3 py-1 font-mono text-[0.7rem] font-medium text-ink"
                       >
                         {tech}
                       </span>

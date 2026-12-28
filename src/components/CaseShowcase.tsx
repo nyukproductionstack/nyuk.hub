@@ -196,40 +196,42 @@ export function CaseShowcase() {
 
       <div>
         <div className="flex items-center justify-between gap-4 border-b border-line-paper pb-4">
-          <span className="font-condensed text-[0.78rem] font-semibold uppercase tracking-[0.12em] text-red-ink">
-            <span className="font-block text-[0.68rem]">{item.index}</span> ·{" "}
-            {item.category}
+          <span className="font-condensed inline-flex items-center gap-1.5 text-[0.78rem] font-bold uppercase tracking-[0.1em] text-red-ink">
+            <span className="inline-flex h-6 min-w-6 items-center justify-center rounded bg-red-ink/10 px-1.5 font-mono text-[0.68rem] font-bold">
+              {item.index}
+            </span>
+            <span>{item.category}</span>
           </span>
-          <span className="font-condensed text-[0.76rem] font-medium uppercase tracking-[0.1em] text-ink-muted">
+          <span className="rounded-full bg-ink/5 px-2.5 py-0.5 font-condensed text-[0.72rem] font-bold uppercase tracking-[0.08em] text-ink/80">
             {item.duration}
           </span>
         </div>
 
-        <p className="mt-6 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-ink-muted">
+        <p className="mt-5 font-condensed text-[0.74rem] font-bold uppercase tracking-[0.12em] text-red-ink">
           {item.sector}
         </p>
-        <h3 className="font-display mt-2 text-3xl leading-[1.08] text-ink transition-colors duration-200 group-hover:text-red-ink sm:text-[2.25rem]">
+        <h3 className="font-display mt-1.5 text-[1.65rem] leading-[1.12] text-ink transition-colors duration-200 group-hover:text-red-ink sm:text-[1.95rem]">
           {item.title}
         </h3>
-        <p className="mt-4 text-sm leading-relaxed text-ink-muted">
+        <p className="mt-3 text-[0.94rem] font-medium leading-relaxed text-ink/80">
           {item.summary}
         </p>
       </div>
 
-      <div className="mt-8 flex items-end justify-between gap-4 pt-4">
+      <div className="mt-7 flex items-end justify-between gap-4 border-t border-line-paper/80 pt-4">
         <div className="flex flex-wrap gap-1.5">
           {item.stack.slice(0, 3).map((tech) => (
             <span
               key={tech}
-              className="border border-line-paper-strong bg-paper px-2 py-0.5 font-mono text-[0.64rem] text-ink-muted transition-colors group-hover:border-red-ink/40"
+              className="rounded border border-line-paper-strong bg-paper px-2 py-0.5 font-mono text-[0.68rem] font-medium text-ink transition-colors group-hover:border-red-ink/40"
             >
               {tech}
             </span>
           ))}
         </div>
-        <span className="inline-flex shrink-0 items-center gap-1.5 font-mono text-[0.7rem] uppercase tracking-[0.12em] text-red-ink transition-transform duration-250 group-hover:translate-x-1">
+        <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-red-ink px-3.5 py-1.5 font-condensed text-[0.76rem] font-bold uppercase tracking-[0.1em] text-paper transition-transform duration-250 group-hover:translate-x-0.5">
           <span>{copy.readBlueprint}</span>
-          <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-250 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          <ArrowUpRight className="h-3.5 w-3.5" />
         </span>
       </div>
     </m.button>

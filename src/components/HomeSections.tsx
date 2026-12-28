@@ -78,12 +78,12 @@ export function HomeSections() {
               </div>
 
               <div className="flex flex-col justify-end lg:col-span-5 lg:items-end lg:text-right">
-                <p className="max-w-sm text-sm leading-relaxed text-ink-muted">
+                <p className="max-w-sm text-[0.98rem] font-semibold leading-relaxed text-ink/85">
                   {copy.services.description}
                 </p>
                 <Link
                   href="/servicios"
-                  className="mt-5 inline-flex items-center gap-2 border-b border-red-ink pb-1 font-mono text-[0.72rem] uppercase tracking-[0.14em] text-red-ink transition-opacity hover:opacity-75"
+                  className="mt-5 inline-flex items-center gap-2 rounded-full bg-red-ink px-5 py-2.5 font-condensed text-[0.8rem] font-bold uppercase tracking-[0.12em] text-paper transition-transform hover:-translate-y-0.5 hover:bg-red-deep"
                 >
                   <span>{copy.services.catalogLink}</span>
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -285,7 +285,7 @@ export function HomeSections() {
           >
             <div className="flex flex-col justify-between p-7 sm:p-10 lg:col-span-7 lg:p-14">
               <div>
-                <p className="font-condensed text-[0.82rem] font-semibold uppercase tracking-[0.14em] text-red-ink">
+                <p className="font-condensed text-[0.82rem] font-bold uppercase tracking-[0.14em] text-red-ink">
                   {copy.contact.eyebrow}
                 </p>
                 <h2 className="font-impact mt-4 text-[clamp(2.4rem,4.8vw,4.1rem)] uppercase leading-[1.03] text-ink">
@@ -304,7 +304,7 @@ export function HomeSections() {
                     />
                   </span>
                 </h2>
-                <p className="mt-5 max-w-lg text-[0.98rem] leading-relaxed text-ink-muted">
+                <p className="mt-5 max-w-lg text-[1.02rem] font-semibold leading-relaxed text-ink/85">
                   {copy.contact.description}
                 </p>
               </div>
