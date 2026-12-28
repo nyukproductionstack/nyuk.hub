@@ -20,7 +20,7 @@ export function FaqAccordion() {
               type="button"
               onClick={() => setOpenId(isOpen ? "" : item.id)}
               aria-expanded={isOpen}
-              aria-controls={panelId}
+              aria-controls={isOpen ? panelId : undefined}
               className="flex w-full items-center justify-between gap-6 py-6 text-left transition-opacity hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-on-red"
             >
               <div className="flex items-baseline gap-5">

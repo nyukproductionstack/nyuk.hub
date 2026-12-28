@@ -1,32 +1,15 @@
-# Skill 04 — `frontend-engineering`
+# Skill 04 — `frontend-engineering` (v3.0)
 
-- **Estado**: `COMPLETED`
-- **Fuente de instrucciones**: Prompt Maestro v2 + `nyuk-hub-web/estandares/04-ux-ui.md` + skill local `react-best-practices` (sin `SKILL.md` externo instalado).
-- **Fecha**: 2026-12-28
-
-## Hallazgos y cambios
-
-| ID | Gravedad | Hallazgo | Resolución |
-| --- | --- | --- | --- |
-| FE-01 | Media | `CopyEmailButton` silenciaba errores de portapapeles y no limpiaba el `setTimeout` al desmontar. | Refactorizado con máquina de estado `"idle" \| "copied" \| "error"`, limpieza con `useRef` + `useEffect`, región `aria-live="polite"` y enlace `mailto:` de respaldo ante error. |
-| FE-02 | Media | Ausencia de estado `loading` para transiciones del App Router. | Creado `src/app/loading.tsx` con esqueleto editorial y `motion-reduce:animate-none`. |
-| FE-03 | Media | Acordeones `FaqAccordion` y `ServicesIndex` sin vínculo completo `aria-controls`/`role="region"`/`aria-labelledby` ni foco visible explícito. | Añadidos `id`, `aria-controls`, `role="region"`, `aria-labelledby` y `focus-visible:ring-2`. |
-| FE-04 | Baja | Sin estado vacío defensivo en `CaseShowcase`. | Añadida guarda de estado vacío antes de renderizar la grilla. |
-
-## Archivos modificados / creados
-
-- `src/app/loading.tsx` (creado)
-- `src/components/CopyEmailButton.tsx` (actualizado)
-- `src/components/FaqAccordion.tsx` (actualizado)
-- `src/components/ServicesIndex.tsx` (actualizado)
-- `src/components/CaseShowcase.tsx` (actualizado)
-
-## Pruebas ejecutadas
-
-- `npm run lint`: OK (`0` errores / `0` advertencias).
-- `npx tsc --noEmit`: OK (`0` errores).
-- `npm run build`: OK (`9/9` rutas estáticas, 562ms).
-
-## Pendientes
-
-Focus-trap/restauración de foco en modal y drawer móvil + skip-link se completan en Skill 16 (`accessibility-audit`).
+- **Objetivo**: Eliminar referencias `aria-controls` colgantes cuando los paneles de acordeón y menú móvil están desmontados.
+- **Archivos revisados**: `src/components/ServicesIndex.tsx`, `src/components/FaqAccordion.tsx`, `src/components/Navbar.tsx`, `src/components/CopyEmailButton.tsx`, `src/app/loading.tsx`.
+- **Hallazgos**: **Baja** — `aria-controls` apuntaba a IDs inexistentes en el DOM mientras los paneles estaban colapsados (detectado en revisión independiente v2).
+- **Gravedad**: Baja.
+- **Cambios realizados**: `aria-controls` ahora solo se emite cuando el panel correspondiente está montado (`isOpen ? panelId : undefined` / `open ? "mobile-menu" : undefined`).
+- **Archivos modificados**: `src/components/ServicesIndex.tsx`, `src/components/FaqAccordion.tsx`, `src/components/Navbar.tsx`, `engineering/reports/skills/04-frontend-engineering.md`, `engineering/SKILL_EXECUTION_TRACKER.md`.
+- **Dependencias añadidas/eliminadas**: Ninguna.
+- **Comandos ejecutados**: `npm run lint`, `npm run typecheck`, `npm run build`.
+- **Resultado de pruebas**: Validación verde (`0` errores/advertencias, `9/9` rutas estáticas).
+- **Comparación antes/después**: Cero referencias ARIA rotas en DOM colapsado sin añadir nodos ocultos.
+- **Pendientes**: Ninguno en frontend.
+- **Riesgos**: Ninguno.
+- **Estado final**: `COMPLETED`

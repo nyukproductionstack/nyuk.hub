@@ -33,7 +33,7 @@ export function ServicesIndex() {
               type="button"
               onClick={() => setActiveId(isOpen ? "" : service.id)}
               aria-expanded={isOpen}
-              aria-controls={`panel-${service.id}`}
+              aria-controls={isOpen ? `panel-${service.id}` : undefined}
               className="grid w-full grid-cols-12 items-center gap-4 px-5 py-7 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-red-ink sm:px-8 sm:py-8 lg:px-12"
             >
               <span className="col-span-2 font-mono text-xs tracking-[0.14em] text-red-ink sm:col-span-1">

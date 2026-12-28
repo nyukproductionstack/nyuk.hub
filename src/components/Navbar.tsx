@@ -133,7 +133,7 @@ export function Navbar() {
           type="button"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
-          aria-controls="mobile-menu"
+          aria-controls={open ? "mobile-menu" : undefined}
           aria-label={open ? "Cerrar menú" : "Abrir menú"}
           className="inline-flex h-10 w-10 items-center justify-center border border-line-red-strong text-on-red focus:outline-none focus-visible:ring-2 focus-visible:ring-on-red md:hidden"
         >
