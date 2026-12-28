@@ -1,0 +1,73 @@
+"use client";
+
+import { useRef } from "react";
+import { m, useScroll, useTransform } from "motion/react";
+import { PROCESS_STAGES } from "@/data/content";
+import { EDITORIAL_EASE, VIEWPORT_ONCE } from "./motion/MotionPrimitives";
+
+export function ProcessTimeline() {
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start 80%", "end 55%"],
+  });
+
+  const lineScaleX = useTransform(scrollYProgress, [0, 1], [0, 1]);
+
+  return (
+    <div ref={containerRef} className="relative mt-10">
+      {/* Línea base + línea de progreso vinculada al scroll (escritorio) */}
+      <div
+        aria-hidden="true"
+        className="relative mb-8 hidden h-px w-full bg-line-red lg:block"
+      >
+        <m.div
+          style={{ scaleX: lineScaleX, transformOrigin: "left center" }}
+          className="h-full w-full bg-on-red"
+        />
+      </div>
+
+      <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        {PROCESS_STAGES.map((stage, idx) => (
+          <m.article
+            key={stage.index}
+            initial={{ opacity: 0, y: 22 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={VIEWPORT_ONCE}
+            transition={{
+              duration: 0.6,
+              delay: idx * 0.08,
+              ease: EDITORIAL_EASE,
+            }}
+            whileHover={{ y: -4 }}
+            className="group relative flex flex-col justify-between border-t border-line-red-strong pt-6 transition-colors duration-300 hover:border-on-red lg:border-t-0 lg:pt-0"
+          >
+            {/* Marcador de nodo sobre la línea en escritorio */}
+            <span
+              aria-hidden="true"
+              className="mb-5 hidden h-2.5 w-2.5 rounded-full border border-on-red bg-red-canvas transition-transform duration-300 group-hover:scale-125 group-hover:bg-on-red lg:inline-block"
+            />
+
+            <div>
+              <div className="flex items-center justify-between font-mono text-[0.68rem] uppercase tracking-[0.16em] text-on-red-muted">
+                <span>FASE {stage.index}</span>
+                <span>{stage.duration}</span>
+              </div>
+              <h3 className="font-display mt-5 text-3xl leading-tight text-on-red">
+                {stage.title}
+              </h3>
+              <p className="mt-3 text-sm leading-relaxed text-on-red-muted">
+                {stage.description}
+              </p>
+            </div>
+
+            <p className="mt-6 flex items-center gap-2 border-t border-line-red pt-3 font-mono text-[0.66rem] uppercase tracking-[0.12em] text-on-red transition-transform duration-300 group-hover:translate-x-1">
+              <span aria-hidden="true">→</span>
+              <span>{stage.output}</span>
+            </p>
+          </m.article>
+        ))}
+      </div>
+    </div>
+  );
+}

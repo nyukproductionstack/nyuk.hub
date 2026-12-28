@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -11,7 +10,6 @@ import {
   FAQS,
   METRICS,
   PRINCIPLES,
-  PROCESS_STAGES,
   SERVICES,
   TECH_STACK,
 } from "@/data/content";
@@ -21,6 +19,15 @@ import { ServicesIndex } from "@/components/ServicesIndex";
 import { CaseShowcase } from "@/components/CaseShowcase";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { CopyEmailButton } from "@/components/CopyEmailButton";
+import { HeroPlateParallax } from "@/components/HeroPlateParallax";
+import { EditorialMarquee } from "@/components/EditorialMarquee";
+import { ProcessTimeline } from "@/components/ProcessTimeline";
+import {
+  EditorialReveal,
+  EditorialRule,
+  EditorialStagger,
+  EditorialStaggerItem,
+} from "@/components/motion/MotionPrimitives";
 
 export const metadata: Metadata = {
   alternates: {
@@ -148,34 +155,22 @@ export default function HomePage() {
             </ul>
           </div>
 
-          {/* Columna de lámina fotográfica */}
-          <div className="animate-rise-delay-1 lg:col-span-5">
-            <figure className="relative overflow-hidden border border-line-red-strong bg-red-deep p-2.5 sm:p-3 lg:ml-auto lg:max-w-[420px]">
-              <div className="relative aspect-[4/4.6] w-full overflow-hidden bg-red-deep">
-                <Image
-                  src="/images/editorial-hero.jpg"
-                  alt="Composición arquitectónica minimalista en travertino y vidrio esmerilado sobre fondo rojo carmesí"
-                  fill
-                  preload
-                  fetchPriority="high"
-                  sizes="(max-width: 1024px) 100vw, 420px"
-                  className="object-cover transition-transform duration-700 hover:scale-[1.03]"
-                />
-              </div>
-              <figcaption className="mt-2.5 flex items-center justify-between gap-4 font-mono text-[0.63rem] uppercase tracking-[0.16em] text-on-red-muted">
-                <span>FIG. 01 — ARQUITECTURA &amp; PRODUCTO</span>
-                <span>01 / 05</span>
-              </figcaption>
-            </figure>
+          {/* Columna de lámina fotográfica (parallax al hacer scroll + inclinación sutil con puntero) */}
+          <div className="lg:col-span-5">
+            <HeroPlateParallax />
           </div>
         </div>
 
         {/* Banda de métricas editoriales */}
-        <div className="animate-rise-delay-2 mt-14 grid grid-cols-2 border-y border-line-red lg:mt-20 lg:grid-cols-4">
+        <EditorialStagger
+          stagger={0.07}
+          delay={0.12}
+          className="mt-14 grid grid-cols-2 border-y border-line-red lg:mt-20 lg:grid-cols-4"
+        >
           {METRICS.map((metric, idx) => (
-            <div
+            <EditorialStaggerItem
               key={metric.label}
-              className={`py-6 sm:py-7 ${
+              className={`group py-6 transition-colors duration-250 hover:bg-red-deep/30 sm:py-7 ${
                 idx % 2 === 1 ? "border-l border-line-red pl-5 sm:pl-8" : "pr-4"
               } ${
                 idx >= 2
@@ -183,23 +178,26 @@ export default function HomePage() {
                   : ""
               }`}
             >
-              <p className="font-display text-4xl leading-none text-on-red sm:text-5xl">
+              <p className="font-display text-4xl leading-none text-on-red tabular-nums transition-transform duration-300 group-hover:translate-x-0.5 sm:text-5xl">
                 {metric.value}
               </p>
               <p className="mt-2 font-mono text-[0.68rem] uppercase tracking-[0.12em] text-on-red-muted">
                 {metric.label}
               </p>
-            </div>
+            </EditorialStaggerItem>
           ))}
-        </div>
+        </EditorialStagger>
       </section>
+
+      {/* Cinta tipográfica editorial continua */}
+      <EditorialMarquee />
 
       {/* ─── 02. SERVICIOS (HOJA EDITORIAL EN PAPEL CREMA) ─── */}
       <section
         id="servicios"
-        className="mx-auto max-w-7xl scroll-mt-24 px-5 py-6 sm:px-8 lg:px-10 lg:py-10"
+        className="mx-auto max-w-7xl scroll-mt-24 px-5 pt-14 pb-6 sm:px-8 lg:px-10 lg:pt-20 lg:pb-10"
       >
-        <div className="editorial-sheet border border-paper/40">
+        <EditorialReveal y={24} className="editorial-sheet border border-paper/40">
           <div className="grid gap-8 px-5 pt-12 pb-10 sm:px-8 lg:grid-cols-12 lg:px-12 lg:pt-16 lg:pb-12">
             <div className="lg:col-span-7">
               <p className="font-mono text-[0.7rem] uppercase tracking-[0.18em] text-red-ink">
@@ -245,7 +243,7 @@ export default function HomePage() {
               <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
           </div>
-        </div>
+        </EditorialReveal>
       </section>
 
       {/* ─── 03. MANIFIESTO / ENFOQUE (LIENZO ROJO) ─── */}
@@ -254,7 +252,7 @@ export default function HomePage() {
         className="mx-auto max-w-7xl scroll-mt-24 px-5 py-20 sm:px-8 lg:px-10 lg:py-28"
       >
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-5">
+          <EditorialReveal className="lg:col-span-5">
             <p className="font-mono text-[0.7rem] uppercase tracking-[0.18em] text-on-red-muted">
               02 / ENFOQUE EDITORIAL
             </p>
@@ -268,28 +266,31 @@ export default function HomePage() {
               claridad en la estrategia, rigor en la ingeniería y diseño que
               eleva la percepción de tu empresa.
             </p>
-          </div>
+          </EditorialReveal>
 
-          <div className="divide-y divide-line-red border-y border-line-red lg:col-span-7">
+          <EditorialStagger
+            stagger={0.09}
+            className="divide-y divide-line-red border-y border-line-red lg:col-span-7"
+          >
             {PRINCIPLES.map((principle) => (
-              <div
+              <EditorialStaggerItem
                 key={principle.index}
-                className="grid gap-3 py-8 sm:grid-cols-12 sm:gap-6"
+                className="group grid gap-3 py-8 transition-colors duration-250 hover:bg-red-deep/25 sm:grid-cols-12 sm:gap-6 sm:px-3"
               >
-                <span className="font-mono text-xs tracking-[0.14em] text-on-red-muted sm:col-span-2">
+                <span className="font-mono text-xs tracking-[0.14em] text-on-red-muted transition-colors group-hover:text-on-red sm:col-span-2">
                   {principle.index} / 03
                 </span>
                 <div className="sm:col-span-10">
-                  <h3 className="font-display text-3xl leading-tight text-on-red sm:text-[2.1rem]">
+                  <h3 className="font-display text-3xl leading-tight text-on-red transition-transform duration-300 group-hover:translate-x-1 sm:text-[2.1rem]">
                     {principle.title}
                   </h3>
                   <p className="mt-2.5 max-w-xl text-sm leading-relaxed text-on-red-muted sm:text-[0.96rem]">
                     {principle.description}
                   </p>
                 </div>
-              </div>
+              </EditorialStaggerItem>
             ))}
-          </div>
+          </EditorialStagger>
         </div>
       </section>
 
@@ -298,7 +299,7 @@ export default function HomePage() {
         id="casos"
         className="mx-auto max-w-7xl scroll-mt-24 px-5 py-4 sm:px-8 lg:px-10"
       >
-        <div className="editorial-sheet border border-paper/40">
+        <EditorialReveal y={24} className="editorial-sheet border border-paper/40">
           <div className="grid gap-6 border-b border-line-paper px-5 py-12 sm:px-8 lg:grid-cols-12 lg:px-12 lg:py-14">
             <div className="lg:col-span-7">
               <p className="font-mono text-[0.7rem] uppercase tracking-[0.18em] text-red-ink">
@@ -312,22 +313,22 @@ export default function HomePage() {
             <div className="flex items-end lg:col-span-5 lg:justify-end">
               <p className="max-w-sm text-sm leading-relaxed text-ink-muted lg:text-right">
                 Ejemplos representativos de las arquitecturas y soluciones que
-                construimos. Haz clic en cualquiera para inspeccionar el reto,
-                el stack y el impacto operativo.
+                construimos. Desliza el carrusel o cambia a cuadrícula para
+                inspeccionar cada blueprint.
               </p>
             </div>
           </div>
 
           <CaseShowcase />
-        </div>
+        </EditorialReveal>
       </section>
 
-      {/* ─── 05. METODOLOGÍA (LIENZO ROJO) ─── */}
+      {/* ─── 05. METODOLOGÍA (LIENZO ROJO + TIMELINE VINCULADO AL SCROLL) ─── */}
       <section
         id="metodo"
         className="mx-auto max-w-7xl scroll-mt-24 px-5 py-20 sm:px-8 lg:px-10 lg:py-28"
       >
-        <div className="flex flex-col justify-between gap-6 border-b border-line-red pb-10 lg:flex-row lg:items-end">
+        <EditorialReveal className="flex flex-col justify-between gap-6 pb-10 lg:flex-row lg:items-end">
           <div>
             <p className="font-mono text-[0.7rem] uppercase tracking-[0.18em] text-on-red-muted">
               04 / CÓMO TRABAJAMOS
@@ -341,37 +342,16 @@ export default function HomePage() {
             Sin procesos eternos ni sorpresas de alcance. Cada etapa cierra con
             un entregable concreto y validado por tu equipo.
           </p>
-        </div>
+        </EditorialReveal>
 
-        <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {PROCESS_STAGES.map((stage) => (
-            <div
-              key={stage.index}
-              className="flex flex-col justify-between border-t border-line-red-strong pt-6"
-            >
-              <div>
-                <div className="flex items-center justify-between font-mono text-[0.68rem] uppercase tracking-[0.16em] text-on-red-muted">
-                  <span>FASE {stage.index}</span>
-                  <span>{stage.duration}</span>
-                </div>
-                <h3 className="font-display mt-5 text-3xl leading-tight text-on-red">
-                  {stage.title}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-on-red-muted">
-                  {stage.description}
-                </p>
-              </div>
-              <p className="mt-6 border-t border-line-red pt-3 font-mono text-[0.66rem] uppercase tracking-[0.12em] text-on-red">
-                → {stage.output}
-              </p>
-            </div>
-          ))}
-        </div>
+        <EditorialRule className="h-px w-full bg-line-red" />
+
+        <ProcessTimeline />
       </section>
 
       {/* ─── 06. STACK TECNOLÓGICO (HOJA EDITORIAL COMPACTA) ─── */}
       <section className="mx-auto max-w-7xl px-5 py-2 sm:px-8 lg:px-10">
-        <div className="editorial-sheet border border-paper/40 px-5 py-12 sm:px-8 lg:px-12 lg:py-16">
+        <EditorialReveal y={22} className="editorial-sheet border border-paper/40 px-5 py-12 sm:px-8 lg:px-12 lg:py-16">
           <div className="flex flex-col justify-between gap-4 border-b border-line-paper pb-8 lg:flex-row lg:items-end">
             <div>
               <p className="font-mono text-[0.7rem] uppercase tracking-[0.18em] text-red-ink">
@@ -388,9 +368,12 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <EditorialStagger
+            stagger={0.07}
+            className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4"
+          >
             {TECH_STACK.map((group) => (
-              <div key={group.group}>
+              <EditorialStaggerItem key={group.group}>
                 <h3 className="font-mono text-[0.7rem] uppercase tracking-[0.16em] text-red-ink">
                   {group.group}
                 </h3>
@@ -398,16 +381,24 @@ export default function HomePage() {
                   {group.items.map((tech) => (
                     <li
                       key={tech}
-                      className="py-2.5 text-sm font-medium text-ink"
+                      className="group flex items-center justify-between py-2.5 text-sm font-medium text-ink transition-colors duration-200 hover:bg-paper-soft/70 hover:text-red-ink"
                     >
-                      {tech}
+                      <span className="transition-transform duration-200 group-hover:translate-x-1.5">
+                        {tech}
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className="font-mono text-[0.65rem] text-red-ink opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100 -translate-x-1"
+                      >
+                        →
+                      </span>
                     </li>
                   ))}
                 </ul>
-              </div>
+              </EditorialStaggerItem>
             ))}
-          </div>
-        </div>
+          </EditorialStagger>
+        </EditorialReveal>
       </section>
 
       {/* ─── 07. PREGUNTAS FRECUENTES (LIENZO ROJO) ─── */}
@@ -416,7 +407,7 @@ export default function HomePage() {
         className="mx-auto max-w-7xl scroll-mt-24 px-5 py-20 sm:px-8 lg:px-10 lg:py-28"
       >
         <div className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-4">
+          <EditorialReveal className="lg:col-span-4">
             <p className="font-mono text-[0.7rem] uppercase tracking-[0.18em] text-on-red-muted">
               06 / PREGUNTAS FRECUENTES
             </p>
@@ -428,7 +419,7 @@ export default function HomePage() {
               cumplimiento o integración, lo revisamos directo en la sesión de
               diagnóstico.
             </p>
-          </div>
+          </EditorialReveal>
 
           <div className="lg:col-span-8">
             <FaqAccordion />
@@ -441,7 +432,7 @@ export default function HomePage() {
         id="contacto"
         className="mx-auto max-w-7xl scroll-mt-24 px-5 pb-20 sm:px-8 lg:px-10 lg:pb-28"
       >
-        <div className="editorial-sheet grid border border-paper/40 lg:grid-cols-12">
+        <EditorialReveal y={26} className="editorial-sheet grid border border-paper/40 lg:grid-cols-12">
           <div className="flex flex-col justify-between p-7 sm:p-10 lg:col-span-7 lg:p-14">
             <div>
               <p className="font-mono text-[0.7rem] uppercase tracking-[0.18em] text-red-ink">
@@ -522,7 +513,7 @@ export default function HomePage() {
               </div>
             </a>
           </div>
-        </div>
+        </EditorialReveal>
       </section>
     </>
   );
