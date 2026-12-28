@@ -15,6 +15,7 @@ import { TextType } from "@/components/fx/TextType";
 import { StickyWords } from "@/components/fx/StickyWords";
 import { ScrollExpand } from "@/components/fx/ScrollExpand";
 import { MagicBento } from "@/components/fx/MagicBento";
+import { DecryptedText } from "@/components/fx/DecryptedText";
 import {
   EditorialReveal,
   EditorialRule,
@@ -124,7 +125,17 @@ export function HomeSections() {
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="mb-8 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
             <h2 className="font-impact text-[clamp(2.2rem,4.5vw,3.6rem)] uppercase leading-none text-white">
-              {locale === "en" ? "Built end to end." : "Todo conectado."}
+              <DecryptedText
+                text={locale === "en" ? "Built end to end." : "Todo conectado."}
+                animateOn="inViewHover"
+                effect="scramble"
+                sequential
+                revealDirection="start"
+                speed={42}
+                maxIterations={8}
+                hoverRadius={90}
+                scrambleColor="#ff2e3a"
+              />
             </h2>
             <p className="max-w-sm text-sm text-white/65">
               {locale === "en"
@@ -280,7 +291,17 @@ export function HomeSections() {
                 <h2 className="font-impact mt-4 text-[clamp(2.4rem,4.8vw,4.1rem)] uppercase leading-[1.03] text-ink">
                   {copy.contact.titleStart}{" "}
                   <span className="font-brush inline-block px-1 text-[1.12em] normal-case text-red-ink">
-                    {copy.contact.titleAccent}
+                    <DecryptedText
+                      text={copy.contact.titleAccent}
+                      animateOn="inViewHover"
+                      effect="scramble"
+                      sequential
+                      revealDirection="start"
+                      speed={45}
+                      maxIterations={8}
+                      hoverRadius={80}
+                      scrambleColor="#ff2e3a"
+                    />
                   </span>
                 </h2>
                 <p className="mt-5 max-w-lg text-[0.98rem] leading-relaxed text-ink-muted">
