@@ -10,11 +10,11 @@ import {
 } from "lucide-react";
 import {
   Calendar,
-  ChatDots,
   CheckCircle,
   ClockCircle,
   ServiceReicon,
 } from "@/components/ui/ReiconMap";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { useLanguage } from "@/lib/i18n";
 import { HOME_COPY, getLocalizedContent } from "@/data/siteCopy";
 import { SITE, buildWhatsAppUrl } from "@/lib/site";
@@ -179,9 +179,9 @@ export function ServicesIndex() {
                           href={buildWhatsAppUrl(service.whatsappPrompt)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 rounded-full border border-ink/25 bg-paper px-5 py-2.5 text-xs font-semibold text-ink transition-colors hover:border-red-ink hover:text-red-ink"
+                          className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-xs font-bold text-white shadow-[0_0_20px_rgba(37,211,102,0.45)] transition-all hover:-translate-y-0.5 hover:bg-[#1ebe5d] hover:shadow-[0_0_28px_rgba(37,211,102,0.7)]"
                         >
-                          <ChatDots size={15} weight="Filled" />
+                          <WhatsAppIcon className="h-4 w-4" />
                           <span>{copy.whatsappBtn}</span>
                           <ArrowUpRight className="h-3.5 w-3.5" />
                         </a>

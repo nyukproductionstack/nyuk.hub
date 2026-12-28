@@ -19,8 +19,8 @@ import {
   Calendar,
   LayoutGrid,
   GalleryHorizontalEnd,
-  MessageCircle,
 } from "lucide-react";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { type CaseBlueprint } from "@/data/content";
 import { useLanguage } from "@/lib/i18n";
 import { HOME_COPY, getLocalizedContent } from "@/data/siteCopy";
@@ -537,9 +537,9 @@ export function CaseShowcase() {
                             )}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 rounded-full border border-ink/25 px-6 py-3 text-xs font-bold text-ink transition-colors hover:border-red-ink hover:text-red-ink"
+                            className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-xs font-bold text-white shadow-[0_0_22px_rgba(37,211,102,0.5)] transition-all hover:-translate-y-0.5 hover:bg-[#1ebe5d] hover:shadow-[0_0_30px_rgba(37,211,102,0.75)]"
                           >
-                            <MessageCircle className="h-3.5 w-3.5" />
+                            <WhatsAppIcon className="h-4 w-4" />
                             <span>{copy.modalWhatsappBtn}</span>
                             <ArrowUpRight className="h-3.5 w-3.5" />
                           </a>

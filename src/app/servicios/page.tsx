@@ -6,12 +6,12 @@ import {
 } from "lucide-react";
 import {
   Calendar,
-  ChatDots,
   CheckCircle,
   ClockCircle,
   Rocket,
   ServiceReicon,
 } from "@/components/ui/ReiconMap";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { SERVICES } from "@/data/content";
 import { SITE, buildWhatsAppUrl } from "@/lib/site";
 import { serializeJsonLd } from "@/lib/jsonld";
@@ -223,9 +223,9 @@ export default function ServiciosPage() {
                     href={buildWhatsAppUrl(service.whatsappPrompt)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full border border-ink/25 px-6 py-3 text-xs font-semibold text-ink transition-colors hover:border-red-ink hover:text-red-ink"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-xs font-bold text-white shadow-[0_0_22px_rgba(37,211,102,0.5)] transition-all hover:-translate-y-0.5 hover:bg-[#1ebe5d] hover:shadow-[0_0_30px_rgba(37,211,102,0.75)]"
                   >
-                    <ChatDots size={16} weight="Filled" />
+                    <WhatsAppIcon className="h-4 w-4" />
                     <span>Cotizar por WhatsApp</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </a>

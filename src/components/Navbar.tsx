@@ -5,7 +5,8 @@ import { createPortal } from "react-dom";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, m } from "motion/react";
-import { ArrowRight, Menu, MessageCircle, X, ArrowUpRight } from "lucide-react";
+import { ArrowRight, Menu, X, ArrowUpRight } from "lucide-react";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { BrandMark } from "./BrandMark";
 import { SITE, buildWhatsAppUrl } from "@/lib/site";
 import { useLanguage } from "@/lib/i18n";
@@ -369,10 +370,10 @@ export function Navbar() {
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={() => setOpen(false)}
-                        className="flex w-full items-center justify-between rounded-full border border-white/25 px-6 py-4 text-sm font-medium text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                        className="flex w-full items-center justify-between rounded-full bg-[#25D366] px-6 py-4 text-sm font-bold text-white shadow-[0_0_24px_rgba(37,211,102,0.55)] transition-colors hover:bg-[#1ebe5d] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5ef295]"
                       >
                         <span>WhatsApp</span>
-                        <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                        <WhatsAppIcon className="h-5 w-5" />
                       </a>
                     </div>
                   </div>

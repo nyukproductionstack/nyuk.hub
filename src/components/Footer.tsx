@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Calendar, Mail, MessageCircle } from "lucide-react";
+import { ArrowUpRight, Calendar, Mail } from "lucide-react";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { SITE, buildWhatsAppUrl } from "@/lib/site";
 import { useLanguage } from "@/lib/i18n";
 import { HOME_COPY, getLocalizedContent } from "@/data/siteCopy";
@@ -49,9 +50,9 @@ export function Footer() {
                 href={buildWhatsAppUrl(HOME_COPY[locale].whatsappFloat.defaultMsg)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-line-red-strong px-5 py-2.5 text-xs font-medium text-on-red transition-colors hover:bg-on-red/10"
+                className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-xs font-bold text-white shadow-[0_0_20px_rgba(37,211,102,0.5)] transition-all hover:-translate-y-0.5 hover:bg-[#1ebe5d] hover:shadow-[0_0_28px_rgba(37,211,102,0.75)]"
               >
-                <MessageCircle className="h-3.5 w-3.5" />
+                <WhatsAppIcon className="h-4 w-4" />
                 <span>WhatsApp</span>
               </a>
             </div>
