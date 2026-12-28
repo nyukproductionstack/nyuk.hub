@@ -17,13 +17,13 @@ Editorial, precisa, sobria y contemporánea. Se aleja del clichés oscuro/neón 
 | --- | --- | --- | --- |
 | `--color-red-canvas` | `#c11d1f` | Lienzo principal de toda la web | Base |
 | `--color-red-deep` | `#961416` | Bandas de cierre, footer y drawer móvil | Base profunda |
-| `--color-red-ink` | `#b21719` | Acento tipográfico y botones primarios sobre papel crema | ~6.2:1 sobre `#faf5ee` |
-| `--color-paper` | `#faf5ee` | Pliegos editoriales, modal y botones primarios sobre rojo | >15:1 con `#171010` |
-| `--color-paper-soft` | `#f2ebe0` | Superficie secundaria en paneles expandidos y hover | >13:1 con `#171010` |
-| `--color-ink` | `#171010` | Tinta primaria sobre papel crema | >15:1 sobre `#faf5ee` |
-| `--color-ink-muted` | `#524240` | Texto secundario sobre papel crema | >7.5:1 sobre `#faf5ee` |
-| `--color-on-red` | `#fffdf8` | Tinta primaria directa sobre lienzo rojo | ~6.0:1 sobre `#c11d1f` |
-| `--color-on-red-muted` | `#fde5df` | Texto secundario directo sobre lienzo rojo | ~4.7:1 sobre `#c11d1f` |
+| `--color-red-ink` | `#b21719` | Acento tipográfico y botones primarios sobre papel crema | `6.39:1` sobre `#faf5ee`, `5.85:1` sobre `#f2ebe0` |
+| `--color-paper` | `#faf5ee` | Pliegos editoriales, modal y botones primarios sobre rojo | `17.32:1` con `#171010` |
+| `--color-paper-soft` | `#f2ebe0` | Superficie secundaria en paneles expandidos y hover | `8.02:1` con `#524240` |
+| `--color-ink` | `#171010` | Tinta primaria sobre papel crema | `17.32:1` sobre `#faf5ee` |
+| `--color-ink-muted` | `#524240` | Texto secundario sobre papel crema | `8.75:1` sobre `#faf5ee`, `8.02:1` sobre `#f2ebe0` |
+| `--color-on-red` | `#fffdf8` | Tinta primaria directa sobre lienzo rojo | `5.97:1` sobre `#c11d1f` |
+| `--color-on-red-muted` | `#fde5df` | Texto secundario directo sobre lienzo rojo | `5.04:1` sobre `#c11d1f`, `7.25:1` sobre `#961416` |
 | `--color-line-red` | `rgba(255, 253, 248, 0.24)` | Separadores finos sobre rojo | Decorativo |
 | `--color-line-red-strong` | `rgba(255, 253, 248, 0.48)` | Contornos de botones y marcos sobre rojo | Estructural |
 | `--color-line-paper` | `rgba(23, 16, 16, 0.14)` | Divisores finos sobre papel crema | Decorativo |
@@ -38,6 +38,7 @@ Editorial, precisa, sobria y contemporánea. Se aleja del clichés oscuro/neón 
 ## Espaciado, superficies y radios
 
 - **Contenedor máximo**: `max-w-7xl` con padding responsive `px-5 sm:px-8 lg:px-10`.
+- **Breakpoint de navegación desktop**: `lg:` (`1024px`) para evitar solapamientos en tablet (`768px`).
 - **Pliego editorial (`.editorial-sheet`)**: fondo `--color-paper`, tinta `--color-ink`, borde recto (`rounded-none`), sombra `--shadow-sheet` (`0 24px 60px -28px rgba(58, 5, 7, 0.55)`).
 - **Botones de acción (CTAs)**: forma píldora (`rounded-full`) para diferenciarlos de los bloques editoriales rectos.
 - **Chips técnicos y marcos de imagen**: bordes rectos con hairline (`border`).

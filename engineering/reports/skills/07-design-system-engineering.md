@@ -1,23 +1,15 @@
-# Skill 07 — `design-system-engineering`
+# Skill 07 — `design-system-engineering` (v3.0)
 
-- **Estado**: `COMPLETED`
-- **Fuente de instrucciones**: Prompt Maestro v2 + `nyuk-hub-web/plantillas/DESIGN.md` + `nyuk-hub-web/estandares/04-ux-ui.md`.
-- **Fecha**: 2026-12-28
-
-## Hallazgos y cambios
-
-| ID | Gravedad | Hallazgo | Resolución |
-| --- | --- | --- | --- |
-| DS-01 | Media | El proyecto no contaba con `DESIGN.md`. | Creado `DESIGN.md` en la raíz con usuario objetivo, personalidad, paleta + contrastes WCAG, tipografía, radios/espaciado, movimiento y restricciones. |
-| DS-02 | Baja | Sombra de `.editorial-sheet` y curva editorial estaban hardcodeadas en `globals.css`. | Promovidas a tokens `--shadow-sheet` y `--ease-editorial` en `@theme inline` y consumidas en las clases correspondientes. |
-
-## Archivos modificados / creados
-
-- `DESIGN.md` (creado)
-- `src/app/globals.css` (actualizado)
-
-## Pruebas ejecutadas
-
-- `npm run lint`: OK.
-- `npx tsc --noEmit`: OK.
-- `npm run build`: OK (`9/9` rutas estáticas, 381ms).
+- **Objetivo**: Alinear `DESIGN.md` con los ratios de contraste WCAG exactos y el breakpoint real `lg:` del navbar.
+- **Archivos revisados**: `DESIGN.md`, `src/app/globals.css`, `src/components/Navbar.tsx`.
+- **Hallazgos**: **Baja** — `DESIGN.md` contenía estimaciones redondeadas (`~4.7:1`, `>15:1`) y no documentaba el breakpoint `lg:` (`1024px`) adoptado en Skill 05.
+- **Gravedad**: Baja.
+- **Cambios realizados**: Actualizados los 7 ratios exactos en `DESIGN.md` (`5.04:1` a `17.32:1`) y documentado el breakpoint de navegación desktop `lg:`.
+- **Archivos modificados**: `DESIGN.md`, `engineering/reports/skills/07-design-system-engineering.md`, `engineering/SKILL_EXECUTION_TRACKER.md`.
+- **Dependencias añadidas/eliminadas**: Ninguna.
+- **Comandos ejecutados**: Verificación documental contra tokens de `globals.css`.
+- **Resultado de pruebas**: Documentación coherente con código y tokens.
+- **Comparación antes/después**: Ratios exactos medidos en lugar de aproximaciones.
+- **Pendientes**: Ninguno.
+- **Riesgos**: Ninguno.
+- **Estado final**: `COMPLETED`
