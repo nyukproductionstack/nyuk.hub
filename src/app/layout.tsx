@@ -9,6 +9,7 @@ import { SITE } from "@/lib/site";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
+import { MotionProvider } from "@/components/motion/MotionProvider";
 
 const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
@@ -84,18 +85,20 @@ export default function RootLayout({
       className={`${instrumentSerif.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
     >
       <body className="min-h-screen bg-red-canvas text-on-red antialiased selection:bg-paper selection:text-red-ink">
-        <a
-          href="#contenido-principal"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[120] focus:rounded-full focus:bg-paper focus:px-5 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-red-ink focus:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-ink"
-        >
-          Saltar al contenido principal
-        </a>
-        <Navbar />
-        <main id="contenido-principal" tabIndex={-1} className="relative z-10 focus:outline-none">
-          {children}
-        </main>
-        <Footer />
-        <WhatsAppFloat />
+        <MotionProvider>
+          <a
+            href="#contenido-principal"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[120] focus:rounded-full focus:bg-paper focus:px-5 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-red-ink focus:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-ink"
+          >
+            Saltar al contenido principal
+          </a>
+          <Navbar />
+          <main id="contenido-principal" tabIndex={-1} className="relative z-10 focus:outline-none">
+            {children}
+          </main>
+          <Footer />
+          <WhatsAppFloat />
+        </MotionProvider>
       </body>
     </html>
   );

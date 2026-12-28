@@ -108,6 +108,21 @@ body::before {
   animation: panel-reveal 0.24s var(--ease-editorial) both;
 }
 
+/* Cinta tipográfica editorial continua en GPU */
+@keyframes editorial-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.editorial-marquee-track {
+  animation: editorial-marquee 30s linear infinite;
+  will-change: transform;
+}
+
 /* Progreso de lectura editorial sin JS (mejora progresiva) */
 @keyframes scroll-progress-scale {
   from {
@@ -134,6 +149,10 @@ body::before {
 @media (prefers-reduced-motion: reduce) {
   .scroll-progress-bar {
     display: none;
+  }
+  .editorial-marquee-track {
+    animation: none;
+    transform: none;
   }
   html {
     scroll-behavior: auto;
