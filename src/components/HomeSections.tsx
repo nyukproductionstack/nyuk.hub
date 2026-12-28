@@ -172,7 +172,7 @@ export function HomeSections() {
       >
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <EditorialReveal y={24} className="editorial-sheet border border-paper/40">
-            <div className="grid gap-6 border-b border-line-paper px-5 py-12 sm:px-8 lg:grid-cols-12 lg:px-12 lg:py-14">
+            <div className="grid gap-6 px-5 py-12 sm:px-8 lg:grid-cols-12 lg:px-12 lg:py-14">
               <div className="lg:col-span-7">
                 <p className="font-condensed inline-flex items-center gap-1.5 text-[0.82rem] font-bold uppercase tracking-[0.14em] text-red-ink">
                   <Briefcase size={15} weight="Filled" />
@@ -187,14 +187,16 @@ export function HomeSections() {
                 </h2>
               </div>
               <div className="flex items-end lg:col-span-5 lg:justify-end">
-                <p className="max-w-sm text-sm leading-relaxed text-ink-muted lg:text-right">
+                <p className="max-w-sm text-[0.95rem] font-medium leading-relaxed text-ink/80 lg:text-right">
                   {copy.cases.description}
                 </p>
               </div>
             </div>
-
-            <CaseShowcase />
           </EditorialReveal>
+        </div>
+
+        <div className="mt-6">
+          <CaseShowcase />
         </div>
       </section>
 
