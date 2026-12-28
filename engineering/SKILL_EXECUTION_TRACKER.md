@@ -19,7 +19,7 @@ Cada cambio real se commitea localmente y se sincroniza en GitHub (`nyukproducti
 | 12 | api-engineering | NOT_APPLICABLE | v3 sincronizado | `engineering/reports/skills/12-api-engineering.md` |
 | 13 | database-engineering | NOT_APPLICABLE | v3 sincronizado | `engineering/reports/skills/13-database-engineering.md` |
 | 14 | web-performance-audit | COMPLETED | v3 sincronizado | `engineering/reports/skills/14-web-performance-audit.md` |
-| 15 | seo-technical-audit | PENDING | — | `engineering/reports/skills/15-seo-technical-audit.md` |
+| 15 | seo-technical-audit | COMPLETED | v3 sincronizado | `engineering/reports/skills/15-seo-technical-audit.md` |
 | 16 | accessibility-audit | PENDING | — | `engineering/reports/skills/16-accessibility-audit.md` |
 | 17 | testing-engineering | PENDING | — | `engineering/reports/skills/17-testing-engineering.md` |
 | 18 | devops-engineering | PENDING | — | `engineering/reports/skills/18-devops-engineering.md` |
