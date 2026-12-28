@@ -196,10 +196,11 @@ export function CaseShowcase() {
 
       <div>
         <div className="flex items-center justify-between gap-4 border-b border-line-paper pb-4">
-          <span className="font-mono text-[0.7rem] uppercase tracking-[0.16em] text-red-ink">
-            {item.index} · {item.category}
+          <span className="font-condensed text-[0.78rem] font-semibold uppercase tracking-[0.12em] text-red-ink">
+            <span className="font-block text-[0.68rem]">{item.index}</span> ·{" "}
+            {item.category}
           </span>
-          <span className="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-ink-muted">
+          <span className="font-condensed text-[0.76rem] font-medium uppercase tracking-[0.1em] text-ink-muted">
             {item.duration}
           </span>
         </div>

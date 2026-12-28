@@ -18,6 +18,11 @@
   --font-serif: var(--font-instrument-serif), Georgia, serif;
   --font-sans: var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --font-hero: var(--font-archivo-black), var(--font-plus-jakarta-sans), sans-serif;
+  --font-impact: var(--font-anton), Impact, sans-serif;
+  --font-condensed: var(--font-oswald), ui-sans-serif, sans-serif;
+  --font-block: var(--font-bungee), Impact, sans-serif;
+  --font-brush: var(--font-sedgwick), cursive;
 
   --shadow-sheet: 0 24px 60px -28px rgba(58, 5, 7, 0.55);
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
@@ -68,6 +73,36 @@ body::before {
   font-weight: 400;
   letter-spacing: -0.02em;
   text-wrap: balance;
+}
+
+.font-hero {
+  font-family: var(--font-hero);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+}
+
+.font-impact {
+  font-family: var(--font-impact);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  text-wrap: balance;
+}
+
+.font-condensed {
+  font-family: var(--font-condensed);
+  letter-spacing: 0.08em;
+}
+
+.font-block {
+  font-family: var(--font-block);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+
+.font-brush {
+  font-family: var(--font-brush);
+  font-weight: 400;
+  letter-spacing: 0.01em;
 }
 
 @keyframes editorial-rise {

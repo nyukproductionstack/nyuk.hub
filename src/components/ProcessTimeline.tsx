@@ -53,13 +53,13 @@ export function ProcessTimeline() {
             />
 
             <div>
-              <div className="flex items-center justify-between font-mono text-[0.68rem] uppercase tracking-[0.16em] text-on-red-muted">
-                <span>
+              <div className="font-condensed flex items-center justify-between text-[0.8rem] font-semibold uppercase tracking-[0.12em] text-on-red-muted">
+                <span className="font-block text-[0.72rem] text-[#ff4a55]">
                   {copy.stagePrefix} {stage.index}
                 </span>
                 <span>{stage.duration}</span>
               </div>
-              <h3 className="font-display mt-5 text-3xl leading-tight text-on-red">
+              <h3 className="font-impact mt-4 text-3xl uppercase leading-tight text-on-red sm:text-[2.1rem]">
                 {stage.title}
               </h3>
               <p className="mt-3 text-sm leading-relaxed text-on-red-muted">

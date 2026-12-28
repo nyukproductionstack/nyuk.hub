@@ -8,7 +8,7 @@ export function EditorialMarquee() {
   const items = MARQUEE_ITEMS[locale];
 
   const track = (
-    <ul className="flex shrink-0 items-center gap-8 pr-8 font-mono text-[0.68rem] uppercase tracking-[0.2em] text-on-red-muted">
+    <ul className="font-condensed flex shrink-0 items-center gap-8 pr-8 text-[0.82rem] font-semibold uppercase tracking-[0.14em] text-on-red">
       {items.map((item) => (
         <li
           key={item}

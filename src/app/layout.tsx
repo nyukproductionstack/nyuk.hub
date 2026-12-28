@@ -4,6 +4,7 @@ import {
   Plus_Jakarta_Sans,
   JetBrains_Mono,
 } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { SITE } from "@/lib/site";
 import { Navbar } from "@/components/Navbar";
@@ -31,6 +32,45 @@ const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   weight: ["400", "500"],
   variable: "--font-jetbrains-mono",
+  display: "swap",
+});
+
+// Fuentes locales OFL (public/fonts/)
+const archivoBlack = localFont({
+  src: "../../public/fonts/archivo-black/archivo-black-regular.woff2",
+  weight: "400",
+  variable: "--font-archivo-black",
+  display: "swap",
+});
+
+const anton = localFont({
+  src: "../../public/fonts/anton/anton-regular.woff2",
+  weight: "400",
+  variable: "--font-anton",
+  display: "swap",
+});
+
+const oswald = localFont({
+  src: [
+    { path: "../../public/fonts/oswald/oswald-500.woff2", weight: "500" },
+    { path: "../../public/fonts/oswald/oswald-600.woff2", weight: "600" },
+    { path: "../../public/fonts/oswald/oswald-700.woff2", weight: "700" },
+  ],
+  variable: "--font-oswald",
+  display: "swap",
+});
+
+const bungee = localFont({
+  src: "../../public/fonts/bungee/bungee-regular.woff2",
+  weight: "400",
+  variable: "--font-bungee",
+  display: "swap",
+});
+
+const sedgwick = localFont({
+  src: "../../public/fonts/sedgwick-ave-display/sedgwick-ave-display-regular.woff2",
+  weight: "400",
+  variable: "--font-sedgwick",
   display: "swap",
 });
 
@@ -83,7 +123,7 @@ export default function RootLayout({
   return (
     <html
       lang="es"
-      className={`${instrumentSerif.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
+      className={`${instrumentSerif.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable} ${archivoBlack.variable} ${anton.variable} ${oswald.variable} ${bungee.variable} ${sedgwick.variable}`}
     >
       <body className="min-h-screen bg-red-canvas text-on-red antialiased selection:bg-paper selection:text-red-ink">
         <LanguageProvider>

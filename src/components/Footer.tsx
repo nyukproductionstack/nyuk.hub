@@ -166,10 +166,10 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Masthead wordmark gigante de cierre editorial */}
+        {/* Masthead wordmark gigante de cierre editorial (Anton OFL) */}
         <div className="border-b border-line-red pt-6 pb-8 sm:pt-8 sm:pb-12">
-          <div className="font-display select-none text-[clamp(4.2rem,17vw,13.5rem)] leading-[0.9] tracking-[-0.04em] text-on-red/95">
-            nyuk<span className="italic">.</span>hub
+          <div className="font-impact select-none text-[clamp(4.2rem,17vw,13.5rem)] uppercase leading-[0.88] tracking-[-0.01em] text-on-red/95">
+            nyuk<span className="font-brush text-[#ff2432]">.</span>hub
           </div>
         </div>
 

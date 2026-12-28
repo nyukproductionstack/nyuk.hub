@@ -38,12 +38,12 @@ export function HeroContent({ textY, textOpacity }: HeroContentProps) {
         </span>
       </m.div>
 
-      {/* Titular monumental sans-serif gruesa */}
+      {/* Titular monumental Archivo Black (reemplazo OFL de Goride Sans) */}
       <m.h1
         initial={{ opacity: 0, y: 18 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, delay: 0.2, ease: EDITORIAL_EASE }}
-        className="mt-6 text-[clamp(2.55rem,5.4vw,4.25rem)] font-extrabold leading-[0.98] tracking-[-0.038em] text-white lg:text-[clamp(2.9rem,4.1vw,4.2rem)]"
+        className="font-hero mt-6 text-[clamp(2.4rem,5.2vw,4.1rem)] leading-[1.01] text-white lg:text-[clamp(2.75rem,3.9vw,4rem)]"
       >
         {topLines.map((line) => (
           <span key={line} className="block">

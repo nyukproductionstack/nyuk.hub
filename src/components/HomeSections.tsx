@@ -42,14 +42,14 @@ export function HomeSections() {
           <EditorialReveal y={24} className="editorial-sheet border border-paper/40">
             <div className="grid gap-8 px-5 pt-12 pb-10 sm:px-8 lg:grid-cols-12 lg:px-12 lg:pt-16 lg:pb-12">
               <div className="lg:col-span-7">
-                <p className="font-mono text-[0.7rem] uppercase tracking-[0.18em] text-red-ink">
+                <p className="font-condensed text-[0.82rem] font-semibold uppercase tracking-[0.14em] text-red-ink">
                   {copy.services.eyebrow}
                 </p>
-                <h2 className="font-display mt-3 text-[clamp(2.5rem,5.2vw,4.5rem)] leading-[0.98] text-ink">
+                <h2 className="font-impact mt-3 text-[clamp(2.3rem,4.7vw,4.1rem)] uppercase leading-[1.02] text-ink">
                   {copy.services.titleStart}{" "}
-                  <em className="italic text-red-ink">
+                  <span className="text-red-ink">
                     {copy.services.titleAccent}
-                  </em>
+                  </span>
                   .
                 </h2>
               </div>
@@ -102,14 +102,14 @@ export function HomeSections() {
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
             <EditorialReveal className="lg:col-span-5">
-              <p className="font-mono text-[0.7rem] uppercase tracking-[0.18em] text-on-red-muted">
+              <p className="font-condensed text-[0.82rem] font-semibold uppercase tracking-[0.14em] text-on-red-muted">
                 {copy.approach.eyebrow}
               </p>
-              <h2 className="font-display mt-4 text-[clamp(2.5rem,4.8vw,4.2rem)] leading-[1.0] text-on-red">
+              <h2 className="font-impact mt-4 text-[clamp(2.3rem,4.4vw,3.9rem)] uppercase leading-[1.04] text-on-red">
                 {copy.approach.titleStart}{" "}
-                <em className="italic text-[#ff3b47]">
+                <span className="font-brush inline-block px-1 text-[1.14em] normal-case text-[#ff3b47]">
                   {copy.approach.titleAccent}
-                </em>{" "}
+                </span>{" "}
                 {copy.approach.titleEnd}
               </h2>
               <p className="mt-6 text-[0.98rem] leading-relaxed text-on-red-muted">
@@ -126,11 +126,11 @@ export function HomeSections() {
                   key={principle.index}
                   className="group grid gap-3 py-8 transition-colors duration-250 hover:bg-white/[0.03] sm:grid-cols-12 sm:gap-6 sm:px-3"
                 >
-                  <span className="font-mono text-xs tracking-[0.14em] text-[#ff4a55] sm:col-span-2">
-                    {principle.index} / 03
+                  <span className="font-block text-xs text-[#ff4a55] sm:col-span-2">
+                    {principle.index}
                   </span>
                   <div className="sm:col-span-10">
-                    <h3 className="font-display text-3xl leading-tight text-on-red transition-transform duration-300 group-hover:translate-x-1 sm:text-[2.1rem]">
+                    <h3 className="font-impact text-2xl uppercase leading-tight text-on-red transition-transform duration-300 group-hover:translate-x-1 sm:text-[2rem]">
                       {principle.title}
                     </h3>
                     <p className="mt-2.5 max-w-xl text-sm leading-relaxed text-on-red-muted sm:text-[0.96rem]">
@@ -159,14 +159,14 @@ export function HomeSections() {
           <EditorialReveal y={24} className="editorial-sheet border border-paper/40">
             <div className="grid gap-6 border-b border-line-paper px-5 py-12 sm:px-8 lg:grid-cols-12 lg:px-12 lg:py-14">
               <div className="lg:col-span-7">
-                <p className="font-mono text-[0.7rem] uppercase tracking-[0.18em] text-red-ink">
+                <p className="font-condensed text-[0.82rem] font-semibold uppercase tracking-[0.14em] text-red-ink">
                   {copy.cases.eyebrow}
                 </p>
-                <h2 className="font-display mt-3 text-[clamp(2.4rem,4.8vw,4.2rem)] leading-[0.98] text-ink">
+                <h2 className="font-impact mt-3 text-[clamp(2.25rem,4.4vw,3.9rem)] uppercase leading-[1.02] text-ink">
                   {copy.cases.titleStart}{" "}
-                  <em className="italic text-red-ink">
+                  <span className="text-red-ink">
                     {copy.cases.titleAccent}
-                  </em>
+                  </span>
                   .
                 </h2>
               </div>
@@ -196,14 +196,14 @@ export function HomeSections() {
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <EditorialReveal className="flex flex-col justify-between gap-6 pb-10 lg:flex-row lg:items-end">
             <div>
-              <p className="font-mono text-[0.7rem] uppercase tracking-[0.18em] text-[#ff4a55]">
+              <p className="font-condensed text-[0.82rem] font-semibold uppercase tracking-[0.14em] text-[#ff4a55]">
                 {copy.method.eyebrow}
               </p>
-              <h2 className="font-display mt-3 text-[clamp(2.5rem,5vw,4.3rem)] leading-[0.98] text-on-red">
+              <h2 className="font-impact mt-3 text-[clamp(2.3rem,4.5vw,4rem)] uppercase leading-[1.04] text-on-red">
                 {copy.method.titleStart}{" "}
-                <em className="italic text-[#ff3b47]">
+                <span className="font-brush inline-block px-1 text-[1.12em] normal-case text-[#ff3b47]">
                   {copy.method.titleAccent}
-                </em>{" "}
+                </span>{" "}
                 {copy.method.titleEnd}
               </h2>
             </div>
@@ -233,14 +233,14 @@ export function HomeSections() {
           >
             <div className="flex flex-col justify-between gap-4 border-b border-line-paper pb-8 lg:flex-row lg:items-end">
               <div>
-                <p className="font-mono text-[0.7rem] uppercase tracking-[0.18em] text-red-ink">
+                <p className="font-condensed text-[0.82rem] font-semibold uppercase tracking-[0.14em] text-red-ink">
                   {copy.stack.eyebrow}
                 </p>
-                <h2 className="font-display mt-2 text-3xl leading-tight text-ink sm:text-5xl">
+                <h2 className="font-impact mt-2 text-3xl uppercase leading-tight text-ink sm:text-5xl">
                   {copy.stack.titleStart}{" "}
-                  <em className="italic text-red-ink">
+                  <span className="text-red-ink">
                     {copy.stack.titleAccent}
-                  </em>
+                  </span>
                   .
                 </h2>
               </div>
@@ -297,14 +297,14 @@ export function HomeSections() {
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="grid gap-12 lg:grid-cols-12">
             <EditorialReveal className="lg:col-span-4">
-              <p className="font-mono text-[0.7rem] uppercase tracking-[0.18em] text-[#ff4a55]">
+              <p className="font-condensed text-[0.82rem] font-semibold uppercase tracking-[0.14em] text-[#ff4a55]">
                 {copy.faq.eyebrow}
               </p>
-              <h2 className="font-display mt-3 text-[clamp(2.4rem,4.4vw,3.8rem)] leading-[1.0] text-on-red">
+              <h2 className="font-impact mt-3 text-[clamp(2.2rem,4.1vw,3.5rem)] uppercase leading-[1.03] text-on-red">
                 {copy.faq.titleStart}{" "}
-                <em className="italic text-[#ff3b47]">
+                <span className="text-[#ff3b47]">
                   {copy.faq.titleAccent}
-                </em>{" "}
+                </span>{" "}
                 {copy.faq.titleEnd}
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-on-red-muted">
@@ -337,14 +337,14 @@ export function HomeSections() {
           >
             <div className="flex flex-col justify-between p-7 sm:p-10 lg:col-span-7 lg:p-14">
               <div>
-                <p className="font-mono text-[0.7rem] uppercase tracking-[0.18em] text-red-ink">
+                <p className="font-condensed text-[0.82rem] font-semibold uppercase tracking-[0.14em] text-red-ink">
                   {copy.contact.eyebrow}
                 </p>
-                <h2 className="font-display mt-4 text-[clamp(2.6rem,5.4vw,4.6rem)] leading-[0.96] text-ink">
+                <h2 className="font-impact mt-4 text-[clamp(2.4rem,4.8vw,4.1rem)] uppercase leading-[1.03] text-ink">
                   {copy.contact.titleStart}{" "}
-                  <em className="italic text-red-ink">
+                  <span className="font-brush inline-block px-1 text-[1.12em] normal-case text-red-ink">
                     {copy.contact.titleAccent}
-                  </em>{" "}
+                  </span>{" "}
                   {copy.contact.titleEnd}
                 </h2>
                 <p className="mt-5 max-w-lg text-[0.98rem] leading-relaxed text-ink-muted">
