@@ -8,7 +8,6 @@ import {
 } from "lucide-react";
 import {
   FAQS,
-  METRICS,
   PRINCIPLES,
   SERVICES,
   TECH_STACK,
@@ -19,7 +18,7 @@ import { ServicesIndex } from "@/components/ServicesIndex";
 import { CaseShowcase } from "@/components/CaseShowcase";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { CopyEmailButton } from "@/components/CopyEmailButton";
-import { HeroPlateParallax } from "@/components/HeroPlateParallax";
+import { HeroSection } from "@/components/hero/HeroSection";
 import { EditorialMarquee } from "@/components/EditorialMarquee";
 import { ProcessTimeline } from "@/components/ProcessTimeline";
 import {
@@ -87,107 +86,14 @@ export default function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData) }}
       />
-      {/* ─── 01. HERO MASTHEAD (LIENZO ROJO EDITORIAL) ─── */}
-      <section className="relative mx-auto max-w-7xl px-5 pt-7 pb-14 sm:px-8 lg:px-10 lg:pt-9 lg:pb-20">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line-red pb-3.5 font-mono text-[0.68rem] uppercase tracking-[0.18em] text-on-red-muted">
-          <span>{SITE.edition} · INGENIERÍA &amp; SOLUCIONES B2B</span>
-          <span>{SITE.location}</span>
-        </div>
+      {/* ─── 01. HERO 3D CINEMATOGRÁFICA (CAPAS INDEPENDIENTES + SCROLL) ─── */}
+      <HeroSection />
 
-        <div className="mt-8 grid items-center gap-10 lg:mt-9 lg:grid-cols-12 lg:gap-12">
-          {/* Columna de titulares */}
-          <div className="animate-rise lg:col-span-7">
-            <h1 className="font-display text-[clamp(3.2rem,7.2vw,6.2rem)] leading-[0.94] tracking-[-0.03em] text-on-red">
-              Tecnología <em className="italic">editorial</em> para empresas que
-              construyen en serio.
-            </h1>
-
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-on-red-muted sm:text-[1.05rem]">
-              En <strong className="font-semibold text-on-red">nyuk.hub</strong>{" "}
-              diseñamos y desarrollamos software a medida, automatización con IA,
-              arquitectura cloud, apps móviles y estrategia digital con criterio
-              de negocio y entregas semanales verificables.
-            </p>
-
-            <div className="mt-7 flex flex-wrap items-center gap-3.5">
-              <a
-                href={SITE.calendarUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 rounded-full bg-paper px-6 py-3 text-sm font-semibold tracking-tight text-red-ink transition-transform duration-200 hover:-translate-y-0.5 hover:bg-paper-soft"
-              >
-                <Calendar className="h-4 w-4" />
-                <span>Agendar sesión estratégica</span>
-              </a>
-
-              <a
-                href={buildWhatsAppUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 rounded-full border border-line-red-strong px-6 py-3 text-sm font-medium text-on-red transition-colors hover:bg-on-red hover:text-red-ink"
-              >
-                <MessageCircle className="h-4 w-4" />
-                <span>Escribir por WhatsApp</span>
-                <ArrowUpRight className="h-4 w-4" />
-              </a>
-            </div>
-
-            <ul
-              aria-label="Especialidades de nyuk.hub"
-              className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[0.65rem] uppercase tracking-[0.12em] text-on-red-muted"
-            >
-              {[
-                "Software & Web",
-                "IA & Automatización",
-                "Cloud & APIs",
-                "Apps & UX/UI",
-                "Consultoría",
-              ].map((item, idx) => (
-                <li key={item} className="inline-flex items-center gap-4 whitespace-nowrap">
-                  {idx > 0 ? (
-                    <span aria-hidden="true" className="text-on-red/45">
-                      ·
-                    </span>
-                  ) : null}
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Columna de lámina fotográfica (parallax al hacer scroll + inclinación sutil con puntero) */}
-          <div className="lg:col-span-5">
-            <HeroPlateParallax />
-          </div>
-        </div>
-
-        {/* Banda de métricas editoriales */}
-        <EditorialStagger
-          stagger={0.07}
-          delay={0.12}
-          className="mt-14 grid grid-cols-2 border-y border-line-red lg:mt-20 lg:grid-cols-4"
-        >
-          {METRICS.map((metric, idx) => (
-            <EditorialStaggerItem
-              key={metric.label}
-              className={`group py-6 transition-colors duration-250 hover:bg-red-deep/30 sm:py-7 ${
-                idx % 2 === 1 ? "border-l border-line-red pl-5 sm:pl-8" : "pr-4"
-              } ${
-                idx >= 2
-                  ? "border-t border-line-red lg:border-t-0 lg:border-l lg:pl-8"
-                  : ""
-              }`}
-            >
-              <p className="font-display text-4xl leading-none text-on-red tabular-nums transition-transform duration-300 group-hover:translate-x-0.5 sm:text-5xl">
-                {metric.value}
-              </p>
-              <p className="mt-2 font-mono text-[0.68rem] uppercase tracking-[0.12em] text-on-red-muted">
-                {metric.label}
-              </p>
-            </EditorialStaggerItem>
-          ))}
-        </EditorialStagger>
-      </section>
+      {/* Puente visual de negro profundo hacia el lienzo rojo editorial */}
+      <div
+        aria-hidden="true"
+        className="h-16 bg-gradient-to-b from-[#040405] via-[#3a090b] to-red-canvas sm:h-20"
+      />
 
       {/* Cinta tipográfica editorial continua */}
       <EditorialMarquee />

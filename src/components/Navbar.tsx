@@ -3,23 +3,23 @@
 import { useState, useEffect, useRef, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, m } from "motion/react";
-import { Calendar, Menu, MessageCircle, X, ArrowUpRight } from "lucide-react";
+import { ArrowRight, Menu, MessageCircle, X, ArrowUpRight } from "lucide-react";
 import { BrandMark } from "./BrandMark";
 import { SITE, buildWhatsAppUrl } from "@/lib/site";
+import { useLanguage } from "@/lib/i18n";
+import { HERO_COPY } from "@/components/hero/heroCopy";
 import { EDITORIAL_EASE } from "./motion/MotionPrimitives";
-
-const NAV_LINKS = [
-  { href: "/#servicios", label: "Servicios" },
-  { href: "/#enfoque", label: "Enfoque" },
-  { href: "/#casos", label: "Casos" },
-  { href: "/#metodo", label: "Método" },
-  { href: "/servicios", label: "Catálogo" },
-];
 
 const emptySubscribe = () => () => {};
 
 export function Navbar() {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+  const { locale, setLocale } = useLanguage();
+  const copy = HERO_COPY[locale].nav;
+
   const isClient = useSyncExternalStore(
     emptySubscribe,
     () => true,
@@ -30,8 +30,17 @@ export function Navbar() {
   const toggleBtnRef = useRef<HTMLButtonElement | null>(null);
   const drawerRef = useRef<HTMLDivElement | null>(null);
 
+  const navLinks = [
+    { href: isHome ? "#inicio" : "/", label: copy.home, active: isHome },
+    { href: "/#servicios", label: copy.services, active: false },
+    { href: "/#casos", label: copy.cases, active: false },
+    { href: "/#enfoque", label: copy.about, active: false },
+    { href: "/servicios", label: copy.projects, active: pathname === "/servicios" },
+    { href: "/#contacto", label: copy.contact, active: false },
+  ];
+
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 18);
+    const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -119,79 +128,131 @@ export function Navbar() {
     };
   }, [open]);
 
+  const headerClass = isHome
+    ? scrolled
+      ? "fixed top-0 inset-x-0 z-50 border-b border-white/10 bg-[#060304]/88 backdrop-blur-md transition-colors duration-300"
+      : "fixed top-0 inset-x-0 z-50 border-b border-transparent bg-transparent transition-colors duration-300"
+    : scrolled
+      ? "sticky top-0 z-50 w-full border-b border-line-red bg-red-canvas/95 backdrop-blur-md transition-colors duration-300"
+      : "sticky top-0 z-50 w-full border-b border-line-red/70 bg-red-canvas transition-colors duration-300";
+
   return (
-    <header
-      className={`sticky top-0 z-50 w-full transition-colors duration-300 ${
-        scrolled
-          ? "border-b border-line-red bg-red-canvas/95 backdrop-blur-md"
-          : "border-b border-line-red/70 bg-red-canvas"
-      }`}
-    >
-      <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-10">
+    <header className={headerClass}>
+      <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-5 sm:px-8 lg:h-20 lg:px-10">
+        {/* Logo oficial original conservado */}
         <BrandMark tone="on-red" />
 
+        {/* Navegación horizontal desktop */}
         <nav
           aria-label="Navegación principal"
-          className="hidden items-center gap-7 lg:flex"
+          className="hidden items-center gap-7 lg:flex xl:gap-8"
         >
-          {NAV_LINKS.map((link) => (
+          {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className="group relative whitespace-nowrap py-1 font-mono text-[0.72rem] uppercase tracking-[0.14em] text-on-red-muted transition-colors hover:text-on-red"
+              className={`group relative whitespace-nowrap py-1.5 text-[0.86rem] font-medium tracking-tight transition-colors ${
+                link.active
+                  ? "text-white"
+                  : isHome
+                    ? "text-white/75 hover:text-white"
+                    : "text-on-red-muted hover:text-on-red"
+              }`}
             >
               <span>{link.label}</span>
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-on-red transition-transform duration-250 ease-out group-hover:scale-x-100"
+                className={`pointer-events-none absolute inset-x-0 bottom-0 h-[2px] origin-left transition-transform duration-250 ease-out ${
+                  isHome ? "bg-[#ff2432]" : "bg-on-red"
+                } ${
+                  link.active
+                    ? "scale-x-100"
+                    : "scale-x-0 group-hover:scale-x-100"
+                }`}
               />
             </Link>
           ))}
         </nav>
 
-        <div className="hidden shrink-0 items-center gap-2.5 lg:flex">
-          <a
-            href={buildWhatsAppUrl()}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Escribir por WhatsApp"
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line-red-strong text-on-red transition-colors hover:bg-on-red hover:text-red-ink"
+        {/* Controles derecha desktop: ES / EN + Hablemos → */}
+        <div className="hidden shrink-0 items-center gap-5 lg:flex">
+          <div
+            role="group"
+            aria-label="Selector de idioma"
+            className="inline-flex items-center gap-1.5 text-[0.78rem] font-semibold tracking-wider"
           >
-            <MessageCircle className="h-4 w-4" aria-hidden="true" />
-          </a>
-          <a
-            href={SITE.calendarUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-paper px-4 py-2 text-xs font-semibold tracking-tight text-red-ink transition-transform duration-200 hover:-translate-y-0.5 hover:bg-paper-soft"
+            <button
+              type="button"
+              onClick={() => setLocale("es")}
+              aria-pressed={locale === "es"}
+              className={`cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ff2432] ${
+                locale === "es"
+                  ? "text-white"
+                  : "text-white/50 hover:text-white/85"
+              }`}
+            >
+              ES
+            </button>
+            <span aria-hidden="true" className="text-white/35">
+              /
+            </span>
+            <button
+              type="button"
+              onClick={() => setLocale("en")}
+              aria-pressed={locale === "en"}
+              className={`cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ff2432] ${
+                locale === "en"
+                  ? "text-white"
+                  : "text-white/50 hover:text-white/85"
+              }`}
+            >
+              EN
+            </button>
+          </div>
+
+          <Link
+            href="/#contacto"
+            className={`group inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border px-5 py-2 text-[0.84rem] font-medium transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-white ${
+              isHome
+                ? "border-white/35 bg-white/[0.04] text-white hover:border-[#ff2432] hover:bg-[#ff2432]/15"
+                : "border-line-red-strong bg-paper text-red-ink hover:bg-paper-soft"
+            }`}
           >
-            <Calendar className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            <span>Agendar llamada</span>
-          </a>
+            <span>{copy.cta}</span>
+            <ArrowRight
+              className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
+              aria-hidden="true"
+            />
+          </Link>
         </div>
 
+        {/* Botón menú móvil tipo píldora como en la referencia */}
         <button
           ref={toggleBtnRef}
           type="button"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-controls={open ? "mobile-menu" : undefined}
-          aria-label={open ? "Cerrar menú" : "Abrir menú"}
-          className="inline-flex h-10 w-10 items-center justify-center border border-line-red-strong text-on-red focus:outline-none focus-visible:ring-2 focus-visible:ring-on-red lg:hidden"
+          aria-label={open ? copy.closeMenu : copy.menu}
+          className="inline-flex items-center gap-2.5 rounded-full border border-white/30 bg-[#0d0607]/60 px-4 py-2 text-[0.85rem] font-medium text-white backdrop-blur-xs transition-colors hover:border-[#ff2432] focus:outline-none focus-visible:ring-2 focus-visible:ring-white lg:hidden"
         >
+          <span>{open ? copy.closeMenu : copy.menu}</span>
           {open ? (
-            <X className="h-5 w-5" aria-hidden="true" />
+            <X className="h-4 w-4" aria-hidden="true" />
           ) : (
-            <Menu className="h-5 w-5" aria-hidden="true" />
+            <Menu className="h-4 w-4" aria-hidden="true" />
           )}
         </button>
       </div>
+
       <div
         aria-hidden="true"
-        className="scroll-progress-bar pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-paper/85"
+        className={`scroll-progress-bar pointer-events-none absolute inset-x-0 bottom-0 h-[2px] ${
+          isHome ? "bg-[#ff2432]" : "bg-paper/85"
+        }`}
       />
 
-      {/* Mobile Drawer vía Portal (evita recorte por backdrop-blur-md y permite inert en fondo) */}
+      {/* Mobile Drawer vía Portal con aislamiento inert */}
       {isClient
         ? createPortal(
             <AnimatePresence>
@@ -207,9 +268,9 @@ export function Navbar() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -12 }}
                   transition={{ duration: 0.28, ease: EDITORIAL_EASE }}
-                  className="fixed inset-0 z-[100] flex flex-col overflow-y-auto bg-red-deep lg:hidden"
+                  className="fixed inset-0 z-[100] flex flex-col overflow-y-auto bg-[#070304] text-white lg:hidden"
                 >
-                  <div className="mx-auto flex h-18 w-full max-w-7xl shrink-0 items-center justify-between border-b border-line-red px-5 sm:px-8">
+                  <div className="mx-auto flex h-18 w-full max-w-7xl shrink-0 items-center justify-between border-b border-white/10 px-5 sm:px-8">
                     <BrandMark tone="on-red" />
                     <button
                       type="button"
@@ -217,54 +278,87 @@ export function Navbar() {
                         setOpen(false);
                         toggleBtnRef.current?.focus();
                       }}
-                      aria-label="Cerrar menú"
-                      className="inline-flex h-10 w-10 items-center justify-center border border-line-red-strong text-on-red focus:outline-none focus-visible:ring-2 focus-visible:ring-on-red"
+                      aria-label={copy.closeMenu}
+                      className="inline-flex items-center gap-2 rounded-full border border-white/30 px-4 py-2 text-[0.85rem] font-medium text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
                     >
-                      <X className="h-5 w-5" aria-hidden="true" />
+                      <span>{copy.closeMenu}</span>
+                      <X className="h-4 w-4" aria-hidden="true" />
                     </button>
                   </div>
 
                   <div className="flex flex-1 flex-col justify-between px-6 py-8">
-                    <nav
-                      aria-label="Navegación móvil"
-                      className="flex flex-col border-t border-line-red"
-                    >
-                      {NAV_LINKS.map((link, idx) => (
-                        <m.div
-                          key={link.href}
-                          initial={{ opacity: 0, x: -12 }}
-                          animate={{ opacity: 1, x: 0 }}
-                          transition={{
-                            duration: 0.28,
-                            delay: 0.04 + idx * 0.045,
-                            ease: EDITORIAL_EASE,
-                          }}
+                    <div>
+                      <div
+                        role="group"
+                        aria-label="Selector de idioma"
+                        className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-1.5 text-xs font-semibold tracking-wider"
+                      >
+                        <button
+                          type="button"
+                          onClick={() => setLocale("es")}
+                          aria-pressed={locale === "es"}
+                          className={
+                            locale === "es" ? "text-[#ff2e3a]" : "text-white/55"
+                          }
                         >
-                          <Link
-                            href={link.href}
-                            onClick={() => setOpen(false)}
-                            className="flex items-center justify-between border-b border-line-red py-5 text-on-red focus:outline-none focus-visible:ring-2 focus-visible:ring-on-red"
-                          >
-                            <span className="font-display text-4xl leading-none">
-                              {link.label}
-                            </span>
-                            <span className="font-mono text-xs text-on-red-muted tabular-nums">
-                              0{idx + 1}
-                            </span>
-                          </Link>
-                        </m.div>
-                      ))}
-                    </nav>
+                          ES
+                        </button>
+                        <span aria-hidden="true" className="text-white/30">
+                          /
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => setLocale("en")}
+                          aria-pressed={locale === "en"}
+                          className={
+                            locale === "en" ? "text-[#ff2e3a]" : "text-white/55"
+                          }
+                        >
+                          EN
+                        </button>
+                      </div>
 
-                    <div className="space-y-3 pt-6">
+                      <nav
+                        aria-label="Navegación móvil"
+                        className="flex flex-col border-t border-white/12"
+                      >
+                        {navLinks.map((link, idx) => (
+                          <m.div
+                            key={link.href}
+                            initial={{ opacity: 0, x: -12 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{
+                              duration: 0.28,
+                              delay: 0.04 + idx * 0.04,
+                              ease: EDITORIAL_EASE,
+                            }}
+                          >
+                            <Link
+                              href={link.href}
+                              onClick={() => setOpen(false)}
+                              className="flex items-center justify-between border-b border-white/12 py-4.5 text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ff2432]"
+                            >
+                              <span className="text-2xl font-bold tracking-tight">
+                                {link.label}
+                              </span>
+                              <span className="font-mono text-xs text-[#ff2e3a] tabular-nums">
+                                0{idx + 1}
+                              </span>
+                            </Link>
+                          </m.div>
+                        ))}
+                      </nav>
+                    </div>
+
+                    <div className="space-y-3 pt-8">
                       <a
                         href={SITE.calendarUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={() => setOpen(false)}
-                        className="flex w-full items-center justify-between bg-paper px-5 py-4 text-sm font-semibold text-red-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-on-red"
+                        className="flex w-full items-center justify-between rounded-full bg-gradient-to-r from-[#e51220] to-[#ff1f2d] px-6 py-4 text-sm font-semibold text-white shadow-[0_12px_32px_-8px_rgba(255,31,45,0.65)] focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
                       >
-                        <span>Agendar sesión estratégica</span>
+                        <span>{HERO_COPY[locale].primaryCta}</span>
                         <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                       </a>
                       <a
@@ -272,9 +366,9 @@ export function Navbar() {
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={() => setOpen(false)}
-                        className="flex w-full items-center justify-between border border-line-red-strong px-5 py-4 text-sm font-medium text-on-red focus:outline-none focus-visible:ring-2 focus-visible:ring-on-red"
+                        className="flex w-full items-center justify-between rounded-full border border-white/25 px-6 py-4 text-sm font-medium text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
                       >
-                        <span>Escribir por WhatsApp</span>
+                        <span>WhatsApp</span>
                         <MessageCircle className="h-4 w-4" aria-hidden="true" />
                       </a>
                     </div>
