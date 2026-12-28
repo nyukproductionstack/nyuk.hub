@@ -10,7 +10,14 @@ import { CaseShowcase } from "@/components/CaseShowcase";
 import { ProcessTimeline } from "@/components/ProcessTimeline";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { CopyEmailButton } from "@/components/CopyEmailButton";
-import { EditorialMarquee } from "@/components/EditorialMarquee";
+import { LogoLoop } from "@/components/fx/LogoLoop";
+import { TextType } from "@/components/fx/TextType";
+import { StickyWords } from "@/components/fx/StickyWords";
+import { ScrollExpand } from "@/components/fx/ScrollExpand";
+import { CanvasSequence } from "@/components/fx/CanvasSequence";
+import { StackAccordionCards } from "@/components/fx/StackAccordionCards";
+import { DitherVeil } from "@/components/fx/DitherVeil";
+import { ParallaxLayers } from "@/components/fx/ParallaxLayers";
 import {
   EditorialReveal,
   EditorialRule,
@@ -32,7 +39,7 @@ export function HomeSections() {
       />
 
       <div className="bg-gradient-to-b from-[#8e1216] via-[#a31619] to-[#b81b1d]">
-        <EditorialMarquee />
+        <LogoLoop />
 
         {/* ─── 02. SERVICIOS ─── */}
         <section
@@ -44,6 +51,28 @@ export function HomeSections() {
               <div className="lg:col-span-7">
                 <p className="font-condensed text-[0.82rem] font-semibold uppercase tracking-[0.14em] text-red-ink">
                   {copy.services.eyebrow}
+                </p>
+                <p className="mt-2 min-h-[1.6rem] font-mono text-xs font-medium text-ink-muted sm:text-sm">
+                  <TextType
+                    prefix={locale === "en" ? "Focus → " : "Especialidad → "}
+                    text={
+                      locale === "en"
+                        ? [
+                            "Custom software & SaaS",
+                            "Automation & applied AI",
+                            "Cloud & API architecture",
+                            "Mobile apps & UX/UI",
+                            "Executive tech consulting",
+                          ]
+                        : [
+                            "Software a medida y SaaS",
+                            "Automatización e IA aplicada",
+                            "Arquitectura Cloud y APIs",
+                            "Apps móviles y diseño UX/UI",
+                            "Consultoría tecnológica",
+                          ]
+                    }
+                  />
                 </p>
                 <h2 className="font-impact mt-3 text-[clamp(2.3rem,4.7vw,4.1rem)] uppercase leading-[1.02] text-ink">
                   {copy.services.titleStart}{" "}
@@ -88,10 +117,23 @@ export function HomeSections() {
         </section>
       </div>
 
-      {/* Degradado 02 → 03: rojo carmesí hacia burdeos aterciopelado */}
+      {/* Marco expandible en scroll con imagen del centro de arquitectura digital */}
+      <ScrollExpand
+        src="/images/studio-showcase.jpg"
+        alt={
+          locale === "en"
+            ? "Minimalist obsidian and crimson digital engineering studio"
+            : "Estudio minimalista de ingeniería digital en negro obsidiana y rojo carmesí"
+        }
+      />
+
+      {/* Lista sticky cromática "Podemos / We can..." */}
+      <StickyWords />
+
+      {/* Degradado 02 → 03: vino profundo hacia burdeos aterciopelado */}
       <div
         aria-hidden="true"
-        className="h-20 bg-gradient-to-b from-[#b81b1d] via-[#6e0f13] to-[#2e0609] sm:h-24"
+        className="h-16 bg-gradient-to-b from-[#1a0406] via-[#260508] to-[#2e0609] sm:h-20"
       />
 
       {/* ─── 03. ENFOQUE ─── */}
@@ -182,10 +224,13 @@ export function HomeSections() {
         </div>
       </section>
 
-      {/* Degradado 04 → 05: carmesí hacia grafito vino oscuro */}
+      {/* Secuencia procedural en <canvas> sincronizada al scroll */}
+      <CanvasSequence />
+
+      {/* Degradado 04 → 05: vino oscuro hacia obsidiana */}
       <div
         aria-hidden="true"
-        className="h-20 bg-gradient-to-b from-[#8a1114] via-[#3e080b] to-[#120406] sm:h-24"
+        className="h-16 bg-gradient-to-b from-[#260609] via-[#190407] to-[#120406] sm:h-20"
       />
 
       {/* ─── 05. METODOLOGÍA ─── */}
@@ -218,10 +263,13 @@ export function HomeSections() {
         </div>
       </section>
 
+      {/* Tarjetas apilables estilo acordeón vinculadas al scroll */}
+      <StackAccordionCards />
+
       {/* Degradado 05 → 06: vino oscuro hacia rojo editorial */}
       <div
         aria-hidden="true"
-        className="h-20 bg-gradient-to-b from-[#4c0b0e] via-[#881215] to-[#b5191c] sm:h-24"
+        className="h-16 bg-gradient-to-b from-[#680d10] via-[#8f1216] to-[#b5191c] sm:h-20"
       />
 
       {/* ─── 06. STACK TECNOLÓGICO ─── */}
@@ -279,6 +327,29 @@ export function HomeSections() {
                 </EditorialStaggerItem>
               ))}
             </EditorialStagger>
+
+            <div className="mt-10 border-t border-line-paper pt-8">
+              <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
+                <p className="font-condensed text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-red-ink">
+                  {locale === "en"
+                    ? "INTERACTIVE PREVIEW · DITHER REVEAL"
+                    : "VISTA INTERACTIVA · REVELADO DITHER"}
+                </p>
+                <p className="text-xs text-ink-muted">
+                  {locale === "en"
+                    ? "Hover or click inside the frame to reveal the studio."
+                    : "Pasa el cursor o haz clic para revelar el estudio."}
+                </p>
+              </div>
+              <DitherVeil
+                src="/images/studio-showcase.jpg"
+                alt={
+                  locale === "en"
+                    ? "Interactive halftone reveal of nyuk.hub command center"
+                    : "Revelado interactivo del centro de ingeniería nyuk.hub"
+                }
+              />
+            </div>
           </EditorialReveal>
         </div>
       </section>
@@ -319,10 +390,13 @@ export function HomeSections() {
         </div>
       </section>
 
-      {/* Degradado 07 → 08: burdeos hacia rojo encendido */}
+      {/* Escena parallax multicapa previa al cierre */}
+      <ParallaxLayers />
+
+      {/* Degradado 07 → 08: negro hacia rojo encendido */}
       <div
         aria-hidden="true"
-        className="h-20 bg-gradient-to-b from-[#4f0b0e] via-[#8f1216] to-[#b5191c] sm:h-24"
+        className="h-16 bg-gradient-to-b from-[#040405] via-[#6e0f13] to-[#b5191c] sm:h-20"
       />
 
       {/* ─── 08. CIERRE DE CONVERSIÓN: AGENDA & WHATSAPP ─── */}

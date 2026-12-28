@@ -11,6 +11,7 @@ import { SITE, buildWhatsAppUrl } from "@/lib/site";
 import { useLanguage } from "@/lib/i18n";
 import { HERO_COPY } from "@/components/hero/heroCopy";
 import { EDITORIAL_EASE } from "./motion/MotionPrimitives";
+import { Magnet } from "./fx/Magnet";
 
 const emptySubscribe = () => () => {};
 
@@ -210,20 +211,22 @@ export function Navbar() {
             </button>
           </div>
 
-          <Link
-            href="/#contacto"
-            className={`group inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border px-5 py-2 text-[0.84rem] font-medium transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-white ${
-              isHome
-                ? "border-white/35 bg-white/[0.04] text-white hover:border-[#ff2432] hover:bg-[#ff2432]/15"
-                : "border-line-red-strong bg-paper text-red-ink hover:bg-paper-soft"
-            }`}
-          >
-            <span>{copy.cta}</span>
-            <ArrowRight
-              className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
-              aria-hidden="true"
-            />
-          </Link>
+          <Magnet padding={36} magnetStrength={4.5}>
+            <Link
+              href="/#contacto"
+              className={`group inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border px-5 py-2 text-[0.84rem] font-medium transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-white ${
+                isHome
+                  ? "border-white/35 bg-white/[0.04] text-white hover:border-[#ff2432] hover:bg-[#ff2432]/15"
+                  : "border-line-red-strong bg-paper text-red-ink hover:bg-paper-soft"
+              }`}
+            >
+              <span>{copy.cta}</span>
+              <ArrowRight
+                className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
+            </Link>
+          </Magnet>
         </div>
 
         {/* Botón menú móvil tipo píldora como en la referencia */}

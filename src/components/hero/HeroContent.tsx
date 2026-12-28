@@ -6,6 +6,7 @@ import { SITE } from "@/lib/site";
 import { useLanguage } from "@/lib/i18n";
 import { HERO_COPY } from "./heroCopy";
 import { EDITORIAL_EASE } from "@/components/motion/MotionPrimitives";
+import { Magnet } from "@/components/fx/Magnet";
 
 interface HeroContentProps {
   textY: MotionValue<number>;
@@ -100,18 +101,20 @@ export function HeroContent({ textY, textOpacity }: HeroContentProps) {
         transition={{ duration: 0.65, delay: 0.45, ease: EDITORIAL_EASE }}
         className="mt-6 flex flex-wrap items-center gap-3.5 sm:mt-8 sm:gap-6"
       >
-        <a
-          href={SITE.calendarUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#e51220] to-[#ff1f2d] px-5 py-3 text-[0.84rem] font-semibold text-white shadow-[0_12px_36px_-8px_rgba(255,31,45,0.72)] transition-all duration-250 hover:-translate-y-0.5 hover:shadow-[0_18px_42px_-8px_rgba(255,31,45,0.88)] focus:outline-none focus-visible:ring-2 focus-visible:ring-white sm:gap-2.5 sm:px-7 sm:py-4 sm:text-[0.95rem]"
-        >
-          <span>{copy.primaryCta}</span>
-          <ArrowRight
-            className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
-            aria-hidden="true"
-          />
-        </a>
+        <Magnet padding={48} magnetStrength={4}>
+          <a
+            href={SITE.calendarUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#e51220] to-[#ff1f2d] px-5 py-3 text-[0.84rem] font-semibold text-white shadow-[0_12px_36px_-8px_rgba(255,31,45,0.72)] transition-all duration-250 hover:-translate-y-0.5 hover:shadow-[0_18px_42px_-8px_rgba(255,31,45,0.88)] focus:outline-none focus-visible:ring-2 focus-visible:ring-white sm:gap-2.5 sm:px-7 sm:py-4 sm:text-[0.95rem]"
+          >
+            <span>{copy.primaryCta}</span>
+            <ArrowRight
+              className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+              aria-hidden="true"
+            />
+          </a>
+        </Magnet>
 
         <a
           href="#metodo"
