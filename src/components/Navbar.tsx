@@ -38,7 +38,7 @@ export function Navbar() {
     );
     firstLink?.focus();
 
-    const mq = window.matchMedia("(min-width: 768px)");
+    const mq = window.matchMedia("(min-width: 1024px)");
     const onResize = (e: MediaQueryListEvent) => {
       if (e.matches) setOpen(false);
     };
@@ -94,26 +94,26 @@ export function Navbar() {
 
         <nav
           aria-label="Navegación principal"
-          className="hidden items-center gap-7 md:flex"
+          className="hidden items-center gap-7 lg:flex"
         >
           {NAV_LINKS.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className="font-mono text-[0.72rem] uppercase tracking-[0.14em] text-on-red-muted transition-colors hover:text-on-red"
+              className="whitespace-nowrap font-mono text-[0.72rem] uppercase tracking-[0.14em] text-on-red-muted transition-colors hover:text-on-red"
             >
               {link.label}
             </Link>
           ))}
         </nav>
 
-        <div className="hidden items-center gap-2.5 md:flex">
+        <div className="hidden shrink-0 items-center gap-2.5 lg:flex">
           <a
             href={buildWhatsAppUrl()}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Escribir por WhatsApp"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line-red-strong text-on-red transition-colors hover:bg-on-red hover:text-red-ink"
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line-red-strong text-on-red transition-colors hover:bg-on-red hover:text-red-ink"
           >
             <MessageCircle className="h-4 w-4" aria-hidden="true" />
           </a>
@@ -121,9 +121,9 @@ export function Navbar() {
             href={SITE.calendarUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-paper px-4 py-2 text-xs font-semibold tracking-tight text-red-ink transition-transform duration-200 hover:-translate-y-0.5 hover:bg-paper-soft"
+            className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-paper px-4 py-2 text-xs font-semibold tracking-tight text-red-ink transition-transform duration-200 hover:-translate-y-0.5 hover:bg-paper-soft"
           >
-            <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
+            <Calendar className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>Agendar llamada</span>
           </a>
         </div>
@@ -135,7 +135,7 @@ export function Navbar() {
           aria-expanded={open}
           aria-controls={open ? "mobile-menu" : undefined}
           aria-label={open ? "Cerrar menú" : "Abrir menú"}
-          className="inline-flex h-10 w-10 items-center justify-center border border-line-red-strong text-on-red focus:outline-none focus-visible:ring-2 focus-visible:ring-on-red md:hidden"
+          className="inline-flex h-10 w-10 items-center justify-center border border-line-red-strong text-on-red focus:outline-none focus-visible:ring-2 focus-visible:ring-on-red lg:hidden"
         >
           {open ? (
             <X className="h-5 w-5" aria-hidden="true" />
@@ -157,7 +157,7 @@ export function Navbar() {
           role="dialog"
           aria-modal="true"
           aria-label="Menú de navegación móvil"
-          className="fixed inset-x-0 top-18 bottom-0 z-50 flex flex-col justify-between bg-red-deep px-6 py-8 md:hidden"
+          className="fixed inset-x-0 top-18 bottom-0 z-50 flex flex-col justify-between bg-red-deep px-6 py-8 lg:hidden"
         >
           <nav
             aria-label="Navegación móvil"
