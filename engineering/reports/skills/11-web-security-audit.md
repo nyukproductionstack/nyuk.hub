@@ -1,30 +1,15 @@
-# Skill 11 — `web-security-audit`
+# Skill 11 — `web-security-audit` (v3.0)
 
-- **Estado**: `COMPLETED`
-- **Fuente de instrucciones**: Prompt Maestro v2 + `OWASP/CheatSheetSeries` + `nyuk-hub-web/estandares/02-seguridad.md`.
-- **Fecha**: 2026-12-28
-
-## Hallazgos y cambios
-
-| ID | Gravedad | Hallazgo | Resolución |
-| --- | --- | --- | --- |
-| SEC-01 | Alta | Ausencia de cabeceras de seguridad HTTP en `next.config.ts`. | Añadidas `Content-Security-Policy`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, `X-DNS-Prefetch-Control: off` y `Strict-Transport-Security` (en producción). |
-| SEC-02 | Baja | Cabecera `X-Powered-By: Next.js` expuesta por defecto. | `poweredByHeader: false` en `next.config.ts`. |
-| SEC-03 | Info | `script-src` usa `'unsafe-inline'` porque el sitio es 100% estático (SSG) y Next.js inyecta scripts inline de hidratación sin nonce por petición. | Riesgo documentado; si se añaden rutas dinámicas/auth en el futuro, migrar a CSP con nonce vía middleware (`proxy.ts`). |
-| SEC-04 | Info | Validación de `target="_blank"`: todos los enlaces externos incluyen `rel="noopener noreferrer"`. | Verificado por script (`0` faltantes). |
-| SEC-05 | Info | Escaneo de secretos en `src/`, `.env.example` y `README.md`: `0` coincidencias. `npm audit`: `0` vulnerabilidades. | Confirmado. |
-| SEC-06 | Info | Autenticación, CSRF, sesiones, SQLi y CORS no aplican (sitio estático público sin login, BD ni `/api/*`). | Confirmado. |
-
-## Archivos modificados
-
-- `next.config.ts`
-
-## Pruebas ejecutadas
-
-- Script de verificación `rel="noopener noreferrer"`: `0` faltantes.
-- `npm audit --audit-level=low`: `found 0 vulnerabilities`.
-- `npm run lint` / `npx tsc --noEmit` / `npm run build`: OK (`9/9` rutas estáticas, 350ms).
-
-## Pendientes
-
-Verificar las cabeceras HTTP reales sobre el servidor `next start` actualizado en Skill 20 (`production-readiness`).
+- **Objetivo**: Endurecer aislamiento de origen con cabeceras `COOP` y `CORP` siguiendo OWASP Cheat Sheet Series y re-verificar dependencias.
+- **Archivos revisados**: `next.config.ts`, `src/lib/site.ts`, `src/lib/jsonld.ts`, `package-lock.json`.
+- **Hallazgos**: **Baja (`SEC-COOP`)** — faltaban `Cross-Origin-Opener-Policy: same-origin` y `Cross-Origin-Resource-Policy: same-origin` para aislamiento adicional contra ataques cross-origin.
+- **Gravedad**: Baja.
+- **Cambios realizados**: Añadidas ambas cabeceras en `securityHeaders` de `next.config.ts`.
+- **Archivos modificados**: `next.config.ts`, `engineering/reports/skills/11-web-security-audit.md`, `engineering/SKILL_EXECUTION_TRACKER.md`.
+- **Dependencias añadidas/eliminadas**: Ninguna.
+- **Comandos ejecutados**: `npm audit --audit-level=low`, `npm run lint`, `npm run typecheck`, `npm run build`.
+- **Resultado de pruebas**: `0` vulnerabilidades; build verde (`9/9` rutas estáticas).
+- **Comparación antes/después**: Aislamiento de contexto (`COOP`) y recursos (`CORP`) reforzados sin romper enlaces externos (`rel="noopener noreferrer"`).
+- **Pendientes**: Trade-off conocido de `script-src 'self' 'unsafe-inline'` en Next.js estático (migrar a nonce si se añaden rutas dinámicas/auth).
+- **Riesgos**: Ninguno nuevo; `COOP: same-origin` es compatible con enlaces externos `wa.me`/`cal.com`.
+- **Estado final**: `COMPLETED`
