@@ -6,7 +6,6 @@ import { HeroContent } from "./HeroContent";
 import { Laptop } from "./Laptop";
 import { OrbitalRing } from "./OrbitalRing";
 import { Rocket } from "./Rocket";
-import { RocketThrust } from "./RocketThrust";
 import { RockBase } from "./RockBase";
 import { FloatingCards } from "./FloatingCards";
 import { BenefitsBar } from "./BenefitsBar";
@@ -44,15 +43,11 @@ export function HeroSection() {
               y={scroll.ringY}
               rotate={scroll.ringRotate}
             />
-            <RocketThrust
-              x={scroll.rocketX}
-              y={scroll.rocketY}
-              scale={scroll.thrustScale}
-            />
             <Rocket
               x={scroll.rocketX}
               y={scroll.rocketY}
               scale={scroll.rocketScale}
+              thrustScale={scroll.thrustScale}
             />
             <Laptop y={scroll.laptopY} scale={scroll.laptopScale} />
             <OrbitalRing
