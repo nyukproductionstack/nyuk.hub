@@ -237,13 +237,13 @@ export function HomeSections() {
         </div>
       </section>
 
-      {/* Pausa visual: estudio con marco expandible al scroll */}
+      {/* Pausa visual: portafolio con marco expandible al scroll */}
       <ScrollExpand
-        src="/images/studio-showcase.jpg"
+        src="/images/portfolio-showcase.jpg"
         alt={
           locale === "en"
-            ? "Minimalist obsidian and crimson engineering studio"
-            : "Estudio minimalista de ingeniería en negro obsidiana y rojo carmesí"
+            ? "Showcase of dashboards, web apps, and digital branding built for clients"
+            : "Muestra de dashboards, aplicaciones web y diseño digital creados para clientes"
         }
       />
 
