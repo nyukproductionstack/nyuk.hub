@@ -6,15 +6,26 @@ export default function GlobalError({
   error,
   reset,
 }: {
-  error: Error & { digest?: string };
+  error: unknown;
   reset: () => void;
 }) {
+  const errObj =
+    error && typeof error === "object"
+      ? (error as { digest?: string; message?: string })
+      : null;
+  const digest = typeof errObj?.digest === "string" ? errObj.digest : undefined;
+  const message =
+    typeof errObj?.message === "string" ? errObj.message : String(error);
+
   useEffect(() => {
-    console.error("Error crítico en layout raíz:", error.digest ?? error.message);
-  }, [error]);
+    console.error("Error crítico en layout raíz:", digest ?? message);
+  }, [digest, message]);
 
   return (
     <html lang="es">
+      <head>
+        <title>Error | nyuk.hub</title>
+      </head>
       <body
         style={{
           margin: 0,
@@ -47,7 +58,7 @@ export default function GlobalError({
               margin: 0,
             }}
           >
-            ERROR CRÍTICO{error.digest ? ` · REF ${error.digest}` : ""}
+            ERROR CRÍTICO{digest ? ` · REF ${digest}` : ""}
           </p>
           <h1
             style={{

@@ -1,6 +1,7 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import {
+  SITE,
   normalizeSafeUrl,
   normalizeWhatsAppNumber,
   buildWhatsAppUrl,
@@ -152,23 +153,25 @@ describe("Integridad de datos editoriales (content.ts)", () => {
 });
 
 describe("Rutas SEO (robots.ts y sitemap.ts)", () => {
-  it("robots permite rastreo y declara sitemap absoluto", () => {
+  it("robots permite rastreo y declara sitemap absoluto en SITE.url", () => {
     const config = robots();
-    assert.ok(String(config.sitemap).startsWith("https://"));
-    assert.ok(String(config.sitemap).endsWith("/sitemap.xml"));
+    assert.equal(config.sitemap, `${SITE.url}/sitemap.xml`);
     assert.deepEqual(config.rules, { userAgent: "*", allow: "/" });
   });
 
-  it("sitemap incluye las 4 rutas públicas únicas con URL absoluta", () => {
+  it("sitemap incluye raíz y 3 subrutas únicas con metadatos válidos", () => {
     const entries = sitemap();
     const urls = entries.map((e) => e.url);
     assert.equal(urls.length, 4);
     assert.equal(new Set(urls).size, 4);
-    for (const u of urls) {
-      assert.ok(u.startsWith("https://"));
+    assert.ok(urls.includes(SITE.url));
+    assert.ok(urls.includes(`${SITE.url}/servicios`));
+    assert.ok(urls.includes(`${SITE.url}/privacidad`));
+    assert.ok(urls.includes(`${SITE.url}/terminos`));
+    for (const entry of entries) {
+      assert.ok(entry.lastModified instanceof Date);
+      assert.ok(typeof entry.priority === "number" && entry.priority > 0 && entry.priority <= 1);
+      assert.ok(Boolean(entry.changeFrequency));
     }
-    assert.ok(urls.some((u) => u.endsWith("/servicios")));
-    assert.ok(urls.some((u) => u.endsWith("/privacidad")));
-    assert.ok(urls.some((u) => u.endsWith("/terminos")));
   });
 });

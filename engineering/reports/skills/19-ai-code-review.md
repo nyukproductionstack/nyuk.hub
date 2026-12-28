@@ -1,26 +1,20 @@
-# Skill 19 — `ai-code-review`
+# Skill 19 — `ai-code-review` (v3.0)
 
-- **Estado**: `COMPLETED`
-- **Método**: Subagente limpio independiente (`research`, solo lectura) sobre `git diff main...HEAD`.
-- **Fecha**: 2026-12-28
-
-## Hallazgos del revisor independiente y resolución
-
-| # | Severidad | Hallazgo | Resolución |
-| --- | --- | --- | --- |
-| 1 | High | Drawer móvil `Navbar.tsx` con `role="dialog" aria-modal="true"` sin foco inicial, sin focus trap y sin cierre al redimensionar a desktop (`overflow: hidden` persistente). | **Corregido**: foco inicial al primer enlace, focus trap `Tab`/`Shift+Tab`, `matchMedia("(min-width: 768px)")` para cerrar y liberar scroll-lock. |
-| 2 | Medium | `buildWhatsAppUrl` podía lanzar `URIError` si `.slice(0, 600)` cortaba un emoji (surrogate pair). | **Corregido**: recorte por puntos de código (`Array.from(rawText).slice(0, 600).join("")`) + test de regresión. |
-| 3 | Medium | Focus trap de `CaseShowcase.tsx` no capturaba el caso `!dialogRef.current.contains(active)`. | **Corregido** (fondo `inert` queda como mejora menor futura al ser modal de lectura breve). |
-| 4 | Medium | `script-src 'self' 'unsafe-inline'` en CSP (trade-off conocido de Next.js estático). | **Documentado** (migrar a nonce en middleware si se añaden rutas dinámicas/auth). |
-| 5 | Medium | `CopyEmailButton` borraba el enlace `mailto:` de recuperación a los 2.6s y carecía de guarda `mountedRef`. | **Corregido**: solo el estado `"copied"` se auto-oculta; `"error"` permanece visible y `mountedRef` protege actualizaciones tras desmontar. |
-| 6 | Medium | Acciones `@v4` flotantes en `.github/workflows/ci.yml`. | **Pendiente humano** (ya comentado en el workflow; no se inventan SHAs). |
-| 7 | Low | `normalizeSafeUrl` no rechazaba credenciales embebidas ni respetaba barra con query string. | **Corregido** + tests de regresión. |
-| 8 | Low | `serializeJsonLd` solo escapaba `<`. | **Corregido**: ahora escapa `<`, `>`, `\u2028` y `\u2029`. |
-| 9 | Low | Nombre `GlobalError` engañoso en `src/app/error.tsx`. | **Corregido**: renombrado a `RouteError`. |
-| 10 | Low | `aria-label` faltante en nav móvil, `aria-hidden="true"` faltante en iconos de `ServicesIndex`, `<h3>` sin `<h2>` en `Footer`. | **Corregidos**. |
-| 11 | Low | Huecos de tests negativos, falta `engines.node` y `concurrency` en CI. | **Corregidos** (`12/12` tests en `tests/site.test.ts`, `"engines": { "node": ">=22.18.0" }`, `concurrency` en `ci.yml`). |
-
-## Pruebas ejecutadas
-
-- `npm test`: `12/12` pasando (`94ms`).
-- `npm run lint` / `npm run typecheck` / `npm run build`: OK (`9/9` rutas estáticas, 438ms).
+- **Objetivo**: Revisión independiente del diff v3 (`origin/main...HEAD`) mediante subagente limpio (`research`, solo lectura).
+- **Archivos revisados**: `next.config.ts`, `src/app/global-error.tsx`, `src/app/page.tsx`, `src/components/Navbar.tsx`, `src/components/CaseShowcase.tsx`, `src/app/robots.ts`, `src/app/sitemap.ts`, `tests/site.test.ts`, `.github/workflows/ci.yml`, `DESIGN.md`.
+- **Hallazgos**:
+  1. **Media (`CORP-OG`)**: `Cross-Origin-Resource-Policy: same-origin` aplicado globalmente bloqueaba embeds cross-origin de `/images/editorial-hero.jpg` (OG/Twitter) y `/icon.svg`. → **Corregido** con override `cross-origin` para `/images/(.*)` y `/icon.svg`.
+  2. **Media (`INERT-NULL`)**: `CaseShowcase.tsx` carecía de guarda `if (!portalEl) return;` antes de aplicar `inert` a `document.body.children`. → **Corregido** (excluye además `<script>`).
+  3. **Baja (`GLOBAL-ERR`)**: `global-error.tsx` accedía a `error.digest`/`error.message` sin narrow de `unknown` y no incluía `<title>`. → **Corregido** (`error: unknown`, narrowing seguro y `<title>Error | nyuk.hub</title>`).
+  4. **Baja (`SEO-TEST`)**: El test de `sitemap()`/`robots()` no comprobaba `SITE.url` raíz ni `lastModified`/`changeFrequency`/`priority`. → **Corregido**.
+  5. **Baja (`CI-TAG`)**: Comentario `# v4` podría detallar tag patch exacto; ambos SHAs verificados 100% reales contra GitHub API. → Documentado.
+- **Gravedad máxima**: Media (cero críticos o altos).
+- **Cambios realizados**: 4 correcciones aplicadas en `next.config.ts`, `CaseShowcase.tsx`, `global-error.tsx` y `tests/site.test.ts`.
+- **Archivos modificados**: `next.config.ts`, `src/components/CaseShowcase.tsx`, `src/app/global-error.tsx`, `tests/site.test.ts`, `engineering/reports/skills/19-ai-code-review.md`, `engineering/SKILL_EXECUTION_TRACKER.md`.
+- **Dependencias añadidas/eliminadas**: Ninguna.
+- **Comandos ejecutados**: `npm test`, `npm run lint`, `npm run typecheck`, `npm run build`.
+- **Resultado de pruebas**: `14/14` tests pasando (`93ms`), `0` errores lint/typecheck, `9/9` rutas estáticas (`399ms`).
+- **Comparación antes/después**: Eliminados los 2 riesgos medios (previews OG/favicon cross-origin y guarda nula de `portalRef`).
+- **Pendientes**: Opcional añadir `inert` al drawer móvil en `Navbar.tsx` (similar a `CaseShowcase`).
+- **Riesgos**: Ninguno nuevo.
+- **Estado final**: `COMPLETED`

@@ -23,5 +23,5 @@ Cada cambio real se commitea localmente y se sincroniza en GitHub (`nyukproducti
 | 16 | accessibility-audit | COMPLETED | v3 sincronizado | `engineering/reports/skills/16-accessibility-audit.md` |
 | 17 | testing-engineering | COMPLETED | v3 sincronizado | `engineering/reports/skills/17-testing-engineering.md` |
 | 18 | devops-engineering | COMPLETED | v3 sincronizado | `engineering/reports/skills/18-devops-engineering.md` |
-| 19 | ai-code-review | PENDING | — | `engineering/reports/skills/19-ai-code-review.md` |
+| 19 | ai-code-review | COMPLETED | v3 sincronizado | `engineering/reports/skills/19-ai-code-review.md` |
 | 20 | production-readiness | PENDING | — | `engineering/reports/skills/20-production-readiness.md` |
