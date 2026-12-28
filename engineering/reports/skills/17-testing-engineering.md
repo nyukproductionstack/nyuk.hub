@@ -1,34 +1,15 @@
-# Skill 17 — `testing-engineering`
+# Skill 17 — `testing-engineering` (v3.0)
 
-- **Estado**: `COMPLETED`
-- **Fuente de instrucciones**: Prompt Maestro v2 + `nyuk-hub-web/estandares/07-pruebas-rendimiento.md`.
-- **Fecha**: 2026-12-28
-
-## Decisión técnica
-
-Se utiliza el corredor nativo de Node.js (`node:test` + `node:assert/strict` en Node `v26.13.1`) ejecutando TypeScript directamente sin instalar dependencias externas (`vitest`/`playwright` no instalados sin aprobación).
-
-## Cobertura añadida (`tests/site.test.ts`)
-
-- `normalizeSafeUrl`: HTTPS/HTTP válidos, barra final, rechazo de `javascript:`, `data:`, `ftp:`, cadenas vacías, malformadas y `undefined`.
-- `normalizeWhatsAppNumber`: limpieza de `+`/espacios/guiones, rechazo de números cortos/largos/no numéricos.
-- `buildWhatsAppUrl`: codificación URL y recorte defensivo a 600 caracteres.
-- `serializeJsonLd`: escape de `<` a `\u003c` (prevención de ruptura de `<script type="application/ld+json">`).
-- Integridad de `src/data/content.ts`: 5 servicios, 4 blueprints, 4 fases y FAQs con IDs únicos y campos requeridos.
-
-## Archivos modificados / creados
-
-- `tests/site.test.ts` (creado)
-- `package.json` (scripts `typecheck` y `test`)
-- `tsconfig.json` (`allowImportingTsExtensions: true` compatible con `noEmit: true`)
-
-## Pruebas ejecutadas
-
-- `npm test`: `11/11` tests pasando (`5` suites, `0` fallos, `147ms`).
-- `npm run lint`: OK.
-- `npm run typecheck`: OK.
-- `npm run build`: OK (`9/9` rutas estáticas, 498ms).
-
-## Pendientes
-
-Pruebas E2E automatizadas con Playwright quedan como mejora futura opcional (requieren aprobación para descargar binarios de navegador); el flujo visual se verifica manualmente en el navegador integrado en Skill 20.
+- **Objetivo**: Ampliar cobertura unitaria real hacia las rutas de metadatos SEO (`robots.ts` y `sitemap.ts`) sin añadir dependencias externas.
+- **Archivos revisados**: `tests/site.test.ts`, `src/app/robots.ts`, `src/app/sitemap.ts`.
+- **Hallazgos**: **Baja (`TEST-SEO`)** — las rutas `robots.ts` y `sitemap.ts` no estaban cubiertas por pruebas unitarias.
+- **Gravedad**: Baja.
+- **Cambios realizados**: Import relativo `../lib/site.ts` en `robots.ts` y `sitemap.ts` para compatibilidad directa con `node --test`, más 2 nuevos tests de regresión en `tests/site.test.ts`.
+- **Archivos modificados**: `src/app/robots.ts`, `src/app/sitemap.ts`, `tests/site.test.ts`, `engineering/reports/skills/17-testing-engineering.md`, `engineering/SKILL_EXECUTION_TRACKER.md`.
+- **Dependencias añadidas/eliminadas**: Ninguna.
+- **Comandos ejecutados**: `npm test`, `npm run lint`, `npm run typecheck`, `npm run build`.
+- **Resultado de pruebas**: `14/14` tests pasando (`6` suites, `0` fallos, `112ms`); lint/typecheck/build verdes.
+- **Comparación antes/después**: Cobertura unitaria pasó de `12` a `14` pruebas (`5` → `6` suites).
+- **Pendientes**: Pruebas E2E automatizadas con Playwright quedan opcionales para futuro (requieren aprobación para instalar binarios de navegador).
+- **Riesgos**: Ninguno.
+- **Estado final**: `COMPLETED`

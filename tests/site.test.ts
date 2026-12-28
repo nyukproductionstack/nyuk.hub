@@ -12,6 +12,8 @@ import {
   PROCESS_STAGES,
   FAQS,
 } from "../src/data/content.ts";
+import robots from "../src/app/robots.ts";
+import sitemap from "../src/app/sitemap.ts";
 
 describe("normalizeSafeUrl", () => {
   const fallback = "https://nyukhub.com";
@@ -146,5 +148,27 @@ describe("Integridad de datos editoriales (content.ts)", () => {
     assert.ok(PROCESS_STAGES.length >= 3);
     assert.ok(FAQS.length >= 4);
     assert.equal(new Set(FAQS.map((f) => f.id)).size, FAQS.length);
+  });
+});
+
+describe("Rutas SEO (robots.ts y sitemap.ts)", () => {
+  it("robots permite rastreo y declara sitemap absoluto", () => {
+    const config = robots();
+    assert.ok(String(config.sitemap).startsWith("https://"));
+    assert.ok(String(config.sitemap).endsWith("/sitemap.xml"));
+    assert.deepEqual(config.rules, { userAgent: "*", allow: "/" });
+  });
+
+  it("sitemap incluye las 4 rutas públicas únicas con URL absoluta", () => {
+    const entries = sitemap();
+    const urls = entries.map((e) => e.url);
+    assert.equal(urls.length, 4);
+    assert.equal(new Set(urls).size, 4);
+    for (const u of urls) {
+      assert.ok(u.startsWith("https://"));
+    }
+    assert.ok(urls.some((u) => u.endsWith("/servicios")));
+    assert.ok(urls.some((u) => u.endsWith("/privacidad")));
+    assert.ok(urls.some((u) => u.endsWith("/terminos")));
   });
 });
