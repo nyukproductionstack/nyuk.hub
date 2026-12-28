@@ -2,10 +2,15 @@
 
 import { useState, useRef, useEffect } from "react";
 import { Check, Copy, AlertCircle } from "lucide-react";
+import { useLanguage } from "@/lib/i18n";
+import { HOME_COPY } from "@/data/siteCopy";
 
 type CopyStatus = "idle" | "copied" | "error";
 
 export function CopyEmailButton({ email }: { email: string }) {
+  const { locale } = useLanguage();
+  const copy = HOME_COPY[locale].contact;
+
   const [status, setStatus] = useState<CopyStatus>("idle");
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const mountedRef = useRef(true);
@@ -49,7 +54,7 @@ export function CopyEmailButton({ email }: { email: string }) {
       <button
         type="button"
         onClick={handleCopy}
-        aria-label={`Copiar correo electrónico ${email}`}
+        aria-label={copy.copyAria(email)}
         className="inline-flex min-h-9 items-center gap-2 border-b border-ink/30 pb-1 font-mono text-xs text-ink transition-colors hover:border-red-ink hover:text-red-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-red-ink"
       >
         <span>{email}</span>
@@ -68,9 +73,9 @@ export function CopyEmailButton({ email }: { email: string }) {
         className="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-red-ink"
       >
         {status === "copied"
-          ? "Copiado"
+          ? copy.copied
           : status === "error"
-            ? "No se pudo copiar"
+            ? copy.copyError
             : ""}
       </span>
 
@@ -79,7 +84,7 @@ export function CopyEmailButton({ email }: { email: string }) {
           href={`mailto:${email}`}
           className="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-ink underline underline-offset-4 hover:text-red-ink"
         >
-          Abrir correo
+          {copy.openMail}
         </a>
       ) : null}
     </div>

@@ -2,10 +2,15 @@
 
 import { useRef } from "react";
 import { m, useScroll, useTransform } from "motion/react";
-import { PROCESS_STAGES } from "@/data/content";
+import { useLanguage } from "@/lib/i18n";
+import { HOME_COPY, getLocalizedContent } from "@/data/siteCopy";
 import { EDITORIAL_EASE, VIEWPORT_ONCE } from "./motion/MotionPrimitives";
 
 export function ProcessTimeline() {
+  const { locale } = useLanguage();
+  const copy = HOME_COPY[locale].method;
+  const stages = getLocalizedContent(locale).process;
+
   const containerRef = useRef<HTMLDivElement | null>(null);
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -28,7 +33,7 @@ export function ProcessTimeline() {
       </div>
 
       <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-        {PROCESS_STAGES.map((stage, idx) => (
+        {stages.map((stage, idx) => (
           <m.article
             key={stage.index}
             initial={{ opacity: 0, y: 22 }}
@@ -42,7 +47,6 @@ export function ProcessTimeline() {
             whileHover={{ y: -4 }}
             className="group relative flex flex-col justify-between border-t border-line-red-strong pt-6 transition-colors duration-300 hover:border-on-red lg:border-t-0 lg:pt-0"
           >
-            {/* Marcador de nodo sobre la línea en escritorio */}
             <span
               aria-hidden="true"
               className="mb-5 hidden h-2.5 w-2.5 rounded-full border border-on-red bg-red-canvas transition-transform duration-300 group-hover:scale-125 group-hover:bg-on-red lg:inline-block"
@@ -50,7 +54,9 @@ export function ProcessTimeline() {
 
             <div>
               <div className="flex items-center justify-between font-mono text-[0.68rem] uppercase tracking-[0.16em] text-on-red-muted">
-                <span>FASE {stage.index}</span>
+                <span>
+                  {copy.stagePrefix} {stage.index}
+                </span>
                 <span>{stage.duration}</span>
               </div>
               <h3 className="font-display mt-5 text-3xl leading-tight text-on-red">

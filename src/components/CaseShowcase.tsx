@@ -15,7 +15,9 @@ import {
   GalleryHorizontalEnd,
   MessageCircle,
 } from "lucide-react";
-import { CASE_BLUEPRINTS, type CaseBlueprint } from "@/data/content";
+import { type CaseBlueprint } from "@/data/content";
+import { useLanguage } from "@/lib/i18n";
+import { HOME_COPY, getLocalizedContent } from "@/data/siteCopy";
 import { SITE, buildWhatsAppUrl } from "@/lib/site";
 import { EDITORIAL_EASE, VIEWPORT_ONCE } from "./motion/MotionPrimitives";
 
@@ -24,18 +26,23 @@ type ViewMode = "carousel" | "grid";
 const emptySubscribe = () => () => {};
 
 export function CaseShowcase() {
+  const { locale } = useLanguage();
+  const copy = HOME_COPY[locale].cases;
+  const blueprints = getLocalizedContent(locale).cases;
+
   const isClient = useSyncExternalStore(
     emptySubscribe,
     () => true,
     () => false
   );
   const [view, setView] = useState<ViewMode>("carousel");
-  const [selected, setSelected] = useState<CaseBlueprint | null>(null);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const selected = blueprints.find((b) => b.id === selectedId) ?? null;
   const [carouselState, setCarouselState] = useState({
     activeIndex: 0,
-    snapCount: CASE_BLUEPRINTS.length,
+    snapCount: blueprints.length,
     canPrev: false,
-    canNext: CASE_BLUEPRINTS.length > 1,
+    canNext: blueprints.length > 1,
   });
 
   const portalRef = useRef<HTMLDivElement | null>(null);
@@ -53,11 +60,11 @@ export function CaseShowcase() {
     if (!emblaApi) return;
     setCarouselState({
       activeIndex: emblaApi.selectedScrollSnap(),
-      snapCount: emblaApi.scrollSnapList().length || CASE_BLUEPRINTS.length,
+      snapCount: emblaApi.scrollSnapList().length || blueprints.length,
       canPrev: emblaApi.canScrollPrev(),
       canNext: emblaApi.canScrollNext(),
     });
-  }, [emblaApi]);
+  }, [emblaApi, blueprints.length]);
 
   useEffect(() => {
     if (!emblaApi || view !== "carousel") return;
@@ -101,7 +108,7 @@ export function CaseShowcase() {
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        setSelected(null);
+        setSelectedId(null);
         return;
       }
 
@@ -153,11 +160,9 @@ export function CaseShowcase() {
     }
   };
 
-  if (CASE_BLUEPRINTS.length === 0) {
+  if (blueprints.length === 0) {
     return (
-      <div className="p-8 text-sm text-ink-muted">
-        Aún no hay modelos de implementación publicados.
-      </div>
+      <div className="p-8 text-sm text-ink-muted">{copy.empty}</div>
     );
   }
 
@@ -171,7 +176,7 @@ export function CaseShowcase() {
       type="button"
       onClick={(e) => {
         lastTriggerRef.current = e.currentTarget;
-        setSelected(item);
+        setSelectedId(item.id);
       }}
       initial={inCarousel ? undefined : { opacity: 0, y: 18 }}
       whileInView={inCarousel ? undefined : { opacity: 1, y: 0 }}
@@ -222,7 +227,7 @@ export function CaseShowcase() {
           ))}
         </div>
         <span className="inline-flex shrink-0 items-center gap-1.5 font-mono text-[0.7rem] uppercase tracking-[0.12em] text-red-ink transition-transform duration-250 group-hover:translate-x-1">
-          <span>Leer blueprint</span>
+          <span>{copy.readBlueprint}</span>
           <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-250 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </span>
       </div>
@@ -235,7 +240,7 @@ export function CaseShowcase() {
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line-paper bg-paper-soft/50 px-5 py-3.5 sm:px-8 lg:px-12">
         <div
           role="group"
-          aria-label="Modo de visualización de casos"
+          aria-label={copy.viewModeLabel}
           className="relative inline-grid grid-cols-2 border border-line-paper-strong bg-paper p-0.5"
         >
           <m.span
@@ -253,7 +258,7 @@ export function CaseShowcase() {
             }`}
           >
             <GalleryHorizontalEnd className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Carrusel</span>
+            <span>{copy.carouselBtn}</span>
           </button>
           <button
             type="button"
@@ -264,7 +269,7 @@ export function CaseShowcase() {
             }`}
           >
             <LayoutGrid className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Cuadrícula</span>
+            <span>{copy.gridBtn}</span>
           </button>
         </div>
 
@@ -285,7 +290,7 @@ export function CaseShowcase() {
                 type="button"
                 onClick={() => emblaApi?.scrollPrev()}
                 disabled={!canPrev}
-                aria-label="Caso anterior"
+                aria-label={copy.prevLabel}
                 className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line-paper-strong bg-paper text-ink transition-colors hover:border-red-ink hover:bg-red-ink hover:text-paper focus:outline-none focus-visible:ring-2 focus-visible:ring-red-ink disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:border-line-paper-strong disabled:hover:bg-paper disabled:hover:text-ink"
               >
                 <ArrowLeft className="h-4 w-4" aria-hidden="true" />
@@ -294,7 +299,7 @@ export function CaseShowcase() {
                 type="button"
                 onClick={() => emblaApi?.scrollNext()}
                 disabled={!canNext}
-                aria-label="Siguiente caso"
+                aria-label={copy.nextLabel}
                 className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line-paper-strong bg-paper text-ink transition-colors hover:border-red-ink hover:bg-red-ink hover:text-paper focus:outline-none focus-visible:ring-2 focus-visible:ring-red-ink disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:border-line-paper-strong disabled:hover:bg-paper disabled:hover:text-ink"
               >
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -303,7 +308,7 @@ export function CaseShowcase() {
           </div>
         ) : (
           <span className="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-ink-muted">
-            {CASE_BLUEPRINTS.length} blueprints visibles
+            {copy.visibleCount(blueprints.length)}
           </span>
         )}
       </div>
@@ -328,7 +333,7 @@ export function CaseShowcase() {
               className="cursor-grab overflow-hidden active:cursor-grabbing"
             >
               <div className="-ml-5 flex items-stretch sm:-ml-6">
-                {CASE_BLUEPRINTS.map((item, idx) => (
+                {blueprints.map((item, idx) => (
                   <div
                     key={item.id}
                     className="min-w-0 flex-[0_0_90%] pl-5 sm:flex-[0_0_72%] sm:pl-6 lg:flex-[0_0_46%]"
@@ -342,7 +347,7 @@ export function CaseShowcase() {
             {/* Indicadores rápidos */}
             <div className="mt-6 flex items-center justify-between gap-4">
               <p className="font-mono text-[0.65rem] uppercase tracking-[0.14em] text-ink-muted">
-                Arrastra o usa las flechas para explorar
+                {copy.dragHint}
               </p>
               <div className="flex items-center gap-2">
                 {Array.from({ length: snapCount }).map((_, idx) => (
@@ -350,7 +355,7 @@ export function CaseShowcase() {
                     key={idx}
                     type="button"
                     onClick={() => emblaApi?.scrollTo(idx)}
-                    aria-label={`Ir al slide ${idx + 1}`}
+                    aria-label={copy.goToSlide(idx + 1)}
                     aria-current={activeIndex === idx ? "true" : undefined}
                     className={`h-1.5 transition-all duration-300 ${
                       activeIndex === idx
@@ -371,7 +376,7 @@ export function CaseShowcase() {
             transition={{ duration: 0.28, ease: EDITORIAL_EASE }}
             className="grid gap-px bg-line-paper md:grid-cols-2"
           >
-            {CASE_BLUEPRINTS.map((item, idx) => renderCard(item, idx, false))}
+            {blueprints.map((item, idx) => renderCard(item, idx, false))}
           </m.div>
         )}
       </AnimatePresence>
@@ -392,7 +397,7 @@ export function CaseShowcase() {
                   role="dialog"
                   aria-modal="true"
                   aria-labelledby="case-modal-title"
-                  onClick={() => setSelected(null)}
+                  onClick={() => setSelectedId(null)}
                 >
                   <m.div
                     key="case-sheet"
@@ -411,8 +416,8 @@ export function CaseShowcase() {
                       <button
                         ref={closeBtnRef}
                         type="button"
-                        onClick={() => setSelected(null)}
-                        aria-label="Cerrar caso de estudio"
+                        onClick={() => setSelectedId(null)}
+                        aria-label={copy.modalCloseLabel}
                         className="flex h-9 w-9 items-center justify-center rounded-full border border-line-paper-strong text-ink transition-colors hover:bg-red-ink hover:text-paper focus:outline-none focus-visible:ring-2 focus-visible:ring-red-ink"
                       >
                         <X className="h-4 w-4" />
@@ -422,8 +427,7 @@ export function CaseShowcase() {
                     <div className="space-y-6 p-6 sm:p-8">
                       <div>
                         <p className="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-ink-muted">
-                          Modelo de implementación · Duración típica:{" "}
-                          {selected.duration}
+                          {copy.modalDurationPrefix} {selected.duration}
                         </p>
                         <h3
                           id="case-modal-title"
@@ -436,7 +440,7 @@ export function CaseShowcase() {
                       <div className="grid gap-5 border-y border-line-paper py-5 sm:grid-cols-2">
                         <div>
                           <h4 className="font-mono text-[0.68rem] uppercase tracking-[0.16em] text-red-ink">
-                            El reto operativo
+                            {copy.modalChallenge}
                           </h4>
                           <p className="mt-2 text-sm leading-relaxed text-ink-muted">
                             {selected.challenge}
@@ -444,7 +448,7 @@ export function CaseShowcase() {
                         </div>
                         <div>
                           <h4 className="font-mono text-[0.68rem] uppercase tracking-[0.16em] text-red-ink">
-                            Arquitectura propuesta
+                            {copy.modalArchitecture}
                           </h4>
                           <p className="mt-2 text-sm leading-relaxed text-ink-muted">
                             {selected.architecture}
@@ -454,7 +458,7 @@ export function CaseShowcase() {
 
                       <div>
                         <h4 className="font-mono text-[0.68rem] uppercase tracking-[0.16em] text-ink-muted">
-                          Impacto esperado en negocio
+                          {copy.modalImpact}
                         </h4>
                         <ul className="mt-3 space-y-2">
                           {selected.impact.map((point) => (
@@ -488,18 +492,18 @@ export function CaseShowcase() {
                           className="inline-flex items-center gap-2 rounded-full bg-red-ink px-5 py-2.5 text-xs font-semibold text-paper transition-colors hover:bg-red-deep"
                         >
                           <Calendar className="h-3.5 w-3.5" />
-                          <span>Agendar un caso similar</span>
+                          <span>{copy.modalBookBtn}</span>
                         </a>
                         <a
                           href={buildWhatsAppUrl(
-                            `Hola nyuk.hub, vi el blueprint "${selected.title}" y quiero evaluar algo similar para mi empresa.`
+                            copy.modalWhatsappMsg(selected.title)
                           )}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-2 rounded-full border border-ink/25 px-5 py-2.5 text-xs font-semibold text-ink transition-colors hover:border-red-ink hover:text-red-ink"
                         >
                           <MessageCircle className="h-3.5 w-3.5" />
-                          <span>Hablar por WhatsApp</span>
+                          <span>{copy.modalWhatsappBtn}</span>
                         </a>
                       </div>
                     </div>

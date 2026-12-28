@@ -144,7 +144,7 @@ export function Navbar() {
 
         {/* Navegación horizontal desktop */}
         <nav
-          aria-label="Navegación principal"
+          aria-label={locale === "en" ? "Primary navigation" : "Navegación principal"}
           className="hidden items-center gap-7 lg:flex xl:gap-8"
         >
           {navLinks.map((link) => (

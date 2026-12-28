@@ -3,15 +3,18 @@
 import { useState } from "react";
 import { AnimatePresence, m } from "motion/react";
 import { Plus } from "lucide-react";
-import { FAQS } from "@/data/content";
+import { useLanguage } from "@/lib/i18n";
+import { getLocalizedContent } from "@/data/siteCopy";
 import { EDITORIAL_EASE } from "./motion/MotionPrimitives";
 
 export function FaqAccordion() {
-  const [openId, setOpenId] = useState<string>(FAQS[0].id);
+  const { locale } = useLanguage();
+  const faqs = getLocalizedContent(locale).faqs;
+  const [openId, setOpenId] = useState<string>(faqs[0].id);
 
   return (
     <div className="divide-y divide-line-red border-y border-line-red">
-      {FAQS.map((item, idx) => {
+      {faqs.map((item, idx) => {
         const isOpen = openId === item.id;
         const triggerId = `faq-trigger-${item.id}`;
         const panelId = `faq-panel-${item.id}`;

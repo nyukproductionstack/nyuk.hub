@@ -12,16 +12,20 @@ import {
   MessageCircle,
   Plus,
 } from "lucide-react";
-import { SERVICES } from "@/data/content";
+import { useLanguage } from "@/lib/i18n";
+import { HOME_COPY, getLocalizedContent } from "@/data/siteCopy";
 import { SITE, buildWhatsAppUrl } from "@/lib/site";
 import { EDITORIAL_EASE } from "./motion/MotionPrimitives";
 
 export function ServicesIndex() {
-  const [activeId, setActiveId] = useState<string>(SERVICES[0].id);
+  const { locale } = useLanguage();
+  const copy = HOME_COPY[locale].services;
+  const services = getLocalizedContent(locale).services;
+  const [activeId, setActiveId] = useState<string>(services[0].id);
 
   return (
     <div className="divide-y divide-line-paper border-y border-line-paper">
-      {SERVICES.map((service) => {
+      {services.map((service) => {
         const isOpen = activeId === service.id;
 
         return (
@@ -105,7 +109,7 @@ export function ServicesIndex() {
 
                       <div className="border-l-2 border-red-ink pl-4">
                         <p className="font-mono text-[0.66rem] uppercase tracking-[0.16em] text-red-ink">
-                          Ideal para
+                          {copy.idealForLabel}
                         </p>
                         <p className="mt-1 text-sm leading-relaxed text-ink-muted">
                           {service.idealFor}
@@ -128,7 +132,7 @@ export function ServicesIndex() {
                       <div>
                         <div className="flex items-center justify-between gap-4 border-b border-line-paper pb-3">
                           <span className="font-mono text-[0.68rem] uppercase tracking-[0.16em] text-ink-muted">
-                            Entregables clave
+                            {copy.deliverablesLabel}
                           </span>
                           <span className="inline-flex items-center gap-1.5 font-mono text-[0.68rem] text-red-ink">
                             <Clock className="h-3.5 w-3.5" />
@@ -164,7 +168,7 @@ export function ServicesIndex() {
                           className="inline-flex items-center gap-2 rounded-full bg-red-ink px-5 py-2.5 text-xs font-semibold text-paper transition-transform hover:-translate-y-0.5 hover:bg-red-deep"
                         >
                           <Calendar className="h-3.5 w-3.5" />
-                          <span>Agendar este servicio</span>
+                          <span>{copy.bookBtn}</span>
                         </a>
                         <a
                           href={buildWhatsAppUrl(service.whatsappPrompt)}
@@ -173,14 +177,14 @@ export function ServicesIndex() {
                           className="inline-flex items-center gap-2 rounded-full border border-ink/25 bg-paper px-5 py-2.5 text-xs font-semibold text-ink transition-colors hover:border-red-ink hover:text-red-ink"
                         >
                           <MessageCircle className="h-3.5 w-3.5" />
-                          <span>Consultar por WhatsApp</span>
+                          <span>{copy.whatsappBtn}</span>
                           <ArrowUpRight className="h-3.5 w-3.5" />
                         </a>
                         <Link
                           href={`/servicios#${service.id}`}
                           className="inline-flex items-center gap-1.5 px-2 py-2 font-mono text-[0.68rem] uppercase tracking-[0.12em] text-ink-muted transition-colors hover:text-red-ink"
                         >
-                          <span>Ver detalle</span>
+                          <span>{copy.detailLink}</span>
                           <ArrowRight className="h-3.5 w-3.5" />
                         </Link>
                       </div>

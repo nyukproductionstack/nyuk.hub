@@ -1,22 +1,29 @@
+"use client";
+
 import Link from "next/link";
 import { ArrowUpRight, Calendar, Mail, MessageCircle } from "lucide-react";
 import { SITE, buildWhatsAppUrl } from "@/lib/site";
-import { SERVICES } from "@/data/content";
+import { useLanguage } from "@/lib/i18n";
+import { HOME_COPY, getLocalizedContent } from "@/data/siteCopy";
 
 export function Footer() {
+  const { locale } = useLanguage();
+  const copy = HOME_COPY[locale].footer;
+  const services = getLocalizedContent(locale).services;
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative z-10 border-t border-line-red bg-red-deep text-on-red">
+    <footer className="relative z-10 border-t border-line-red/60 bg-gradient-to-b from-[#160305] via-[#2b0507] to-[#080203] text-on-red">
       <div className="mx-auto max-w-7xl px-5 pt-16 pb-10 sm:px-8 lg:px-10 lg:pt-24">
         <div className="grid gap-12 border-b border-line-red pb-14 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <p className="font-mono text-[0.7rem] uppercase tracking-[0.18em] text-on-red-muted">
-              {SITE.edition} · {SITE.location}
+              {copy.editionLocation}
             </p>
             <p className="font-display mt-5 text-4xl leading-[1.05] text-on-red sm:text-5xl">
-              Tecnología con <em className="italic">claridad editorial</em> para
-              empresas que deciden avanzar.
+              {copy.taglineStart}{" "}
+              <em className="italic">{copy.taglineAccent}</em>{" "}
+              {copy.taglineEnd}
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <a
@@ -26,10 +33,10 @@ export function Footer() {
                 className="inline-flex items-center gap-2 rounded-full bg-paper px-5 py-2.5 text-xs font-semibold text-red-ink transition-transform hover:-translate-y-0.5"
               >
                 <Calendar className="h-3.5 w-3.5" />
-                <span>Reservar agenda</span>
+                <span>{copy.bookBtn}</span>
               </a>
               <a
-                href={buildWhatsAppUrl()}
+                href={buildWhatsAppUrl(HOME_COPY[locale].whatsappFloat.defaultMsg)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-full border border-line-red-strong px-5 py-2.5 text-xs font-medium text-on-red transition-colors hover:bg-on-red/10"
@@ -43,10 +50,10 @@ export function Footer() {
           <div className="grid gap-10 sm:grid-cols-3 lg:col-span-7">
             <div>
               <h2 className="font-mono text-[0.68rem] uppercase tracking-[0.18em] text-on-red-muted">
-                Servicios
+                {copy.servicesHeading}
               </h2>
               <ul className="mt-4 space-y-2.5 text-sm">
-                {SERVICES.map((service) => (
+                {services.map((service) => (
                   <li key={service.id}>
                     <Link
                       href={`/servicios#${service.id}`}
@@ -61,7 +68,7 @@ export function Footer() {
 
             <div>
               <h2 className="font-mono text-[0.68rem] uppercase tracking-[0.18em] text-on-red-muted">
-                Sitio
+                {copy.siteHeading}
               </h2>
               <ul className="mt-4 space-y-2.5 text-sm">
                 <li>
@@ -69,7 +76,7 @@ export function Footer() {
                     href="/"
                     className="text-on-red/90 transition-colors hover:text-on-red hover:underline hover:underline-offset-4"
                   >
-                    Inicio
+                    {copy.links.home}
                   </Link>
                 </li>
                 <li>
@@ -77,7 +84,7 @@ export function Footer() {
                     href="/servicios"
                     className="text-on-red/90 transition-colors hover:text-on-red hover:underline hover:underline-offset-4"
                   >
-                    Catálogo completo
+                    {copy.links.catalog}
                   </Link>
                 </li>
                 <li>
@@ -85,7 +92,7 @@ export function Footer() {
                     href="/#casos"
                     className="text-on-red/90 transition-colors hover:text-on-red hover:underline hover:underline-offset-4"
                   >
-                    Casos representativos
+                    {copy.links.cases}
                   </Link>
                 </li>
                 <li>
@@ -93,7 +100,7 @@ export function Footer() {
                     href="/#metodo"
                     className="text-on-red/90 transition-colors hover:text-on-red hover:underline hover:underline-offset-4"
                   >
-                    Metodología
+                    {copy.links.method}
                   </Link>
                 </li>
                 <li>
@@ -101,7 +108,7 @@ export function Footer() {
                     href="/#faq"
                     className="text-on-red/90 transition-colors hover:text-on-red hover:underline hover:underline-offset-4"
                   >
-                    Preguntas frecuentes
+                    {copy.links.faq}
                   </Link>
                 </li>
               </ul>
@@ -109,7 +116,7 @@ export function Footer() {
 
             <div>
               <h2 className="font-mono text-[0.68rem] uppercase tracking-[0.18em] text-on-red-muted">
-                Contacto directo
+                {copy.contactHeading}
               </h2>
               <ul className="mt-4 space-y-3 text-sm">
                 <li>
@@ -167,19 +174,21 @@ export function Footer() {
         </div>
 
         <div className="flex flex-col justify-between gap-4 pt-6 pb-14 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-on-red-muted sm:flex-row sm:items-center sm:pr-44 sm:pb-2">
-          <p>© {year} {SITE.name}. Todos los derechos reservados.</p>
+          <p>
+            © {year} {SITE.name}. {copy.rights}
+          </p>
           <div className="flex flex-wrap items-center gap-5">
             <Link
               href="/privacidad"
               className="transition-colors hover:text-on-red"
             >
-              Privacidad
+              {copy.privacy}
             </Link>
             <Link
               href="/terminos"
               className="transition-colors hover:text-on-red"
             >
-              Términos
+              {copy.terms}
             </Link>
           </div>
         </div>
