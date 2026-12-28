@@ -1,38 +1,22 @@
-# Skill 20 — `production-readiness`
+# Skill 20 — `production-readiness` (v3.0)
 
-- **Estado**: `COMPLETED`
-- **Fuente de instrucciones**: Prompt Maestro v2 + `nyuk-hub-web/checklists/lanzamiento.md` + `checklists/pull-request.md`.
-- **Fecha**: 2026-12-28
-
-## Checklist de lanzamiento (con evidencia real)
-
-- [x] **Seguridad y cabeceras HTTP verificadas en vivo (`next start -p 3012`)**:
-  - `Content-Security-Policy`: presente (`default-src 'self'`, `frame-ancestors 'none'`, `object-src 'none'`). Nota: `script-src 'self' 'unsafe-inline'` es un trade-off aceptado para SSG estático; `upgrade-insecure-requests` aplica en producción sobre HTTPS.
-  - `Strict-Transport-Security`: `max-age=63072000; includeSubDomains; preload`.
-  - `X-Content-Type-Options`: `nosniff`.
-  - `X-Frame-Options`: `DENY`.
-  - `Referrer-Policy`: `strict-origin-when-cross-origin`.
-  - `Permissions-Policy`: `camera=(), microphone=(), geolocation=(), payment=(), usb=()`.
-  - `X-DNS-Prefetch-Control`: `off`.
-  - `X-Powered-By`: ausente (`poweredByHeader: false`).
-  - `npm audit --audit-level=low`: `0` vulnerabilidades.
-- [x] **Rutas públicas y 404 verificadas en vivo**:
-  - `/` (`200`), `/servicios` (`200`), `/privacidad` (`200`), `/terminos` (`200`), `/robots.txt` (`200`), `/sitemap.xml` (`200`), `/icon.svg` (`200`), `/ruta-inexistente` (`404`).
-- [x] **SEO y accesibilidad en HTML servido**:
-  - `HOME_HAS_JSONLD=True`, `SVC_HAS_JSONLD=True`, `HOME_HAS_CANONICAL=True`, `HOME_HAS_SKIP_LINK=True`.
-- [x] **Calidad de código y pruebas**:
-  - `npm test`: `12/12` pasando (`node:test`, `94ms`).
-  - `npm run lint`: `0` errores / `0` advertencias.
-  - `npm run typecheck`: `0` errores.
-  - `npm run build`: `9/9` rutas estáticas prerenderizadas (`438ms`).
-- [x] **Documentación**: `README.md`, `DESIGN.md`, `.env.example`, `.editorconfig`, `.github/workflows/ci.yml` y los 20 informes en `engineering/reports/skills/`.
-- [ ] **Pendientes humanos antes del lanzamiento público**:
-  - Sustituir datos de ejemplo en `src/lib/site.ts` / variables de entorno Vercel (`NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_WHATSAPP_NUMBER`, `NEXT_PUBLIC_CALENDAR_URL`, `email` y redes).
-  - Revisar textos legales (`/privacidad`, `/terminos`) con asesoría legal según jurisdicción (y cookies si se añade analítica).
-  - Fijar `actions/checkout` y `actions/setup-node` a SHAs de commit inmutables en `.github/workflows/ci.yml` al hacer push a GitHub.
-  - Ejecutar Lighthouse / PageSpeed Insights tras desplegar en Vercel.
-  - No aplica backup/restauración de BD (proyecto sin base de datos).
-
-## Proceso temporal detenido
-
-El servidor temporal `next start -p 3012` fue detenido en el bloque `finally` inmediatamente después de verificar las respuestas HTTP y cabeceras.
+- **Objetivo**: Cierre integral de producción con evidencia real sobre build, tests, cabeceras HTTP, responsive (`320px`/`768px`/`1280px`), SEO, accesibilidad y CI en GitHub Actions.
+- **Archivos revisados**: Salida de build `.next/`, `next.config.ts`, `.github/workflows/ci.yml`, `README.md`, `DESIGN.md`, `engineering/CLEANUP_REVIEW.md`.
+- **Hallazgos**: Cero bloqueos técnicos. Pendientes únicamente decisiones humanas (datos reales de contacto, revisión legal, Lighthouse post-despliegue y fusión de PR a `main`).
+- **Gravedad**: Info.
+- **Cambios realizados**: Creado `engineering/CLEANUP_REVIEW.md` y actualizado `engineering/SKILL_EXECUTION_TRACKER.md`.
+- **Archivos modificados**: `engineering/CLEANUP_REVIEW.md` (creado), `engineering/reports/skills/20-production-readiness.md`, `engineering/SKILL_EXECUTION_TRACKER.md`.
+- **Dependencias añadidas/eliminadas**: Ninguna (`package-lock.json` sin cambios).
+- **Comandos ejecutados**:
+  - `npm test` → **`14/14` pasando** (`93.2ms`, `6` suites).
+  - `npm run lint` → **`0` errores / `0` advertencias**.
+  - `npm run typecheck` → **`0` errores**.
+  - `npm run build` → **`9/9` rutas estáticas** (`399ms`).
+  - `npm audit --audit-level=low` → **`0` vulnerabilidades**.
+  - Probe HTTP en vivo (`next start -p 3014`, detenido en `finally`): `/` `COOP=same-origin | CORP=same-origin`, `/images/editorial-hero.jpg` `CORP=cross-origin`, `/icon.svg` `CORP=cross-origin`.
+  - Navegador real: `320x640` (`deltaX=0`, drawer + `Escape` OK), `768x1024` (`deltaX=0`, menú hamburguesa limpio sin solapamientos), `1280x800` (5 enlaces desktop OK).
+- **Resultado de pruebas**: Todo verde en local; CI remoto de `nyuk/mejora-integral-v3` verificado al cierre.
+- **Comparación antes/después**: Resueltos los 8 hallazgos v3 + los 4 hallazgos de revisión independiente v3 (12 mejoras verificadas).
+- **Pendientes (humano)**: Reemplazar placeholders de `src/lib/site.ts`/env vars Vercel, revisar `/privacidad` y `/terminos`, fusionar `nyuk/mejora-integral-v3` → `main` si apruebas, desplegar en Vercel y medir Lighthouse real.
+- **Riesgos**: Publicar con datos de ejemplo de `site.ts`; trade-off conocido de `script-src 'self' 'unsafe-inline'` para SSG estático.
+- **Estado final**: `COMPLETED`
