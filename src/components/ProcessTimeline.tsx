@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { m, useScroll, useTransform } from "motion/react";
 import { useLanguage } from "@/lib/i18n";
 import { HOME_COPY, getLocalizedContent } from "@/data/siteCopy";
+import { CheckCircle, ClockCircle } from "@/components/ui/ReiconMap";
 import { EDITORIAL_EASE, VIEWPORT_ONCE } from "./motion/MotionPrimitives";
 
 export function ProcessTimeline() {
@@ -21,22 +22,28 @@ export function ProcessTimeline() {
 
   return (
     <div ref={containerRef} className="relative mt-10">
+      {/* Resplandor ambiental sutil detrás de las tarjetas de cristal */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -inset-x-4 top-8 -bottom-4 rounded-[3rem] bg-[radial-gradient(ellipse_at_25%_20%,rgba(255,46,58,0.22),transparent_55%),radial-gradient(ellipse_at_80%_75%,rgba(255,255,255,0.12),transparent_52%)] blur-2xl"
+      />
+
       {/* Línea base + línea de progreso vinculada al scroll (escritorio) */}
       <div
         aria-hidden="true"
-        className="relative mb-8 hidden h-px w-full bg-line-red lg:block"
+        className="relative mb-8 hidden h-px w-full bg-white/20 lg:block"
       >
         <m.div
           style={{ scaleX: lineScaleX, transformOrigin: "left center" }}
-          className="h-full w-full bg-on-red"
+          className="h-full w-full bg-gradient-to-r from-[#ff3b47] via-white to-[#ff3b47]"
         />
       </div>
 
-      <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="relative grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {stages.map((stage, idx) => (
           <m.article
             key={stage.index}
-            initial={{ opacity: 0, y: 22 }}
+            initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={VIEWPORT_ONCE}
             transition={{
@@ -44,31 +51,48 @@ export function ProcessTimeline() {
               delay: idx * 0.08,
               ease: EDITORIAL_EASE,
             }}
-            whileHover={{ y: -4 }}
-            className="group relative flex flex-col justify-between border-t border-line-red-strong pt-6 transition-colors duration-300 hover:border-on-red lg:border-t-0 lg:pt-0"
+            whileHover={{ y: -6 }}
+            className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-white/20 bg-white/[0.07] p-6 backdrop-blur-2xl transition-all duration-300 hover:border-white/35 hover:bg-white/[0.11] sm:p-7"
+            style={{
+              boxShadow:
+                "inset 0 1px 0 0 rgba(255, 255, 255, 0.28), inset 0 -1px 0 0 rgba(255, 255, 255, 0.06), 0 24px 56px -24px rgba(0, 0, 0, 0.85)",
+            }}
           >
+            {/* Reflejo especular estilo cristal iOS */}
             <span
               aria-hidden="true"
-              className="mb-5 hidden h-2.5 w-2.5 rounded-full border border-on-red bg-red-canvas transition-transform duration-300 group-hover:scale-125 group-hover:bg-on-red lg:inline-block"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/[0.14] via-transparent to-[#ff2e3a]/[0.08] opacity-90 transition-opacity duration-300 group-hover:opacity-100"
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-5 top-0 h-px bg-gradient-to-r from-transparent via-white/55 to-transparent"
             />
 
-            <div>
-              <div className="font-condensed flex items-center justify-between text-[0.8rem] font-semibold uppercase tracking-[0.12em] text-on-red-muted">
-                <span className="font-block text-[0.72rem] text-[#ff4a55]">
+            <div className="relative z-10">
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-flex items-center rounded-full border border-[#ff4a55]/40 bg-[#ff2e3a]/15 px-3 py-1 font-condensed text-[0.74rem] font-bold uppercase tracking-[0.12em] text-[#ff707a]">
                   {copy.stagePrefix} {stage.index}
                 </span>
-                <span>{stage.duration}</span>
+                <span className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-1 font-condensed text-[0.72rem] font-semibold uppercase tracking-[0.06em] text-white/90">
+                  <ClockCircle size={13} weight="Filled" />
+                  <span>{stage.duration}</span>
+                </span>
               </div>
-              <h3 className="font-impact mt-4 text-3xl uppercase leading-tight text-on-red sm:text-[2.1rem]">
+
+              <h3 className="font-display mt-5 text-[1.45rem] leading-[1.15] text-white sm:text-[1.6rem]">
                 {stage.title}
               </h3>
-              <p className="mt-3 text-sm leading-relaxed text-on-red-muted">
+              <p className="mt-3 text-[0.92rem] font-medium leading-relaxed text-white/80">
                 {stage.description}
               </p>
             </div>
 
-            <p className="mt-6 flex items-center gap-2 border-t border-line-red pt-3 font-mono text-[0.66rem] uppercase tracking-[0.12em] text-on-red transition-transform duration-300 group-hover:translate-x-1">
-              <span aria-hidden="true">→</span>
+            <p className="relative z-10 mt-6 flex items-center gap-2 border-t border-white/15 pt-4 text-xs font-semibold tracking-[0.03em] text-white/95 transition-transform duration-300 group-hover:translate-x-1">
+              <CheckCircle
+                size={16}
+                weight="Filled"
+                className="shrink-0 text-[#ff4a55]"
+              />
               <span>{stage.output}</span>
             </p>
           </m.article>

@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef, useCallback, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import useEmblaCarousel from "embla-carousel-react";
-import { AnimatePresence, m } from "motion/react";
+import { AnimatePresence, m, useReducedMotion, useScroll, useTransform } from "motion/react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -36,6 +36,7 @@ export function CaseShowcase() {
     () => true,
     () => false
   );
+  const shouldReduceMotion = useReducedMotion();
   const [view, setView] = useState<ViewMode>("carousel");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const selected = blueprints.find((b) => b.id === selectedId) ?? null;
@@ -45,6 +46,17 @@ export function CaseShowcase() {
     canPrev: false,
     canNext: blueprints.length > 1,
   });
+
+  const scrollTrackRef = useRef<HTMLDivElement | null>(null);
+  const { scrollYProgress: carouselScrollProgress } = useScroll({
+    target: scrollTrackRef,
+    offset: ["start end", "end start"],
+  });
+  const scrollGlideX = useTransform(
+    carouselScrollProgress,
+    [0.1, 0.9],
+    shouldReduceMotion ? [0, 0] : [28, -96]
+  );
 
   const portalRef = useRef<HTMLDivElement | null>(null);
   const dialogRef = useRef<HTMLDivElement | null>(null);
@@ -322,6 +334,7 @@ export function CaseShowcase() {
         {view === "carousel" ? (
           <m.div
             key="carousel"
+            ref={scrollTrackRef}
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
@@ -336,7 +349,10 @@ export function CaseShowcase() {
               ref={emblaRef}
               className="cursor-grab overflow-hidden active:cursor-grabbing"
             >
-              <div className="-ml-5 flex items-stretch sm:-ml-6">
+              <m.div
+                style={{ x: scrollGlideX }}
+                className="-ml-5 flex items-stretch will-change-transform sm:-ml-6"
+              >
                 {blueprints.map((item, idx) => (
                   <div
                     key={item.id}
@@ -345,7 +361,7 @@ export function CaseShowcase() {
                     {renderCard(item, idx, true)}
                   </div>
                 ))}
-              </div>
+              </m.div>
             </div>
 
             {/* Indicadores rápidos */}
