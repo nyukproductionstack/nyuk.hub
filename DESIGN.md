@@ -43,11 +43,16 @@ Editorial, precisa, sobria y contemporánea. Se aleja del clichés oscuro/neón 
 - **Botones de acción (CTAs)**: forma píldora (`rounded-full`) para diferenciarlos de los bloques editoriales rectos.
 - **Chips técnicos y marcos de imagen**: bordes rectos con hairline (`border`).
 
-## Movimiento
+## Movimiento, scroll y carrusel
 
-- Curva editorial unificada: `--ease-editorial: cubic-bezier(0.22, 1, 0.36, 1)`.
-- Entrada de hero: `.animate-rise`, `.animate-rise-delay-1`, `.animate-rise-delay-2` (solo `transform` y `opacity`).
-- Indicador de lectura y microinteracciones siempre bajo `@media (prefers-reduced-motion: reduce)` y `@supports`.
+- **Librerías adoptadas (MIT, verificadas en GitHub API 2026-12-28):**
+  - `motion` (`motion/react` con `<LazyMotion features={domAnimation} strict>` y `<MotionConfig reducedMotion="user">`).
+  - `embla-carousel-react` para el carrusel táctil/arrastrable/teclado de `CaseShowcase` (con vista alternativa en cuadrícula).
+- **Curva editorial unificada:** `--ease-editorial: cubic-bezier(0.22, 1, 0.36, 1)` (`EDITORIAL_EASE`).
+- **Primitivas (`src/components/motion/`):** `EditorialReveal`, `EditorialRule`, `EditorialStagger`, `EditorialStaggerItem` y `EditorialTiltCard` (`viewport={{ once: true, amount: "some" }}`, solo `transform` y `opacity`).
+- **Hero y scroll:** `HeroPlateParallax` (parallax vertical `useScroll`/`useTransform` + inclinación sutil con puntero fino), `EditorialMarquee` (CSS puro GPU, pausa en hover) y `ProcessTimeline` (línea de progreso vinculada al scroll).
+- **Acordeones y modales:** `AnimatePresence` con altura/opacidad fluida en `ServicesIndex` y `FaqAccordion`; drawer móvil y modal de blueprints en `createPortal` con `inert`, focus-trap y `Escape`.
+- **Accesibilidad:** todo movimiento respeta `@media (prefers-reduced-motion: reduce)` y `<MotionConfig reducedMotion="user">`.
 
 ## Qué evitar
 
