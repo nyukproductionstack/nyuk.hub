@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-red-canvas: #c11d1f;
+  --color-red-deep: #961416;
+  --color-red-ink: #b21719;
+  --color-paper: #faf5ee;
+  --color-paper-soft: #f2ebe0;
+  --color-ink: #171010;
+  --color-ink-muted: #524240;
+  --color-on-red: #fffdf8;
+  --color-on-red-muted: #fde5df;
+  --color-line-red: rgba(255, 253, 248, 0.24);
+  --color-line-red-strong: rgba(255, 253, 248, 0.48);
+  --color-line-paper: rgba(23, 16, 16, 0.14);
+  --color-line-paper-strong: rgba(23, 16, 16, 0.28);
+
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+  --font-sans: var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+
+  --shadow-sheet: 0 24px 60px -28px rgba(58, 5, 7, 0.55);
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+  background-color: #c11d1f;
+}
+
+body {
+  background-color: #c11d1f;
+  color: #fffdf8;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Textura sutil de papel editorial sobre el lienzo rojo */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  opacity: 0.045;
+  contain: strict;
+  transform: translateZ(0);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+::selection {
+  background-color: #faf5ee;
+  color: #b21719;
+}
+
+.editorial-sheet {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-sheet);
+}
+
+.font-display {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+@keyframes editorial-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-rise {
+  animation: editorial-rise 0.7s var(--ease-editorial) both;
+}
+
+.animate-rise-delay-1 {
+  animation: editorial-rise 0.75s var(--ease-editorial) 0.08s both;
+}
+
+.animate-rise-delay-2 {
+  animation: editorial-rise 0.8s var(--ease-editorial) 0.16s both;
+}
+
+@keyframes panel-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-panel {
+  animation: panel-reveal 0.24s var(--ease-editorial) both;
+}
+
+/* Progreso de lectura editorial sin JS (mejora progresiva) */
+@keyframes scroll-progress-scale {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.scroll-progress-bar {
+  display: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  .scroll-progress-bar {
+    display: block;
+    transform-origin: left center;
+    animation: scroll-progress-scale linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-progress-bar {
+    display: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-rise,
+  .animate-rise-delay-1,
+  .animate-rise-delay-2,
+  .animate-panel {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
