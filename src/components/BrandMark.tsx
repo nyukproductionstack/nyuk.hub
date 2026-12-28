@@ -27,10 +27,10 @@ export function BrandMark({
       return;
     }
 
-    const start = window.setTimeout(() => setStep(0), 250);
+    const start = window.setTimeout(() => setStep(0), 320);
     const interval = window.setInterval(() => {
       setStep((prev) => (prev + 1) % WAVE_SEQUENCE.length);
-    }, 170);
+    }, 290);
 
     return () => {
       window.clearTimeout(start);
@@ -64,7 +64,7 @@ export function BrandMark({
           return (
             <span
               key={`${ch}-${idx}`}
-              className={`inline-block transition-all duration-200 ease-out will-change-transform ${
+              className={`inline-block transition-all duration-300 ease-out will-change-transform ${
                 isDot ? "mx-[1px] text-[#ff2432]" : "text-white"
               } ${
                 isActive
