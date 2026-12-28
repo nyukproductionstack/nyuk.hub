@@ -5,7 +5,7 @@ Cada cambio real se commitea localmente y se sincroniza en GitHub (`nyukproducti
 
 | N.º | Skill | Estado v3.0 | Commit remoto / nota | Informe |
 | --- | --- | --- | --- | --- |
-| 01 | web-project-audit | PENDING | — | `engineering/reports/skills/01-web-project-audit.md` |
+| 01 | web-project-audit | COMPLETED | v3 sincronizado | `engineering/reports/skills/01-web-project-audit.md` |
 | 02 | architecture-audit | PENDING | — | `engineering/reports/skills/02-architecture-audit.md` |
 | 03 | clean-code-refactor | PENDING | — | `engineering/reports/skills/03-clean-code-refactor.md` |
 | 04 | frontend-engineering | PENDING | — | `engineering/reports/skills/04-frontend-engineering.md` |
