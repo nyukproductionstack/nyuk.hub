@@ -1,25 +1,17 @@
-# Skill 18 — `devops-engineering`
+# Skill 18 — `devops-engineering` (v3.0)
 
-- **Estado**: `COMPLETED`
-- **Fuente de instrucciones**: Prompt Maestro v2 + `nyuk-hub-web/estandares/08-git-entregas.md`.
-- **Fecha**: 2026-12-28
-
-## Cambios aplicados
-
-| ID | Gravedad | Hallazgo | Resolución |
-| --- | --- | --- | --- |
-| DO-01 | Media | Sin pipeline CI automatizado. | Creado `.github/workflows/ci.yml` (`npm ci`, `lint`, `typecheck`, `test`, `build`, `npm audit --omit=dev --audit-level=high`) con `permissions: { contents: read }` y `node-version: 24` (soporte nativo de `node --test` con `.ts`). |
-| DO-02 | Baja | Sin `.editorconfig` estándar del equipo. | Creado `.editorconfig` alineado con `nyuk-hub-web/.editorconfig` (UTF-8, LF, 2 espacios). |
-| DO-03 | Baja | `README.md` desactualizado respecto a `DESIGN.md`, `test`, `typecheck`, seguridad y rollback. | Actualizado `README.md`. |
-
-## Archivos modificados / creados
-
-- `.editorconfig` (creado)
-- `.github/workflows/ci.yml` (creado)
-- `README.md` (actualizado)
-
-## Pendientes (requiere GitHub / humano)
-
-- El workflow `.github/workflows/ci.yml` no se ha ejecutado aún en GitHub Actions porque no se ha hecho `push` (prohibido sin aprobación humana).
-- Antes de activarlo en producción, fijar `actions/checkout` y `actions/setup-node` a sus SHA de commit inmutables (no se inventan SHAs locales).
-- Configurar monitoreo/alertas en Vercel tras el despliegue (Vercel Analytics / Speed Insights si se desea).
+- **Objetivo**: Cerrar el riesgo de etiquetas flotantes (`@v4`) en CI fijando acciones de terceros a SHA inmutables reales (según `estandares/08-git-entregas.md`).
+- **Archivos revisados**: `.github/workflows/ci.yml`, `README.md`, `package.json`, `.editorconfig`.
+- **Hallazgos**: **Media (`CI-SHA`)** — `actions/checkout@v4` y `actions/setup-node@v4` usaban etiquetas mutables.
+- **Gravedad**: Media (seguridad de cadena de suministro).
+- **Cambios realizados**: Fijadas ambas acciones a los SHAs reales consultados vía GitHub API:
+  - `actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4`
+  - `actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4`
+- **Archivos modificados**: `.github/workflows/ci.yml`, `engineering/reports/skills/18-devops-engineering.md`, `engineering/SKILL_EXECUTION_TRACKER.md`.
+- **Dependencias añadidas/eliminadas**: Ninguna.
+- **Comandos ejecutados**: Consulta de tags reales vía `gh api repos/actions/*/git/ref/tags/v4`; verificación CI en GitHub Actions (`nyuk/mejora-integral-v3`).
+- **Resultado de pruebas**: CI previo en `main` (`52311907638`) `success`; nuevo run con SHAs fijados se comprueba en Skill 20.
+- **Comparación antes/después**: Etiquetas mutables `@v4` → SHAs criptográficos inmutables.
+- **Pendientes**: Monitoreo/alertas post-despliegue en Vercel.
+- **Riesgos**: Ninguno; las actualizaciones de acciones requerirán actualizar el SHA (se puede evaluar Renovate/Dependabot).
+- **Estado final**: `COMPLETED`
