@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Calendar, Mail, MessageCircle } from "lucide-react";
 import { SITE, buildWhatsAppUrl } from "@/lib/site";
@@ -17,9 +18,18 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-5 pt-16 pb-10 sm:px-8 lg:px-10 lg:pt-24">
         <div className="grid gap-12 border-b border-line-red pb-14 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <p className="font-mono text-[0.7rem] uppercase tracking-[0.18em] text-on-red-muted">
-              {copy.editionLocation}
-            </p>
+            <div className="flex items-center gap-3.5">
+              <Image
+                src="/images/nyuk-hub-logo.png"
+                alt={SITE.name}
+                width={44}
+                height={44}
+                className="rounded-xl ring-1 ring-white/15"
+              />
+              <p className="font-mono text-[0.7rem] uppercase tracking-[0.18em] text-on-red-muted">
+                {copy.editionLocation}
+              </p>
+            </div>
             <p className="font-display mt-5 text-4xl leading-[1.05] text-on-red sm:text-5xl">
               {copy.taglineStart}{" "}
               <em className="italic">{copy.taglineAccent}</em>{" "}

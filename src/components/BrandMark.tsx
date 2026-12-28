@@ -1,34 +1,29 @@
+import Image from "next/image";
 import Link from "next/link";
 import { SITE } from "@/lib/site";
 
 export function BrandMark({
-  tone = "on-red",
   className = "",
+  size = 42,
 }: {
   tone?: "on-red" | "on-paper";
   className?: string;
+  size?: number;
 }) {
-  const textColor = tone === "on-red" ? "text-on-red" : "text-ink";
-  const boxBorder =
-    tone === "on-red" ? "border-on-red/50" : "border-red-ink/30";
-  const dotBg = tone === "on-red" ? "bg-on-red" : "bg-red-ink";
-
   return (
     <Link
       href="/"
-      className={`group inline-flex items-center gap-2.5 whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-on-red ${className}`}
+      className={`group inline-flex shrink-0 items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-xl ${className}`}
       aria-label={`${SITE.name} — Inicio`}
     >
-      <span
-        className={`flex h-7 w-7 items-center justify-center border ${boxBorder} font-mono text-xs font-medium tracking-tighter ${textColor} transition-transform duration-300 group-hover:scale-105`}
-      >
-        n.
-      </span>
-      <span
-        className={`text-[1.125rem] font-semibold tracking-[-0.03em] ${textColor}`}
-      >
-        nyuk<span className={`mx-[1px] inline-block h-1.5 w-1.5 rounded-full ${dotBg}`} />hub
-      </span>
+      <Image
+        src="/images/nyuk-hub-logo.png"
+        alt={SITE.name}
+        width={size}
+        height={size}
+        preload
+        className="rounded-xl ring-1 ring-white/12 transition-transform duration-300 group-hover:scale-105"
+      />
     </Link>
   );
 }

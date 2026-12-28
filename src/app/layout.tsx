@@ -82,6 +82,10 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
+  icons: {
+    icon: [{ url: "/images/nyuk-hub-logo.png", type: "image/png" }],
+    apple: "/images/nyuk-hub-logo.png",
+  },
   title: {
     default: `${SITE.name} — ${SITE.tagline}`,
     template: `%s | ${SITE.name}`,
