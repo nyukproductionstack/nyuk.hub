@@ -17,19 +17,19 @@ import {
 export const MARQUEE_ITEMS: Record<Locale, readonly string[]> = {
   es: [
     "Software a medida",
-    "Automatización & IA",
-    "Cloud & APIs",
-    "Apps móviles & UX/UI",
-    "Consultoría tecnológica",
-    "Entregas semanales",
+    "Automatización e IA",
+    "Cloud y APIs",
+    "Apps móviles",
+    "Diseño UX/UI",
+    "Consultoría",
   ],
   en: [
     "Custom software",
     "Automation & AI",
     "Cloud & APIs",
-    "Mobile apps & UX/UI",
-    "Tech consulting",
-    "Weekly deliveries",
+    "Mobile apps",
+    "UX/UI design",
+    "Consulting",
   ],
 };
 
@@ -151,121 +151,118 @@ export interface HomeSectionCopy {
 
 export const HOME_COPY: Record<Locale, HomeSectionCopy> = {
   es: {
-    marqueeLabel: "Especialidades y ritmo de trabajo",
+    marqueeLabel: "Especialidades de nyuk.hub",
     services: {
-      eyebrow: "01 / CAPACIDADES & SERVICIOS",
-      titleStart: "Cinco disciplinas para construir, automatizar y escalar tu",
+      eyebrow: "Servicios",
+      titleStart: "Lo que hacemos para escalar tu",
       titleAccent: "operación",
       description:
-        "Desde una automatización puntual hasta la arquitectura completa de tu plataforma empresarial. Explora cada línea o solicita un diagnóstico directo.",
-      catalogLink: "Ver catálogo detallado",
-      footerPrompt:
-        "¿No sabes por cuál línea empezar? Te orientamos en 30 minutos.",
-      footerCta: "Conversar por WhatsApp",
+        "Desde una automatización puntual hasta tu plataforma empresarial completa. Abre cada línea para ver entregables y plazos.",
+      catalogLink: "Ver catálogo",
+      footerPrompt: "¿No sabes por dónde empezar? Te orientamos en 30 minutos.",
+      footerCta: "Escribir por WhatsApp",
       footerWhatsappMsg:
-        "Hola nyuk.hub, quiero que me orienten sobre qué solución tecnológica conviene más para mi empresa.",
-      deliverablesLabel: "Entregables clave",
+        "Hola nyuk.hub, quiero que me orienten sobre qué solución conviene más para mi empresa.",
+      deliverablesLabel: "Qué incluye",
       idealForLabel: "Ideal para",
-      bookBtn: "Agendar este servicio",
+      bookBtn: "Agendar llamada",
       whatsappBtn: "Consultar por WhatsApp",
       detailLink: "Ver detalle",
     },
     approach: {
-      eyebrow: "02 / ENFOQUE EDITORIAL",
-      titleStart: "Menos ruido técnico. Más",
+      eyebrow: "Enfoque",
+      titleStart: "Menos ruido. Más",
       titleAccent: "sistemas",
-      titleEnd: "que hacen crecer el negocio.",
+      titleEnd: "que funcionan.",
       description:
-        "Muchas agencias entregan código que nadie entiende o promesas difíciles de medir. En nyuk.hub trabajamos como tu socio técnico: claridad en la estrategia, rigor en la ingeniería y diseño que eleva la percepción de tu empresa.",
+        "Trabajamos directo contigo: estrategia clara, ingeniería limpia y diseño que se entiende a la primera.",
     },
     cases: {
-      eyebrow: "03 / MODELOS DE IMPLEMENTACIÓN",
-      titleStart: "Blueprints listos para adaptar a tu",
+      eyebrow: "Casos de estudio",
+      titleStart: "Soluciones listas para tu",
       titleAccent: "industria",
       description:
-        "Ejemplos representativos de las arquitecturas y soluciones que construimos. Desliza el carrusel o cambia a cuadrícula para inspeccionar cada blueprint.",
-      viewModeLabel: "Modo de visualización de casos",
+        "Arquitecturas reales que adaptamos a tu empresa. Desliza o cambia a cuadrícula para revisar cada caso.",
+      viewModeLabel: "Vista de casos",
       carouselBtn: "Carrusel",
       gridBtn: "Cuadrícula",
       prevLabel: "Caso anterior",
       nextLabel: "Siguiente caso",
-      visibleCount: (n) => `${n} blueprints visibles`,
-      dragHint: "Arrastra o usa las flechas para explorar",
-      goToSlide: (n) => `Ir al slide ${n}`,
-      readBlueprint: "Leer blueprint",
-      empty: "Aún no hay modelos de implementación publicados.",
-      modalCloseLabel: "Cerrar caso de estudio",
-      modalDurationPrefix: "Modelo de implementación · Duración típica:",
-      modalChallenge: "El reto operativo",
-      modalArchitecture: "Arquitectura propuesta",
-      modalImpact: "Impacto esperado en negocio",
-      modalBookBtn: "Agendar un caso similar",
+      visibleCount: (n) => `${n} casos`,
+      dragHint: "Arrastra o usa las flechas",
+      goToSlide: (n) => `Ir al caso ${n}`,
+      readBlueprint: "Ver caso",
+      empty: "Aún no hay casos publicados.",
+      modalCloseLabel: "Cerrar",
+      modalDurationPrefix: "Plazo estimado:",
+      modalChallenge: "El reto",
+      modalArchitecture: "La solución",
+      modalImpact: "Resultados esperados",
+      modalBookBtn: "Quiero algo similar",
       modalWhatsappBtn: "Hablar por WhatsApp",
       modalWhatsappMsg: (title) =>
-        `Hola nyuk.hub, vi el blueprint "${title}" y quiero evaluar algo similar para mi empresa.`,
+        `Hola nyuk.hub, vi el caso "${title}" y quiero evaluar algo similar para mi empresa.`,
     },
     method: {
-      eyebrow: "04 / CÓMO TRABAJAMOS",
-      titleStart: "De la conversación a",
+      eyebrow: "Proceso",
+      titleStart: "De la idea a",
       titleAccent: "producción",
-      titleEnd: "en cuatro fases claras.",
+      titleEnd: "en cuatro pasos.",
       description:
-        "Sin procesos eternos ni sorpresas de alcance. Cada etapa cierra con un entregable concreto y validado por tu equipo.",
-      stagePrefix: "FASE",
+        "Cada etapa cierra con un entregable concreto validado por tu equipo.",
+      stagePrefix: "PASO",
     },
     stack: {
-      eyebrow: "05 / ECOSISTEMA TÉCNICO",
-      titleStart: "Tecnología probada, moderna y",
-      titleAccent: "mantenible",
+      eyebrow: "Tecnología",
+      titleStart: "Herramientas sólidas y",
+      titleAccent: "mantenibles",
       description:
-        "Elegimos herramientas sólidas con gran ecosistema para que tu producto no quede atado a tecnologías oscuras.",
+        "Usamos tecnologías probadas para que tu proyecto nunca quede atado a un proveedor.",
     },
     faq: {
-      eyebrow: "06 / PREGUNTAS FRECUENTES",
+      eyebrow: "Preguntas frecuentes",
       titleStart: "Todo claro desde el",
       titleAccent: "primer",
       titleEnd: "día.",
       description:
-        "Si tu empresa tiene requerimientos específicos de seguridad, cumplimiento o integración, lo revisamos directo en la sesión de diagnóstico.",
+        "Si necesitas revisar seguridad, cumplimiento o integraciones, lo vemos en la primera llamada.",
     },
     contact: {
-      eyebrow: "07 / SIGUIENTE PASO",
-      titleStart: "Construyamos la próxima",
-      titleAccent: "ventaja",
-      titleEnd: "tecnológica de tu empresa.",
+      eyebrow: "Contacto",
+      titleStart: "Hablemos de tu próximo",
+      titleAccent: "proyecto",
+      titleEnd: "",
       description:
-        "Elige el canal que prefieras: agenda una videollamada de 30 minutos directamente en nuestro calendario o escríbenos por WhatsApp para una conversación ágil.",
-      orEmail: "O escríbenos a",
+        "Agenda una videollamada de 30 minutos o escríbenos directo por WhatsApp.",
+      orEmail: "O por correo",
       copied: "Copiado",
       copyError: "No se pudo copiar",
       openMail: "Abrir correo",
-      copyAria: (email) => `Copiar correo electrónico ${email}`,
-      calEyebrow: "Canal 01 · Agenda",
-      calTitle: "Agendar en calendario",
-      calDesc:
-        "Sesión estratégica de 30 min para revisar alcance, tiempos y enfoque técnico recomendado.",
+      copyAria: (email) => `Copiar correo ${email}`,
+      calEyebrow: "Agenda",
+      calTitle: "Reservar llamada",
+      calDesc: "30 minutos para revisar alcance, tiempos y enfoque.",
       calCta: "Elegir horario",
-      waEyebrow: "Canal 02 · Directo",
+      waEyebrow: "Directo",
       waTitle: "Escribir por WhatsApp",
-      waDesc:
-        "Cuéntanos en dos líneas qué necesitas resolver y te respondemos con los siguientes pasos.",
+      waDesc: "Cuéntanos qué necesitas resolver y te respondemos rápido.",
       waCta: "Abrir chat",
     },
     footer: {
-      editionLocation: "EDICIÓN 2026 · LATAM · Remoto Global",
-      taglineStart: "Tecnología con",
-      taglineAccent: "claridad editorial",
-      taglineEnd: "para empresas que deciden avanzar.",
-      bookBtn: "Reservar agenda",
+      editionLocation: "LATAM · Remoto Global",
+      taglineStart: "Ingeniería y diseño",
+      taglineAccent: "con criterio",
+      taglineEnd: "para empresas que avanzan.",
+      bookBtn: "Reservar llamada",
       servicesHeading: "Servicios",
       siteHeading: "Sitio",
-      contactHeading: "Contacto directo",
+      contactHeading: "Contacto",
       links: {
         home: "Inicio",
-        catalog: "Catálogo completo",
-        cases: "Casos representativos",
-        method: "Metodología",
-        faq: "Preguntas frecuentes",
+        catalog: "Catálogo",
+        cases: "Casos",
+        method: "Proceso",
+        faq: "Preguntas",
       },
       rights: "Todos los derechos reservados.",
       privacy: "Privacidad",
@@ -275,124 +272,121 @@ export const HOME_COPY: Record<Locale, HomeSectionCopy> = {
       ariaLabel: "Contactar a nyuk.hub por WhatsApp",
       label: "WhatsApp",
       defaultMsg:
-        "Hola equipo de nyuk.hub, me gustaría conversar sobre una solución tecnológica para mi empresa.",
+        "Hola equipo de nyuk.hub, quiero conversar sobre un proyecto para mi empresa.",
     },
   },
   en: {
-    marqueeLabel: "Specialties and delivery cadence",
+    marqueeLabel: "nyuk.hub specialties",
     services: {
-      eyebrow: "01 / CAPABILITIES & SERVICES",
-      titleStart: "Five disciplines to build, automate, and scale your",
+      eyebrow: "Services",
+      titleStart: "What we build to scale your",
       titleAccent: "operations",
       description:
-        "From a focused automation to the full architecture of your business platform. Explore each line or request a direct diagnosis.",
-      catalogLink: "View detailed catalog",
-      footerPrompt:
-        "Not sure where to start? We'll point you in the right direction in 30 minutes.",
+        "From a focused automation to your full business platform. Open each line to review deliverables and timelines.",
+      catalogLink: "View catalog",
+      footerPrompt: "Not sure where to start? We'll guide you in 30 minutes.",
       footerCta: "Chat on WhatsApp",
       footerWhatsappMsg:
-        "Hi nyuk.hub, I'd like guidance on which tech solution makes the most sense for my company.",
-      deliverablesLabel: "Key deliverables",
-      idealForLabel: "Best suited for",
-      bookBtn: "Book this service",
+        "Hi nyuk.hub, I'd like guidance on which solution fits my company best.",
+      deliverablesLabel: "What's included",
+      idealForLabel: "Best for",
+      bookBtn: "Book a call",
       whatsappBtn: "Ask on WhatsApp",
       detailLink: "See details",
     },
     approach: {
-      eyebrow: "02 / EDITORIAL APPROACH",
-      titleStart: "Less technical noise. More",
+      eyebrow: "Approach",
+      titleStart: "Less noise. More",
       titleAccent: "systems",
-      titleEnd: "that grow the business.",
+      titleEnd: "that work.",
       description:
-        "Too many agencies ship code nobody understands or promises that are hard to measure. At nyuk.hub we work as your technical partner: clear strategy, rigorous engineering, and design that elevates your brand.",
+        "We work directly with you: clear strategy, clean engineering, and intuitive design.",
     },
     cases: {
-      eyebrow: "03 / IMPLEMENTATION MODELS",
-      titleStart: "Blueprints ready to adapt to your",
+      eyebrow: "Case studies",
+      titleStart: "Solutions built for your",
       titleAccent: "industry",
       description:
-        "Representative examples of the architectures and systems we build. Swipe the carousel or switch to grid view to inspect each blueprint.",
-      viewModeLabel: "Case studies view mode",
+        "Real architectures we adapt to your business. Swipe or switch to grid view to inspect each case.",
+      viewModeLabel: "Case view",
       carouselBtn: "Carousel",
       gridBtn: "Grid",
       prevLabel: "Previous case",
       nextLabel: "Next case",
-      visibleCount: (n) => `${n} blueprints visible`,
-      dragHint: "Drag or use arrows to explore",
-      goToSlide: (n) => `Go to slide ${n}`,
-      readBlueprint: "Read blueprint",
-      empty: "No implementation blueprints published yet.",
-      modalCloseLabel: "Close case study",
-      modalDurationPrefix: "Implementation model · Typical timeline:",
-      modalChallenge: "The operational challenge",
-      modalArchitecture: "Proposed architecture",
-      modalImpact: "Expected business impact",
-      modalBookBtn: "Book a similar case",
+      visibleCount: (n) => `${n} cases`,
+      dragHint: "Drag or use arrows",
+      goToSlide: (n) => `Go to case ${n}`,
+      readBlueprint: "View case",
+      empty: "No cases published yet.",
+      modalCloseLabel: "Close",
+      modalDurationPrefix: "Estimated timeline:",
+      modalChallenge: "Challenge",
+      modalArchitecture: "Solution",
+      modalImpact: "Expected impact",
+      modalBookBtn: "Build something similar",
       modalWhatsappBtn: "Chat on WhatsApp",
       modalWhatsappMsg: (title) =>
-        `Hi nyuk.hub, I saw the blueprint "${title}" and want to explore something similar for my company.`,
+        `Hi nyuk.hub, I saw the "${title}" case and want to explore something similar.`,
     },
     method: {
-      eyebrow: "04 / HOW WE WORK",
-      titleStart: "From conversation to",
+      eyebrow: "Process",
+      titleStart: "From idea to",
       titleAccent: "production",
-      titleEnd: "in four clear phases.",
+      titleEnd: "in four steps.",
       description:
-        "No endless cycles or scope surprises. Every stage closes with a concrete deliverable validated by your team.",
-      stagePrefix: "PHASE",
+        "Every stage closes with a concrete deliverable validated by your team.",
+      stagePrefix: "STEP",
     },
     stack: {
-      eyebrow: "05 / TECH ECOSYSTEM",
-      titleStart: "Proven, modern, and",
-      titleAccent: "maintainable",
+      eyebrow: "Tech stack",
+      titleStart: "Proven, maintainable",
+      titleAccent: "tools",
       description:
-        "We pick rock-solid tools with strong ecosystems so your product is never locked into obscure tech.",
+        "We choose solid technologies so your product is never locked in.",
     },
     faq: {
-      eyebrow: "06 / FREQUENTLY ASKED QUESTIONS",
-      titleStart: "Everything clear from day",
+      eyebrow: "FAQ",
+      titleStart: "Clear from day",
       titleAccent: "one",
       titleEnd: ".",
       description:
-        "If your company has specific security, compliance, or integration requirements, we review them directly in the discovery session.",
+        "Security, compliance, or integration requirements? We cover them on the first call.",
     },
     contact: {
-      eyebrow: "07 / NEXT STEP",
-      titleStart: "Let's build your company's next",
-      titleAccent: "technical",
-      titleEnd: "advantage.",
+      eyebrow: "Contact",
+      titleStart: "Let's talk about your next",
+      titleAccent: "project",
+      titleEnd: "",
       description:
-        "Pick the channel that works best for you: book a 30-minute video call on our calendar or message us on WhatsApp for a quick conversation.",
-      orEmail: "Or email us at",
+        "Book a 30-minute video call or message us directly on WhatsApp.",
+      orEmail: "Or email us",
       copied: "Copied",
       copyError: "Could not copy",
       openMail: "Open email",
-      copyAria: (email) => `Copy email address ${email}`,
-      calEyebrow: "Channel 01 · Calendar",
+      copyAria: (email) => `Copy email ${email}`,
+      calEyebrow: "Calendar",
       calTitle: "Book a call",
-      calDesc:
-        "30-minute strategy session to review scope, timeline, and recommended technical approach.",
+      calDesc: "30 minutes to review scope, timeline, and approach.",
       calCta: "Pick a time",
-      waEyebrow: "Channel 02 · Direct",
+      waEyebrow: "Direct",
       waTitle: "Message on WhatsApp",
-      waDesc:
-        "Tell us in two lines what you need to solve and we'll reply with the next steps.",
+      waDesc: "Tell us what you need and we'll reply quickly.",
       waCta: "Open chat",
     },
     footer: {
-      editionLocation: "2026 EDITION · LATAM · Global Remote",
-      taglineStart: "Technology with",
-      taglineAccent: "editorial clarity",
-      taglineEnd: "for companies ready to move forward.",
+      editionLocation: "LATAM · Global Remote",
+      taglineStart: "Engineering and design",
+      taglineAccent: "built right",
+      taglineEnd: "for growing companies.",
       bookBtn: "Book a call",
       servicesHeading: "Services",
       siteHeading: "Site",
-      contactHeading: "Direct contact",
+      contactHeading: "Contact",
       links: {
         home: "Home",
-        catalog: "Full catalog",
-        cases: "Case blueprints",
-        method: "Methodology",
+        catalog: "Catalog",
+        cases: "Cases",
+        method: "Process",
         faq: "FAQ",
       },
       rights: "All rights reserved.",
@@ -403,7 +397,7 @@ export const HOME_COPY: Record<Locale, HomeSectionCopy> = {
       ariaLabel: "Contact nyuk.hub on WhatsApp",
       label: "WhatsApp",
       defaultMsg:
-        "Hi nyuk.hub team, I'd like to talk about a technology solution for my company.",
+        "Hi nyuk.hub team, I'd like to talk about a project for my company.",
     },
   },
 };
@@ -416,9 +410,9 @@ const SERVICES_EN: ServiceItem[] = [
     title: "Custom software & web development",
     category: "Product engineering",
     summary:
-      "Web platforms, lightweight ERPs, B2B portals, SaaS products, and internal systems built to sustain real operations.",
+      "Web platforms, lightweight ERPs, B2B portals, SaaS products, and internal systems built for real operations.",
     description:
-      "We design and build fast, secure, maintainable business applications. We start from your real workflows — not rigid templates — to cut manual work and shorten sales cycles.",
+      "We design and build fast, secure, maintainable business applications based on your real workflows — not rigid templates.",
     deliverables: [
       "Multi-role SaaS platforms and B2B portals",
       "Internal systems, executive dashboards, and ops panels",
@@ -426,7 +420,7 @@ const SERVICES_EN: ServiceItem[] = [
       "Technical documentation, automated tests, and clean handover",
     ],
     idealFor:
-      "Companies that outgrew spreadsheets or need to digitize a core service with proprietary software.",
+      "Companies that outgrew spreadsheets or need to digitize a core service.",
     timeline: "4 to 12 weeks",
     stack: ["Next.js", "TypeScript", "Node.js", "PostgreSQL", "Tailwind CSS"],
     whatsappPrompt:
@@ -441,7 +435,7 @@ const SERVICES_EN: ServiceItem[] = [
     summary:
       "Conversational agents, automated workflows, document processing, and internal assistants connected to your data.",
     description:
-      "We integrate AI with an ROI mindset: fewer repetitive manual tasks, faster customer replies, and decisions grounded in your own documents and databases.",
+      "We integrate AI with an ROI mindset: fewer repetitive manual tasks, faster replies, and decisions grounded in your own data.",
     deliverables: [
       "Support, sales, and internal ops copilots and agents",
       "Process orchestration across CRM, ERP, email, and WhatsApp",
@@ -462,9 +456,9 @@ const SERVICES_EN: ServiceItem[] = [
     title: "Cloud, architecture & API integrations",
     category: "Infrastructure & data",
     summary:
-      "Scalable cloud architectures, microservices, secure APIs, and reliable real-time sync between your platforms.",
+      "Scalable cloud architectures, secure APIs, and reliable real-time sync between your platforms.",
     description:
-      "We connect your tech stack so data flows cleanly without duplicates or silent outages. We design infrastructure built to scale with observability, security, and controlled spend.",
+      "We connect your tools so data flows cleanly without duplicates or outages, keeping cloud costs under control.",
     deliverables: [
       "Documented, versioned REST / GraphQL API design",
       "ERP, payment gateway, CRM, and logistics integrations",
@@ -472,11 +466,11 @@ const SERVICES_EN: ServiceItem[] = [
       "CI/CD, monitoring, alerting, and automated backups",
     ],
     idealFor:
-      "Organizations with disconnected systems, performance bottlenecks, or expansion plans.",
+      "Organizations with disconnected systems, bottlenecks, or growth plans.",
     timeline: "3 to 8 weeks",
     stack: ["AWS", "Vercel", "Docker", "PostgreSQL", "Redis", "REST / GraphQL"],
     whatsappPrompt:
-      "Hi nyuk.hub, I need help with cloud architecture or API integrations across our systems.",
+      "Hi nyuk.hub, I need help with cloud architecture or API integrations.",
   },
   {
     id: "apps-ux-ui",
@@ -485,9 +479,9 @@ const SERVICES_EN: ServiceItem[] = [
     title: "Mobile apps & digital product (UX/UI)",
     category: "Design & mobility",
     summary:
-      "iOS and Android apps, design systems, and crisp digital experiences that convert and retain users.",
+      "iOS and Android apps, design systems, and crisp digital experiences that convert.",
     description:
-      "We turn complex workflows into clear, refined, memorable interfaces. We prototype and validate before writing code so every screen solves a real user need.",
+      "We turn complex workflows into clear, memorable interfaces. We prototype before writing code so every screen has a purpose.",
     deliverables: [
       "Cross-platform mobile apps (iOS & Android) ready for stores",
       "UX research, information architecture, and interactive prototypes",
@@ -495,22 +489,22 @@ const SERVICES_EN: ServiceItem[] = [
       "Product redesign focused on clarity and conversion",
     ],
     idealFor:
-      "Companies launching a new digital product or elevating their existing app experience.",
+      "Companies launching a new digital product or improving an existing app.",
     timeline: "5 to 12 weeks",
     stack: ["React Native", "Expo", "Figma", "TypeScript", "Design Systems"],
     whatsappPrompt:
-      "Hi nyuk.hub, I'd like to discuss a mobile app or UX/UI product design project.",
+      "Hi nyuk.hub, I'd like to discuss a mobile app or UX/UI design project.",
   },
   {
     id: "consultoria-transformacion",
     index: "05",
     shortTitle: "Tech Consulting",
-    title: "Technology consulting & digital strategy",
+    title: "Technology consulting & strategy",
     category: "Executive strategy",
     summary:
       "Technical audits, roadmap definition, stack selection, and fractional CTO guidance.",
     description:
-      "We partner with leadership to make smart technology decisions without noise or over-engineering. We define what to build, what to integrate, and how to sequence investment for early value.",
+      "We help leadership make clear technology decisions without noise or over-engineering.",
     deliverables: [
       "Architecture, security, and technical debt audit",
       "Impact-prioritized digital transformation roadmap",
@@ -518,112 +512,112 @@ const SERVICES_EN: ServiceItem[] = [
       "Executive guidance and mentoring for internal teams",
     ],
     idealFor:
-      "CEOs, COOs, and business leaders needing senior technical direction before investing.",
+      "CEOs, COOs, and leaders needing senior technical direction before investing.",
     timeline: "2 to 4 weeks (audit) / monthly retainer",
     stack: ["Architecture Review", "Roadmapping", "FinOps", "Security", "Fractional CTO"],
     whatsappPrompt:
-      "Hi nyuk.hub, I'd like to schedule a technology consulting or audit session.",
+      "Hi nyuk.hub, I'd like to schedule a technology consulting session.",
   },
 ];
 
 const PRINCIPLES_EN = [
   {
     index: "01",
-    title: "Business judgment first",
+    title: "Business first",
     description:
-      "We never write code just to write it. Every module, integration, and automation maps to a real operational, commercial, or cost-saving outcome.",
+      "Every module, integration, and automation maps to a real operational or commercial outcome.",
   },
   {
     index: "02",
-    title: "Clean, readable architecture",
+    title: "Clean architecture",
     description:
-      "Interfaces that make sense at first glance and codebases that are typed, documented, and easy for your own team to maintain.",
+      "Clear interfaces and typed, documented code your own team can maintain.",
   },
   {
     index: "03",
-    title: "Iterative delivery, no black box",
+    title: "Weekly progress",
     description:
-      "Weekly visible progress on real staging environments, direct access to the engineers building your product, and zero launch-day surprises.",
+      "Visible builds on staging every week, direct access to engineers, zero surprises.",
   },
 ] as const;
 
 const CASE_BLUEPRINTS_EN: CaseBlueprint[] = [
   {
     id: "operacion-b2b",
-    index: "CASE 01",
+    index: "01",
     sector: "Distribution & Logistics",
     category: "Custom software",
     title: "B2B ordering & real-time inventory portal",
     summary:
-      "Unified catalogs, customer-specific pricing, and live dispatch tracking synced to the core ERP.",
+      "Unified catalogs, customer pricing, and live dispatch tracking synced to the ERP.",
     challenge:
-      "Sales teams handled orders through email and spreadsheets, causing delays, stock errors, and poor visibility for wholesale buyers.",
+      "Sales teams handled orders by email and spreadsheets, causing delays and stock errors.",
     architecture:
-      "Next.js web portal with role-based auth, an API middleware layer to the ERP, distributed catalog caching, and automated WhatsApp updates.",
+      "Next.js portal with role-based auth, ERP API middleware, caching, and WhatsApp notifications.",
     impact: [
-      "Fewer manual reworks in order capture and validation",
-      "24/7 self-service access to balances, invoices, and shipping status",
-      "End-to-end order traceability from quote to delivery",
+      "Fewer manual reworks in order capture",
+      "24/7 self-service access to invoices and shipping status",
+      "End-to-end order traceability",
     ],
     stack: ["Next.js", "TypeScript", "PostgreSQL", "ERP API", "WhatsApp API"],
     duration: "8 weeks",
   },
   {
     id: "triaje-ia",
-    index: "CASE 02",
-    sector: "Financial & Legal Services",
+    index: "02",
+    sector: "Financial & Legal",
     category: "Automation & AI",
     title: "Document assistant & intake automation",
     summary:
-      "Automated request triage, PDF extraction, and draft responses ready for human review.",
+      "Automated request triage, PDF extraction, and draft responses for human review.",
     challenge:
-      "Analysts spent hours every day reading emails, pulling fields from attachments, and answering repetitive intake questions.",
+      "Analysts spent hours reading emails and pulling fields from attachments.",
     architecture:
-      "Secure ingestion pipeline with structured LLM extraction, private RAG knowledge base, and smart escalation into the CRM.",
+      "Secure ingestion pipeline with structured LLM extraction, private RAG, and CRM sync.",
     impact: [
-      "Instant initial response inside and outside business hours",
-      "Structured key-data extraction with human-in-the-loop review",
-      "Direct CRM sync and auditable log of every action",
+      "Instant initial response 24/7",
+      "Structured extraction with human review",
+      "Direct CRM sync and audit log",
     ],
     stack: ["Python", "LLMs / RAG", "n8n", "CRM Sync", "Webhooks"],
     duration: "5 weeks",
   },
   {
     id: "ecosistema-cloud",
-    index: "CASE 03",
+    index: "03",
     sector: "Retail & Multi-branch",
     category: "Cloud & APIs",
     title: "Cloud integration layer for omnichannel sales",
     summary:
-      "Reliable synchronization between e-commerce, POS, e-invoicing, and last-mile logistics.",
+      "Reliable sync between e-commerce, POS, e-invoicing, and delivery.",
     challenge:
-      "Each channel operated as a silo, causing overselling, accounting mismatches, and outages during peak promotions.",
+      "Disconnected channels caused overselling and accounting mismatches during peak sales.",
     architecture:
-      "Event-driven architecture with retry queues, idempotent APIs, real-time monitoring, and automated cloud deployment.",
+      "Event-driven architecture with retry queues, idempotent APIs, and real-time monitoring.",
     impact: [
-      "Consistent inventory sync across physical and online channels",
-      "Eliminated silent drops with dead-letter queues and alerts",
-      "Consolidated financial visibility in a single executive view",
+      "Consistent inventory across physical and online channels",
+      "Eliminated silent drops with queues and alerts",
+      "Unified executive reporting",
     ],
     stack: ["Node.js", "AWS / Vercel", "Redis", "Queues", "Observability"],
     duration: "7 weeks",
   },
   {
     id: "app-campo",
-    index: "CASE 04",
+    index: "04",
     sector: "Field Operations & Energy",
     category: "Apps & UX/UI",
     title: "Offline-first field inspection mobile app",
     summary:
-      "UX/UI design and mobile app for field crews with photo capture, signatures, and deferred sync.",
+      "UX/UI and mobile app with photo capture, signatures, and deferred sync.",
     challenge:
-      "Maintenance reports arrived on paper or loose photos, making warranty tracking and job closeout slow and error-prone.",
+      "Paper reports slowed down warranty tracking and job closeouts.",
     architecture:
-      "Cross-platform React Native app with encrypted local storage, background sync queue on reconnect, and web supervisor console.",
+      "React Native app with encrypted local storage, sync queue, and web console.",
     impact: [
-      "Standardized work-order closeouts right from the field",
-      "Clean one-handed interface built for outdoor conditions",
-      "Automated PDF client reports generated immediately",
+      "Standardized work-order closeouts from the field",
+      "Clean one-handed interface for outdoor use",
+      "Automated PDF client reports",
     ],
     stack: ["React Native", "Expo", "Figma", "TypeScript", "Cloud Storage"],
     duration: "10 weeks",
@@ -636,51 +630,51 @@ const PROCESS_STAGES_EN: ProcessStage[] = [
     title: "Discovery",
     duration: "Week 1",
     description:
-      "We align business goals, current workflows, technical constraints, and ROI priorities in concise executive sessions.",
-    output: "Clear scope + phased proposal",
+      "We align business goals, workflows, and priorities in short sessions.",
+    output: "Scope + phased proposal",
   },
   {
     index: "02",
     title: "Architecture & UX",
     duration: "Weeks 2–3",
     description:
-      "We define system architecture, data model, integrations, and interactive prototypes before committing build effort.",
-    output: "Technical blueprint + clickable prototype",
+      "System design, integrations, and clickable prototypes before coding.",
+    output: "Technical plan + prototype",
   },
   {
     index: "03",
-    title: "Iterative build",
+    title: "Build",
     duration: "Weeks 3–N",
     description:
-      "Weekly sprints with verifiable staging builds, continuous QA, and full visibility into progress.",
-    output: "Working software in staging every week",
+      "Weekly sprints with verifiable staging builds and continuous QA.",
+    output: "Working software every week",
   },
   {
     index: "04",
     title: "Launch & scale",
-    duration: "Go-live + support",
+    duration: "Go-live",
     description:
-      "Safe production rollout, monitoring, team training, documentation, and continuous iteration guided by real metrics.",
-    output: "Live system + full handover",
+      "Safe production rollout, monitoring, documentation, and handover.",
+    output: "Live system + full ownership",
   },
 ];
 
 const TECH_STACK_EN = [
   {
-    group: "Frontend & Experience",
+    group: "Frontend",
     items: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Figma", "Design Systems"],
   },
   {
-    group: "Mobile & Product",
-    items: ["React Native", "Expo", "iOS / Android", "Offline-first", "Push & Biometrics"],
+    group: "Mobile",
+    items: ["React Native", "Expo", "iOS / Android", "Offline-first", "Push"],
   },
   {
-    group: "Backend, APIs & Data",
+    group: "Backend & Data",
     items: ["Node.js", "Python", "PostgreSQL", "Redis", "REST / GraphQL", "Webhooks"],
   },
   {
-    group: "AI, Cloud & DevOps",
-    items: ["OpenAI / Gemini", "RAG & Agents", "n8n", "Vercel", "AWS / GCP", "Docker / CI-CD"],
+    group: "AI & Cloud",
+    items: ["OpenAI / Gemini", "RAG & Agents", "n8n", "Vercel", "AWS / GCP", "Docker"],
   },
 ] as const;
 
@@ -689,31 +683,31 @@ const FAQS_EN: FaqItem[] = [
     id: "empezar",
     question: "How do we start a project with nyuk.hub?",
     answer:
-      "The first step is a 30-minute strategy call or a quick WhatsApp message. We review your goal, give you an honest recommendation on approach, and send a phased proposal within days.",
+      "A 30-minute video call or a quick WhatsApp message. We review your goal and send a clear phased proposal within days.",
   },
   {
     id: "propiedad",
     question: "Does my company own the source code and designs?",
     answer:
-      "Yes, 100%. At the end of each phase your company receives the source repository, Figma files, infrastructure credentials, and technical documentation to operate independently.",
+      "Yes, 100%. You receive the repository, Figma files, credentials, and documentation to operate independently.",
   },
   {
     id: "integraciones",
     question: "Can you integrate with our ERP, CRM, or current systems?",
     answer:
-      "Yes. We design integration layers and APIs specifically to connect modern apps with existing business software (ERPs, CRMs, e-invoicing, payment gateways, email, and WhatsApp Business).",
+      "Yes. We build APIs and integration layers connecting modern apps with existing ERPs, CRMs, billing, payments, and WhatsApp Business.",
   },
   {
     id: "modalidades",
     question: "Do you work fixed-scope or on monthly retainers?",
     answer:
-      "Both: milestone-based fixed-scope projects (ideal for MVPs, portals, apps, or targeted automations) and ongoing monthly squads for teams needing continuous evolution, priority support, or tech leadership.",
+      "Both: milestone-based fixed-scope projects and ongoing monthly squads for continuous growth and support.",
   },
   {
     id: "tiempos",
     question: "How soon will we see concrete results?",
     answer:
-      "Audits and focused automations typically deliver value within 2 to 4 weeks. Custom web platforms, cloud architectures, and mobile apps ship incrementally so you validate progress every week.",
+      "Audits and focused automations deliver value in 2 to 4 weeks. Larger platforms ship weekly so you validate real progress.",
   },
 ];
 
