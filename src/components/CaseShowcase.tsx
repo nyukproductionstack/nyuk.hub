@@ -16,12 +16,12 @@ export function CaseShowcase() {
   useEffect(() => {
     if (!selected) return;
 
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-
     // Aísla el fondo con `inert` para que lectores de pantalla y teclado no salgan del modal
     const portalEl = portalRef.current;
     if (!portalEl) return;
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     const siblings = Array.from(document.body.children).filter(
       (el): el is HTMLElement =>
         el instanceof HTMLElement &&
