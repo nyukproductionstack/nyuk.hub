@@ -15,6 +15,7 @@ import {
   GalleryHorizontalEnd,
   MessageCircle,
 } from "lucide-react";
+import { CaseReicon } from "@/components/ui/ReiconMap";
 import { type CaseBlueprint } from "@/data/content";
 import { useLanguage } from "@/lib/i18n";
 import { HOME_COPY, getLocalizedContent } from "@/data/siteCopy";
@@ -196,11 +197,11 @@ export function CaseShowcase() {
 
       <div>
         <div className="flex items-center justify-between gap-4 border-b border-line-paper pb-4">
-          <span className="font-condensed inline-flex items-center gap-1.5 text-[0.78rem] font-bold uppercase tracking-[0.1em] text-red-ink">
-            <span className="inline-flex h-6 min-w-6 items-center justify-center rounded bg-red-ink/10 px-1.5 font-mono text-[0.68rem] font-bold">
-              {item.index}
+          <span className="font-condensed inline-flex items-center gap-2 text-[0.78rem] font-bold uppercase tracking-[0.1em] text-red-ink">
+            <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-red-ink/10 text-red-ink transition-colors group-hover:bg-red-ink group-hover:text-paper">
+              <CaseReicon id={item.id} size={17} />
             </span>
-            <span>{item.category}</span>
+            <span>{item.index} · {item.category}</span>
           </span>
           <span className="rounded-full bg-ink/5 px-2.5 py-0.5 font-condensed text-[0.72rem] font-bold uppercase tracking-[0.08em] text-ink/80">
             {item.duration}

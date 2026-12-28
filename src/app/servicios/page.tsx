@@ -3,11 +3,15 @@ import Link from "next/link";
 import {
   ArrowLeft,
   ArrowUpRight,
-  Calendar,
-  Check,
-  Clock,
-  MessageCircle,
 } from "lucide-react";
+import {
+  Calendar,
+  ChatDots,
+  CheckCircle,
+  ClockCircle,
+  Rocket,
+  ServiceReicon,
+} from "@/components/ui/ReiconMap";
 import { SERVICES } from "@/data/content";
 import { SITE, buildWhatsAppUrl } from "@/lib/site";
 import { serializeJsonLd } from "@/lib/jsonld";
@@ -73,8 +77,9 @@ export default function ServiciosPage() {
       </Link>
 
       <header className="mt-8 border-b border-line-red pb-12">
-        <p className="font-condensed text-[0.82rem] font-bold uppercase tracking-[0.14em] text-on-red-muted">
-          {SERVICES.length} líneas de servicio · alcance claro y código propio
+        <p className="font-condensed inline-flex items-center gap-2 text-[0.82rem] font-bold uppercase tracking-[0.14em] text-on-red-muted">
+          <Rocket size={16} weight="Filled" className="text-on-red" />
+          <span>{SERVICES.length} líneas de servicio · alcance claro y código propio</span>
         </p>
         <h1 className="font-impact mt-4 max-w-4xl text-[clamp(2.8rem,6.2vw,5.2rem)] uppercase leading-[0.98] text-on-red">
           Tecnología hecha para{" "}
@@ -109,7 +114,7 @@ export default function ServiciosPage() {
               key={pill}
               className="inline-flex items-center gap-2 rounded-full bg-paper/15 px-4 py-1.5 text-xs font-bold text-on-red backdrop-blur-xs"
             >
-              <Check className="h-3.5 w-3.5" strokeWidth={2.5} />
+              <CheckCircle size={15} weight="Filled" className="shrink-0" />
               <span>{pill}</span>
             </span>
           ))}
@@ -124,9 +129,10 @@ export default function ServiciosPage() {
             <a
               key={service.id}
               href={`#${service.id}`}
-              className="rounded-full border border-line-red-strong bg-black/15 px-4 py-2 font-condensed text-[0.78rem] font-bold uppercase tracking-[0.1em] text-on-red transition-colors hover:bg-paper hover:text-red-ink"
+              className="inline-flex items-center gap-2 rounded-full border border-line-red-strong bg-black/15 px-4 py-2 font-condensed text-[0.78rem] font-bold uppercase tracking-[0.1em] text-on-red transition-colors hover:bg-paper hover:text-red-ink"
             >
-              {service.index} · {service.shortTitle}
+              <ServiceReicon id={service.id} size={15} />
+              <span>{service.index} · {service.shortTitle}</span>
             </a>
           ))}
         </nav>
@@ -142,11 +148,11 @@ export default function ServiciosPage() {
             <div className="grid gap-10 lg:grid-cols-12">
               <div className="lg:col-span-5">
                 <div className="flex items-center justify-between gap-4 border-b border-line-paper pb-4">
-                  <span className="font-condensed inline-flex items-center gap-2 text-[0.8rem] font-bold uppercase tracking-[0.12em] text-red-ink">
-                    <span className="inline-flex h-6 min-w-6 items-center justify-center rounded bg-red-ink/10 px-1.5 font-mono text-[0.7rem] font-bold">
-                      {service.index}
+                  <span className="font-condensed inline-flex items-center gap-2.5 text-[0.8rem] font-bold uppercase tracking-[0.12em] text-red-ink">
+                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-red-ink/10 text-red-ink">
+                      <ServiceReicon id={service.id} size={20} />
                     </span>
-                    <span>{service.category}</span>
+                    <span>{service.index} · {service.category}</span>
                   </span>
                 </div>
 
@@ -174,7 +180,7 @@ export default function ServiciosPage() {
                       Qué te entregamos
                     </span>
                     <span className="inline-flex items-center gap-1.5 rounded-full bg-red-ink/10 px-3 py-1 font-condensed text-[0.74rem] font-bold uppercase tracking-[0.06em] text-red-ink">
-                      <Clock className="h-3.5 w-3.5" />
+                      <ClockCircle size={14} weight="Filled" />
                       {service.timeline}
                     </span>
                   </div>
@@ -185,7 +191,7 @@ export default function ServiciosPage() {
                         key={item}
                         className="flex items-start gap-2.5 rounded-md border border-line-paper bg-paper-soft/75 p-4 text-sm font-semibold leading-snug text-ink"
                       >
-                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-red-ink" strokeWidth={2.5} />
+                        <CheckCircle size={18} weight="Filled" className="mt-0.5 shrink-0 text-red-ink" />
                         <span>{item}</span>
                       </li>
                     ))}
@@ -210,7 +216,7 @@ export default function ServiciosPage() {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 rounded-full bg-red-ink px-6 py-3 text-xs font-semibold text-paper transition-colors hover:bg-red-deep"
                   >
-                    <Calendar className="h-3.5 w-3.5" />
+                    <Calendar size={16} weight="Filled" />
                     <span>Agendar sesión para esta línea</span>
                   </a>
                   <a
@@ -219,7 +225,7 @@ export default function ServiciosPage() {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 rounded-full border border-ink/25 px-6 py-3 text-xs font-semibold text-ink transition-colors hover:border-red-ink hover:text-red-ink"
                   >
-                    <MessageCircle className="h-3.5 w-3.5" />
+                    <ChatDots size={16} weight="Filled" />
                     <span>Cotizar por WhatsApp</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </a>

@@ -6,12 +6,15 @@ import { AnimatePresence, m } from "motion/react";
 import {
   ArrowRight,
   ArrowUpRight,
-  Calendar,
-  Check,
-  Clock,
-  MessageCircle,
   Plus,
 } from "lucide-react";
+import {
+  Calendar,
+  ChatDots,
+  CheckCircle,
+  ClockCircle,
+  ServiceReicon,
+} from "@/components/ui/ReiconMap";
 import { useLanguage } from "@/lib/i18n";
 import { HOME_COPY, getLocalizedContent } from "@/data/siteCopy";
 import { SITE, buildWhatsAppUrl } from "@/lib/site";
@@ -51,13 +54,15 @@ export function ServicesIndex() {
               aria-controls={isOpen ? `panel-${service.id}` : undefined}
               className="group grid w-full grid-cols-12 items-center gap-4 px-5 py-7 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-red-ink sm:px-8 sm:py-8 lg:px-12"
             >
-              <span className="col-span-2 inline-flex h-8 w-8 items-center justify-center rounded-md bg-red-ink/10 font-mono text-xs font-bold tracking-[0.06em] text-red-ink sm:col-span-1">
-                {service.index}
+              <span className="col-span-2 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-red-ink/10 text-red-ink transition-colors duration-200 group-hover:bg-red-ink group-hover:text-paper sm:col-span-1">
+                <ServiceReicon id={service.id} size={22} />
               </span>
 
               <div className="col-span-8 sm:col-span-6 lg:col-span-5">
-                <p className="font-condensed text-[0.75rem] font-bold uppercase tracking-[0.12em] text-red-ink">
-                  {service.category}
+                <p className="font-condensed inline-flex items-center gap-1.5 text-[0.75rem] font-bold uppercase tracking-[0.12em] text-red-ink">
+                  <span className="font-mono text-[0.68rem]">{service.index}</span>
+                  <span>·</span>
+                  <span>{service.category}</span>
                 </p>
                 <h3 className="font-display mt-1 text-[1.45rem] leading-[1.1] text-ink transition-colors duration-200 group-hover:text-red-ink sm:text-[1.8rem]">
                   {service.title}
@@ -135,7 +140,7 @@ export function ServicesIndex() {
                             {copy.deliverablesLabel}
                           </span>
                           <span className="inline-flex items-center gap-1.5 rounded-full bg-red-ink/10 px-2.5 py-1 font-condensed text-[0.74rem] font-bold uppercase tracking-[0.06em] text-red-ink">
-                            <Clock className="h-3.5 w-3.5" />
+                            <ClockCircle size={14} weight="Filled" />
                             {service.timeline}
                           </span>
                         </div>
@@ -153,7 +158,7 @@ export function ServicesIndex() {
                               }}
                               className="flex items-start gap-2.5 text-[0.92rem] font-semibold leading-snug text-ink"
                             >
-                              <Check className="mt-0.5 h-4 w-4 shrink-0 text-red-ink" strokeWidth={2.5} />
+                              <CheckCircle size={18} weight="Filled" className="mt-0.5 shrink-0 text-red-ink" />
                               <span>{item}</span>
                             </m.li>
                           ))}
@@ -167,7 +172,7 @@ export function ServicesIndex() {
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-2 rounded-full bg-red-ink px-5 py-2.5 text-xs font-semibold text-paper transition-transform hover:-translate-y-0.5 hover:bg-red-deep"
                         >
-                          <Calendar className="h-3.5 w-3.5" />
+                          <Calendar size={15} weight="Filled" />
                           <span>{copy.bookBtn}</span>
                         </a>
                         <a
@@ -176,7 +181,7 @@ export function ServicesIndex() {
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-2 rounded-full border border-ink/25 bg-paper px-5 py-2.5 text-xs font-semibold text-ink transition-colors hover:border-red-ink hover:text-red-ink"
                         >
-                          <MessageCircle className="h-3.5 w-3.5" />
+                          <ChatDots size={15} weight="Filled" />
                           <span>{copy.whatsappBtn}</span>
                           <ArrowUpRight className="h-3.5 w-3.5" />
                         </a>

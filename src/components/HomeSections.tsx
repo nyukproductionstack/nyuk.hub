@@ -1,7 +1,17 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Calendar, MessageCircle } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import {
+  BoltLightning,
+  Briefcase,
+  Calendar,
+  ChatDots,
+  HelpCircle,
+  Rocket,
+  Target,
+  TrendUp,
+} from "@/components/ui/ReiconMap";
 import { SITE, buildWhatsAppUrl } from "@/lib/site";
 import { useLanguage } from "@/lib/i18n";
 import { HOME_COPY } from "@/data/siteCopy";
@@ -44,8 +54,9 @@ export function HomeSections() {
           <EditorialReveal y={24} className="editorial-sheet border border-paper/40">
             <div className="grid gap-8 px-5 pt-12 pb-10 sm:px-8 lg:grid-cols-12 lg:px-12 lg:pt-16 lg:pb-12">
               <div className="lg:col-span-7">
-                <p className="font-condensed text-[0.82rem] font-semibold uppercase tracking-[0.14em] text-red-ink">
-                  {copy.services.eyebrow}
+                <p className="font-condensed inline-flex items-center gap-1.5 text-[0.82rem] font-bold uppercase tracking-[0.14em] text-red-ink">
+                  <BoltLightning size={15} weight="Filled" />
+                  <span>{copy.services.eyebrow}</span>
                 </p>
                 <p className="mt-2 min-h-[1.5rem] font-mono text-xs font-medium text-ink-muted sm:text-sm">
                   <TextType
@@ -124,7 +135,8 @@ export function HomeSections() {
       <section className="bg-gradient-to-b from-[#280608] via-[#120406] to-[#2e0609] py-14 sm:py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="mb-8 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-            <h2 className="font-impact text-[clamp(2.2rem,4.5vw,3.6rem)] uppercase leading-none text-white">
+            <h2 className="font-impact inline-flex items-center gap-3 text-[clamp(2.2rem,4.5vw,3.6rem)] uppercase leading-none text-white">
+              <Rocket size={32} weight="Filled" className="shrink-0 text-[#ff2e3a]" />
               <DecryptedText
                 text={locale === "en" ? "Built end to end." : "Todo conectado."}
                 animateOn="inViewHover"
@@ -162,8 +174,9 @@ export function HomeSections() {
           <EditorialReveal y={24} className="editorial-sheet border border-paper/40">
             <div className="grid gap-6 border-b border-line-paper px-5 py-12 sm:px-8 lg:grid-cols-12 lg:px-12 lg:py-14">
               <div className="lg:col-span-7">
-                <p className="font-condensed text-[0.82rem] font-semibold uppercase tracking-[0.14em] text-red-ink">
-                  {copy.cases.eyebrow}
+                <p className="font-condensed inline-flex items-center gap-1.5 text-[0.82rem] font-bold uppercase tracking-[0.14em] text-red-ink">
+                  <Briefcase size={15} weight="Filled" />
+                  <span>{copy.cases.eyebrow}</span>
                 </p>
                 <h2 className="font-impact mt-3 text-[clamp(2.25rem,4.4vw,3.9rem)] uppercase leading-[1.02] text-ink">
                   {copy.cases.titleStart}{" "}
@@ -199,8 +212,9 @@ export function HomeSections() {
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <EditorialReveal className="flex flex-col justify-between gap-6 pb-10 lg:flex-row lg:items-end">
             <div>
-              <p className="font-condensed text-[0.82rem] font-semibold uppercase tracking-[0.14em] text-[#ff4a55]">
-                {copy.method.eyebrow}
+              <p className="font-condensed inline-flex items-center gap-1.5 text-[0.82rem] font-bold uppercase tracking-[0.14em] text-[#ff4a55]">
+                <Target size={15} weight="Filled" />
+                <span>{copy.method.eyebrow}</span>
               </p>
               <h2 className="font-impact mt-3 text-[clamp(2.3rem,4.5vw,4rem)] uppercase leading-[1.04] text-on-red">
                 {copy.method.titleStart}{" "}
@@ -245,8 +259,9 @@ export function HomeSections() {
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="grid gap-12 lg:grid-cols-12">
             <EditorialReveal className="lg:col-span-4">
-              <p className="font-condensed text-[0.82rem] font-semibold uppercase tracking-[0.14em] text-[#ff6f78]">
-                {copy.faq.eyebrow}
+              <p className="font-condensed inline-flex items-center gap-1.5 text-[0.82rem] font-bold uppercase tracking-[0.14em] text-[#ff6f78]">
+                <HelpCircle size={15} weight="Filled" />
+                <span>{copy.faq.eyebrow}</span>
               </p>
               <h2 className="font-impact mt-3 text-[clamp(2.2rem,4.1vw,3.5rem)] uppercase leading-[1.03] text-on-red">
                 {copy.faq.titleStart}{" "}
@@ -285,8 +300,9 @@ export function HomeSections() {
           >
             <div className="flex flex-col justify-between p-7 sm:p-10 lg:col-span-7 lg:p-14">
               <div>
-                <p className="font-condensed text-[0.82rem] font-bold uppercase tracking-[0.14em] text-red-ink">
-                  {copy.contact.eyebrow}
+                <p className="font-condensed inline-flex items-center gap-1.5 text-[0.82rem] font-bold uppercase tracking-[0.14em] text-red-ink">
+                  <TrendUp size={15} weight="Filled" />
+                  <span>{copy.contact.eyebrow}</span>
                 </p>
                 <h2 className="font-impact mt-4 text-[clamp(2.4rem,4.8vw,4.1rem)] uppercase leading-[1.03] text-ink">
                   {copy.contact.titleStart}{" "}
@@ -328,7 +344,7 @@ export function HomeSections() {
                   <span className="font-condensed text-[0.76rem] font-semibold uppercase tracking-[0.14em] text-red-ink group-hover:text-on-red-muted">
                     {copy.contact.calEyebrow}
                   </span>
-                  <Calendar className="h-5 w-5 text-red-ink group-hover:text-paper" />
+                  <Calendar size={22} weight="Filled" className="text-red-ink group-hover:text-paper" />
                 </div>
                 <div className="mt-8">
                   <h3 className="font-display text-3xl leading-tight text-ink group-hover:text-paper">
@@ -354,7 +370,7 @@ export function HomeSections() {
                   <span className="font-condensed text-[0.76rem] font-semibold uppercase tracking-[0.14em] text-red-ink group-hover:text-paper/70">
                     {copy.contact.waEyebrow}
                   </span>
-                  <MessageCircle className="h-5 w-5 text-ink group-hover:text-paper" />
+                  <ChatDots size={22} weight="Filled" className="text-ink group-hover:text-paper" />
                 </div>
                 <div className="mt-8">
                   <h3 className="font-display text-3xl leading-tight text-ink group-hover:text-paper">
