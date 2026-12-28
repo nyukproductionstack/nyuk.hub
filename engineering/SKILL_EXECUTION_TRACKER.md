@@ -10,7 +10,7 @@ Cada cambio real se commitea localmente y se sincroniza en GitHub (`nyukproducti
 | 03 | clean-code-refactor | COMPLETED | v3 sincronizado | `engineering/reports/skills/03-clean-code-refactor.md` |
 | 04 | frontend-engineering | COMPLETED | v3 sincronizado | `engineering/reports/skills/04-frontend-engineering.md` |
 | 05 | premium-ux-ui | COMPLETED | v3 sincronizado | `engineering/reports/skills/05-premium-ux-ui.md` |
-| 06 | anti-generic-design | PENDING | — | `engineering/reports/skills/06-anti-generic-design.md` |
+| 06 | anti-generic-design | COMPLETED | v3 sincronizado | `engineering/reports/skills/06-anti-generic-design.md` |
 | 07 | design-system-engineering | PENDING | — | `engineering/reports/skills/07-design-system-engineering.md` |
 | 08 | advanced-web-motion | PENDING | — | `engineering/reports/skills/08-advanced-web-motion.md` |
 | 09 | web-3d-engineering | PENDING | — | `engineering/reports/skills/09-web-3d-engineering.md` |
