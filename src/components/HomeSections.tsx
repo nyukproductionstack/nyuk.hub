@@ -10,7 +10,7 @@ import { CaseShowcase } from "@/components/CaseShowcase";
 import { ProcessTimeline } from "@/components/ProcessTimeline";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { CopyEmailButton } from "@/components/CopyEmailButton";
-import { LogoLoop } from "@/components/fx/LogoLoop";
+import { TechLogoStrip } from "@/components/TechLogoStrip";
 import { TextType } from "@/components/fx/TextType";
 import { StickyWords } from "@/components/fx/StickyWords";
 import { ScrollExpand } from "@/components/fx/ScrollExpand";
@@ -33,7 +33,7 @@ export function HomeSections() {
       />
 
       <div className="bg-gradient-to-b from-[#8e1216] via-[#a31619] to-[#b81b1d]">
-        <LogoLoop />
+        <TechLogoStrip />
 
         {/* Servicios */}
         <section
