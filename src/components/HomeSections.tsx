@@ -5,13 +5,12 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import {
   BoltLightning,
   Briefcase,
-  Calendar,
   HelpCircle,
   Rocket,
   Target,
   TrendUp,
 } from "@/components/ui/ReiconMap";
-import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
+import { ContactActionCards } from "@/components/ContactActionCards";
 import { SITE, buildWhatsAppUrl } from "@/lib/site";
 import { useLanguage } from "@/lib/i18n";
 import { HOME_COPY } from "@/data/siteCopy";
@@ -335,61 +334,7 @@ export function HomeSections() {
               </div>
             </div>
 
-            <div className="grid divide-y divide-line-paper border-t border-line-paper bg-paper-soft lg:col-span-5 lg:border-t-0 lg:border-l">
-              <a
-                href={SITE.calendarUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex flex-col justify-between p-7 transition-colors hover:bg-red-ink hover:text-paper sm:p-10"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="font-condensed text-[0.76rem] font-semibold uppercase tracking-[0.14em] text-red-ink group-hover:text-on-red-muted">
-                    {copy.contact.calEyebrow}
-                  </span>
-                  <Calendar size={22} weight="Filled" className="text-red-ink group-hover:text-paper" />
-                </div>
-                <div className="mt-8">
-                  <h3 className="font-display text-3xl leading-tight text-ink group-hover:text-paper">
-                    {copy.contact.calTitle}
-                  </h3>
-                  <p className="mt-2 text-sm text-ink-muted group-hover:text-on-red-muted">
-                    {copy.contact.calDesc}
-                  </p>
-                  <span className="mt-5 inline-flex items-center gap-1.5 font-condensed text-[0.8rem] font-semibold uppercase tracking-[0.12em] text-red-ink group-hover:text-paper">
-                    <span>{copy.contact.calCta}</span>
-                    <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </span>
-                </div>
-              </a>
-
-              <a
-                href={buildWhatsAppUrl(copy.whatsappFloat.defaultMsg)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex flex-col justify-between p-7 transition-all hover:bg-[#25D366] hover:text-[#062412] hover:shadow-[inset_0_0_40px_rgba(255,255,255,0.12)] sm:p-10"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="font-condensed text-[0.76rem] font-bold uppercase tracking-[0.14em] text-[#0E6E36] group-hover:text-[#062412]">
-                    {copy.contact.waEyebrow}
-                  </span>
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#25D366] text-[#062412] shadow-[0_0_20px_rgba(37,211,102,0.65)] transition-transform group-hover:scale-110 group-hover:bg-[#062412] group-hover:text-[#25D366]">
-                    <WhatsAppIcon className="h-5 w-5" />
-                  </span>
-                </div>
-                <div className="mt-8">
-                  <h3 className="font-display text-3xl leading-tight text-ink group-hover:text-[#062412]">
-                    {copy.contact.waTitle}
-                  </h3>
-                  <p className="mt-2 text-sm text-ink-muted group-hover:text-[#062412]/90">
-                    {copy.contact.waDesc}
-                  </p>
-                  <span className="mt-5 inline-flex items-center gap-1.5 font-condensed text-[0.8rem] font-bold uppercase tracking-[0.12em] text-[#0E6E36] group-hover:text-[#062412]">
-                    <span>{copy.contact.waCta}</span>
-                    <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </span>
-                </div>
-              </a>
-            </div>
+            <ContactActionCards />
           </EditorialReveal>
         </div>
       </section>

@@ -22,10 +22,10 @@ export function ProcessTimeline() {
 
   return (
     <div ref={containerRef} className="relative mt-10">
-      {/* Resplandor ambiental sutil detrás de las tarjetas de cristal */}
+      {/* Resplandor ambiental contenido dentro del contenedor (evita overflow/flicker en móvil) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-x-4 top-8 -bottom-4 rounded-[3rem] bg-[radial-gradient(ellipse_at_25%_20%,rgba(255,46,58,0.22),transparent_55%),radial-gradient(ellipse_at_80%_75%,rgba(255,255,255,0.12),transparent_52%)] blur-2xl"
+        className="pointer-events-none absolute inset-x-0 top-6 bottom-0 rounded-[2.5rem] bg-[radial-gradient(ellipse_at_25%_20%,rgba(255,46,58,0.22),transparent_58%),radial-gradient(ellipse_at_80%_75%,rgba(255,255,255,0.12),transparent_55%)] blur-xl"
       />
 
       {/* Línea base + línea de progreso vinculada al scroll (escritorio) */}
@@ -43,16 +43,15 @@ export function ProcessTimeline() {
         {stages.map((stage, idx) => (
           <m.article
             key={stage.index}
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={VIEWPORT_ONCE}
             transition={{
-              duration: 0.6,
-              delay: idx * 0.08,
+              duration: 0.52,
+              delay: idx * 0.06,
               ease: EDITORIAL_EASE,
             }}
-            whileHover={{ y: -6 }}
-            className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-white/20 bg-white/[0.07] p-6 backdrop-blur-2xl transition-all duration-300 hover:border-white/35 hover:bg-white/[0.11] sm:p-7"
+            className="group relative flex transform-gpu flex-col justify-between overflow-hidden rounded-3xl border border-white/20 bg-white/[0.07] p-6 backdrop-blur-xl transition-[border-color,background-color] duration-300 lg:hover:-translate-y-1.5 lg:hover:border-white/35 lg:hover:bg-white/[0.11] lg:transition-[border-color,background-color,transform] sm:p-7"
             style={{
               boxShadow:
                 "inset 0 1px 0 0 rgba(255, 255, 255, 0.28), inset 0 -1px 0 0 rgba(255, 255, 255, 0.06), 0 24px 56px -24px rgba(0, 0, 0, 0.85)",
@@ -61,7 +60,7 @@ export function ProcessTimeline() {
             {/* Reflejo especular estilo cristal iOS */}
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/[0.14] via-transparent to-[#ff2e3a]/[0.08] opacity-90 transition-opacity duration-300 group-hover:opacity-100"
+              className="pointer-events-none absolute inset-0 rounded-3xl bg-gradient-to-br from-white/[0.14] via-transparent to-[#ff2e3a]/[0.08] opacity-90 transition-opacity duration-300 lg:group-hover:opacity-100"
             />
             <span
               aria-hidden="true"
@@ -87,7 +86,7 @@ export function ProcessTimeline() {
               </p>
             </div>
 
-            <p className="relative z-10 mt-6 flex items-center gap-2 border-t border-white/15 pt-4 text-xs font-semibold tracking-[0.03em] text-white/95 transition-transform duration-300 group-hover:translate-x-1">
+            <p className="relative z-10 mt-6 flex items-center gap-2 border-t border-white/15 pt-4 text-xs font-semibold tracking-[0.03em] text-white/95 transition-transform duration-300 lg:group-hover:translate-x-1">
               <CheckCircle
                 size={16}
                 weight="Filled"
