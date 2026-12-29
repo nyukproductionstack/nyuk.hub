@@ -58,7 +58,7 @@ export default function HomePage() {
         name: SITE.name,
         url: SITE.url,
         description: SITE.description,
-        image: `${SITE.url}/opengraph-image`,
+        image: `${SITE.url}/images/og-banner.jpg`,
         email: SITE.email,
         telephone: `+${SITE.whatsappNumber}`,
         areaServed: "LATAM",

@@ -113,12 +113,21 @@ export const metadata: Metadata = {
     title: `${SITE.name} — Software, automatización e IA para empresas`,
     description:
       "Creamos software a medida, plataformas web, apps móviles y automatizaciones con IA para escalar tu negocio. Agenda una llamada de 30 minutos.",
+    images: [
+      {
+        url: "/images/og-banner.jpg",
+        width: 1200,
+        height: 630,
+        alt: "nyuk.hub — Impulsa tu negocio al siguiente nivel",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: `${SITE.name} — Software, automatización e IA para empresas`,
     description:
       "Creamos software a medida, plataformas web, apps móviles y automatizaciones con IA para escalar tu negocio.",
+    images: ["/images/og-banner.jpg"],
   },
   robots: {
     index: true,

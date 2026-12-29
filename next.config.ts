@@ -102,8 +102,6 @@ const nextConfig: NextConfig = {
       // Recursos públicos compartibles (OG/Twitter/favicon/assets) permiten embed cross-origin
       { source: "/images/(.*)", headers: publicCrossOriginHeaders },
       { source: "/icon.svg", headers: publicCrossOriginHeaders },
-      { source: "/opengraph-image", headers: publicCrossOriginHeaders },
-      { source: "/twitter-image", headers: publicCrossOriginHeaders },
       { source: "/llms.txt", headers: publicCrossOriginHeaders },
       { source: "/llms-full.txt", headers: publicCrossOriginHeaders },
       {
