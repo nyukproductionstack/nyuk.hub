@@ -348,9 +348,9 @@ export function CaseShowcase() {
         <div
           ref={runwayRef}
           style={{
-            height: maxShift > 0 ? `calc(100svh + ${maxShift}px)` : "auto",
+            height: maxShift > 0 ? `calc(100svh + ${maxShift}px)` : undefined,
           }}
-          className="relative"
+          className={`relative ${maxShift > 0 ? "" : "min-h-[210svh] sm:min-h-[200svh] lg:min-h-[190svh]"}`}
         >
           <div className="sticky top-0 flex min-h-[100svh] flex-col justify-center gap-7 py-20">
             {controlsBar}
@@ -386,7 +386,7 @@ export function CaseShowcase() {
                   ? "Scroll down to explore all cases"
                   : "Sigue bajando para ver todos los casos"}
               </p>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center">
                 {blueprints.map((item, idx) => (
                   <button
                     key={item.id}
@@ -394,12 +394,17 @@ export function CaseShowcase() {
                     onClick={() => scrollToSlide(idx)}
                     aria-label={copy.goToSlide(idx + 1)}
                     aria-current={activeIndex === idx ? "true" : undefined}
-                    className={`h-1.5 rounded-full transition-all duration-300 ${
-                      activeIndex === idx
-                        ? "w-8 bg-paper"
-                        : "w-2 bg-white/35 hover:bg-white/70"
-                    }`}
-                  />
+                    className="inline-flex h-8 min-w-6 items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-paper"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={`h-1.5 rounded-full transition-all duration-300 ${
+                        activeIndex === idx
+                          ? "w-8 bg-paper"
+                          : "w-2 bg-white/35 hover:bg-white/70"
+                      }`}
+                    />
+                  </button>
                 ))}
               </div>
             </div>
@@ -538,7 +543,7 @@ export function CaseShowcase() {
                             )}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-xs font-bold text-white shadow-[0_0_22px_rgba(37,211,102,0.5)] transition-all hover:-translate-y-0.5 hover:bg-[#1ebe5d] hover:shadow-[0_0_30px_rgba(37,211,102,0.75)]"
+                            className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-xs font-bold text-[#062412] shadow-[0_0_22px_rgba(37,211,102,0.5)] transition-all hover:-translate-y-0.5 hover:bg-[#1ebe5d] hover:shadow-[0_0_30px_rgba(37,211,102,0.75)]"
                           >
                             <WhatsAppIcon className="h-4 w-4" />
                             <span>{copy.modalWhatsappBtn}</span>

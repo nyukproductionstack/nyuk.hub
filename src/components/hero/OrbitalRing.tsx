@@ -42,7 +42,7 @@ export function OrbitalRing({ part, y, rotate }: OrbitalRingProps) {
             src="/images/hero/orbital-ring.webp"
             alt=""
             fill
-            sizes="(max-width: 1024px) 100vw, 820px"
+            sizes="(max-width: 640px) 430px, (max-width: 1024px) 86vw, 820px"
             className="object-contain"
           />
         </div>

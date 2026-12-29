@@ -31,8 +31,7 @@ export function RockBase({ y }: RockBaseProps) {
           src="/images/hero/rock-base.webp"
           alt=""
           fill
-          preload
-          sizes="(max-width: 1024px) 115vw, 1180px"
+          sizes="(max-width: 640px) 440px, (max-width: 1024px) 92vw, 1180px"
           className="object-contain object-bottom"
         />
         {/* Fusión lateral/inferior extra hacia el negro profundo */}

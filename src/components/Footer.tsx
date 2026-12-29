@@ -50,7 +50,7 @@ export function Footer() {
                 href={buildWhatsAppUrl(HOME_COPY[locale].whatsappFloat.defaultMsg)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-xs font-bold text-white shadow-[0_0_20px_rgba(37,211,102,0.5)] transition-all hover:-translate-y-0.5 hover:bg-[#1ebe5d] hover:shadow-[0_0_28px_rgba(37,211,102,0.75)]"
+                className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-xs font-bold text-[#062412] shadow-[0_0_20px_rgba(37,211,102,0.5)] transition-all hover:-translate-y-0.5 hover:bg-[#1ebe5d] hover:shadow-[0_0_28px_rgba(37,211,102,0.75)]"
               >
                 <WhatsAppIcon className="h-4 w-4" />
                 <span>WhatsApp</span>

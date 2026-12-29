@@ -370,7 +370,7 @@ export function Navbar() {
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={() => setOpen(false)}
-                        className="flex w-full items-center justify-between rounded-full bg-[#25D366] px-6 py-4 text-sm font-bold text-white shadow-[0_0_24px_rgba(37,211,102,0.55)] transition-colors hover:bg-[#1ebe5d] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5ef295]"
+                        className="flex w-full items-center justify-between rounded-full bg-[#25D366] px-6 py-4 text-sm font-bold text-[#062412] shadow-[0_0_24px_rgba(37,211,102,0.55)] transition-colors hover:bg-[#1ebe5d] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5ef295]"
                       >
                         <span>WhatsApp</span>
                         <WhatsAppIcon className="h-5 w-5" />

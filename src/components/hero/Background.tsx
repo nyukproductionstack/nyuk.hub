@@ -28,9 +28,7 @@ export function Background({ bgY, glowOpacity }: BackgroundProps) {
           src="/images/hero/hero-bg-desktop.webp"
           alt=""
           fill
-          preload
-          fetchPriority="high"
-          sizes="100vw"
+          sizes="(min-width: 1024px) 100vw, 1px"
           className="hidden object-cover object-center lg:block"
         />
         {/* Fondo Móvil / Tablet (9:16) */}
@@ -38,9 +36,7 @@ export function Background({ bgY, glowOpacity }: BackgroundProps) {
           src="/images/hero/hero-bg-mobile.webp"
           alt=""
           fill
-          preload
-          fetchPriority="high"
-          sizes="100vw"
+          sizes="(max-width: 1023px) 100vw, 1px"
           className="object-cover object-center lg:hidden"
         />
       </m.div>

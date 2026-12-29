@@ -45,6 +45,10 @@ export function ScrollExpand({ src, alt }: ScrollExpandProps) {
           <m.img
             src={src}
             alt={alt}
+            width={1672}
+            height={941}
+            loading="lazy"
+            decoding="async"
             style={{ scale: mediaScale }}
             draggable={false}
             className="h-full w-full object-cover will-change-transform"

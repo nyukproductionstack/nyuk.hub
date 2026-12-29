@@ -366,24 +366,24 @@ export function HomeSections() {
                 href={buildWhatsAppUrl(copy.whatsappFloat.defaultMsg)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex flex-col justify-between p-7 transition-all hover:bg-[#25D366] hover:text-white hover:shadow-[inset_0_0_40px_rgba(255,255,255,0.12)] sm:p-10"
+                className="group flex flex-col justify-between p-7 transition-all hover:bg-[#25D366] hover:text-[#062412] hover:shadow-[inset_0_0_40px_rgba(255,255,255,0.12)] sm:p-10"
               >
                 <div className="flex items-center justify-between">
-                  <span className="font-condensed text-[0.76rem] font-bold uppercase tracking-[0.14em] text-[#128c45] group-hover:text-white/90">
+                  <span className="font-condensed text-[0.76rem] font-bold uppercase tracking-[0.14em] text-[#0E6E36] group-hover:text-[#062412]">
                     {copy.contact.waEyebrow}
                   </span>
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_0_20px_rgba(37,211,102,0.65)] transition-transform group-hover:scale-110 group-hover:bg-white group-hover:text-[#25D366]">
+                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#25D366] text-[#062412] shadow-[0_0_20px_rgba(37,211,102,0.65)] transition-transform group-hover:scale-110 group-hover:bg-[#062412] group-hover:text-[#25D366]">
                     <WhatsAppIcon className="h-5 w-5" />
                   </span>
                 </div>
                 <div className="mt-8">
-                  <h3 className="font-display text-3xl leading-tight text-ink group-hover:text-white">
+                  <h3 className="font-display text-3xl leading-tight text-ink group-hover:text-[#062412]">
                     {copy.contact.waTitle}
                   </h3>
-                  <p className="mt-2 text-sm text-ink-muted group-hover:text-white/90">
+                  <p className="mt-2 text-sm text-ink-muted group-hover:text-[#062412]/90">
                     {copy.contact.waDesc}
                   </p>
-                  <span className="mt-5 inline-flex items-center gap-1.5 font-condensed text-[0.8rem] font-bold uppercase tracking-[0.12em] text-[#128c45] group-hover:text-white">
+                  <span className="mt-5 inline-flex items-center gap-1.5 font-condensed text-[0.8rem] font-bold uppercase tracking-[0.12em] text-[#0E6E36] group-hover:text-[#062412]">
                     <span>{copy.contact.waCta}</span>
                     <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </span>
