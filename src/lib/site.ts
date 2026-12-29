@@ -53,9 +53,24 @@ export function normalizeGaMeasurementId(
   return /^G-[A-Z0-9]{6,12}$/.test(candidate) ? candidate : undefined;
 }
 
+/**
+ * Valida un ID de contenedor de Google Tag Manager (ej. GTM-WWN7PLDZ).
+ */
+export function normalizeGtmId(
+  rawValue: string | undefined,
+  fallback?: string
+): string | undefined {
+  const candidate = rawValue?.trim().toUpperCase();
+  if (candidate && /^GTM-[A-Z0-9]{5,12}$/.test(candidate)) {
+    return candidate;
+  }
+  return fallback;
+}
+
 const DEFAULT_SITE_URL = "https://nyuk-hub.amplify.app";
 const DEFAULT_WHATSAPP_NUMBER = "51934202560";
 const DEFAULT_CALENDAR_URL = "https://cal.com/nyukhub/30min";
+const DEFAULT_GTM_ID = "GTM-WWN7PLDZ";
 
 /**
  * Configuración central de nyuk.hub.
@@ -82,6 +97,7 @@ export const SITE = {
   gaMeasurementId: normalizeGaMeasurementId(
     process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID
   ),
+  gtmId: normalizeGtmId(process.env.NEXT_PUBLIC_GTM_ID, DEFAULT_GTM_ID),
   gscVerification: process.env.NEXT_PUBLIC_GSC_VERIFICATION?.trim() || undefined,
   bingVerification:
     process.env.NEXT_PUBLIC_BING_VERIFICATION?.trim() || undefined,

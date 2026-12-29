@@ -12,7 +12,7 @@ import { Footer } from "@/components/Footer";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { LanguageProvider } from "@/lib/i18n";
-import { Analytics } from "@/components/Analytics";
+import { Analytics, AnalyticsNoscript } from "@/components/Analytics";
 
 const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
@@ -154,6 +154,7 @@ export default function RootLayout({
       className={`${instrumentSerif.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable} ${archivoBlack.variable} ${anton.variable} ${oswald.variable} ${bungee.variable} ${sedgwick.variable}`}
     >
       <body className="min-h-screen bg-red-canvas text-on-red antialiased selection:bg-paper selection:text-red-ink">
+        <AnalyticsNoscript />
         <LanguageProvider>
           <MotionProvider>
             <a

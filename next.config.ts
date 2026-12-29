@@ -1,36 +1,50 @@
 import type { NextConfig } from "next";
 
 const isProd = process.env.NODE_ENV === "production";
-const hasGa = /^G-[A-Z0-9]{6,12}$/i.test(
-  process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim() ?? ""
-);
+// GTM-WWN7PLDZ está activo por defecto; también permite GA4 vía variable de entorno.
+const hasGoogleTags = true;
 
 const scriptSrc = [
   "'self'",
   "'unsafe-inline'",
   ...(isProd ? [] : ["'unsafe-eval'"]),
-  ...(hasGa ? ["https://www.googletagmanager.com"] : []),
+  ...(hasGoogleTags
+    ? ["https://www.googletagmanager.com", "https://*.googletagmanager.com"]
+    : []),
 ].join(" ");
 
 const imgSrc = [
   "'self'",
   "data:",
   "blob:",
-  ...(hasGa
-    ? ["https://www.google-analytics.com", "https://region1.google-analytics.com"]
+  ...(hasGoogleTags
+    ? [
+        "https://www.google-analytics.com",
+        "https://*.google-analytics.com",
+        "https://www.googletagmanager.com",
+        "https://*.g.doubleclick.net",
+      ]
     : []),
 ].join(" ");
 
 const connectSrc = [
   "'self'",
-  ...(hasGa
+  ...(hasGoogleTags
     ? [
         "https://www.google-analytics.com",
-        "https://region1.google-analytics.com",
+        "https://*.google-analytics.com",
+        "https://analytics.google.com",
+        "https://*.analytics.google.com",
         "https://www.googletagmanager.com",
+        "https://*.googletagmanager.com",
+        "https://*.g.doubleclick.net",
       ]
     : []),
 ].join(" ");
+
+const frameSrc = hasGoogleTags
+  ? ["'self'", "https://www.googletagmanager.com"].join(" ")
+  : "'none'";
 
 const cspDirectives = [
   "default-src 'self'",
@@ -43,6 +57,7 @@ const cspDirectives = [
   "style-src 'self' 'unsafe-inline'",
   `script-src ${scriptSrc}`,
   `connect-src ${connectSrc}`,
+  `frame-src ${frameSrc}`,
   ...(isProd ? ["upgrade-insecure-requests"] : []),
 ].join("; ");
 

@@ -5,6 +5,7 @@ import {
   normalizeSafeUrl,
   normalizeWhatsAppNumber,
   normalizeGaMeasurementId,
+  normalizeGtmId,
   buildWhatsAppUrl,
 } from "../src/lib/site.ts";
 import { serializeJsonLd } from "../src/lib/jsonld.ts";
@@ -165,6 +166,15 @@ describe("normalizeGaMeasurementId", () => {
     assert.equal(normalizeGaMeasurementId(""), undefined);
     assert.equal(normalizeGaMeasurementId("UA-12345-1"), undefined);
     assert.equal(normalizeGaMeasurementId("G-123';alert(1)//"), undefined);
+  });
+});
+
+describe("normalizeGtmId", () => {
+  it("acepta IDs GTM válidos y usa fallback si es inválido o vacío", () => {
+    assert.equal(normalizeGtmId("gtm-wwn7pldz"), "GTM-WWN7PLDZ");
+    assert.equal(normalizeGtmId("", "GTM-WWN7PLDZ"), "GTM-WWN7PLDZ");
+    assert.equal(normalizeGtmId("INVALID", "GTM-WWN7PLDZ"), "GTM-WWN7PLDZ");
+    assert.equal(normalizeGtmId("GTM-12';alert(1)", undefined), undefined);
   });
 });
 
