@@ -6,6 +6,28 @@ export const metadata: Metadata = {
   title: "Política de privacidad",
   description: `Información sobre el tratamiento de datos en ${SITE.name}.`,
   alternates: { canonical: "/privacidad" },
+  openGraph: {
+    type: "website",
+    siteName: SITE.name,
+    locale: SITE.locale,
+    title: `Política de privacidad | ${SITE.name}`,
+    description: `Información sobre el tratamiento de datos en ${SITE.name}.`,
+    url: `${SITE.url}/privacidad`,
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: `${SITE.name} — Política de privacidad`,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `Política de privacidad | ${SITE.name}`,
+    description: `Información sobre el tratamiento de datos en ${SITE.name}.`,
+    images: ["/twitter-image"],
+  },
 };
 
 export default function PrivacidadPage() {

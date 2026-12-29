@@ -41,6 +41,18 @@ export function normalizeWhatsAppNumber(
   return fallback;
 }
 
+/**
+ * Valida un ID de medición de Google Analytics 4 (ej. G-AB12CD34EF).
+ * Si el formato no coincide o está vacío, devuelve undefined y no se carga ningún script.
+ */
+export function normalizeGaMeasurementId(
+  rawValue: string | undefined
+): string | undefined {
+  const candidate = rawValue?.trim().toUpperCase();
+  if (!candidate) return undefined;
+  return /^G-[A-Z0-9]{6,12}$/.test(candidate) ? candidate : undefined;
+}
+
 const DEFAULT_SITE_URL = "https://nyuk-hub.amplify.app";
 const DEFAULT_WHATSAPP_NUMBER = "51934202560";
 const DEFAULT_CALENDAR_URL = "https://cal.com/nyukhub/30min";
@@ -67,6 +79,12 @@ export const SITE = {
     process.env.NEXT_PUBLIC_CALENDAR_URL,
     DEFAULT_CALENDAR_URL
   ),
+  gaMeasurementId: normalizeGaMeasurementId(
+    process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID
+  ),
+  gscVerification: process.env.NEXT_PUBLIC_GSC_VERIFICATION?.trim() || undefined,
+  bingVerification:
+    process.env.NEXT_PUBLIC_BING_VERIFICATION?.trim() || undefined,
   social: {
     linkedin: "https://linkedin.com/company/nyukhub",
     github: "https://github.com/nyukproductionstack",

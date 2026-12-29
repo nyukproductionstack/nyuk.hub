@@ -1,0 +1,26 @@
+# nyuk.hub
+
+> Agencia tecnológica de desarrollo de software a medida, automatización con IA, arquitectura cloud e integraciones/APIs, apps móviles (UX/UI) y consultoría tecnológica para empresas en LATAM y operación remota global.
+
+nyuk.hub opera de forma remota desde LATAM para empresas globales, en español e inglés. Contacto directo: nyukhub@gmail.com.
+
+## Páginas principales
+- [Inicio](https://nyuk-hub.amplify.app/): Propuesta de valor, 5 líneas de servicio, blueprints de implementación, metodología en 4 fases, stack técnico y preguntas frecuentes.
+- [Servicios](https://nyuk-hub.amplify.app/servicios): Catálogo detallado con entregables, tiempos estimados, stack y contacto directo por línea de servicio.
+- [Política de privacidad](https://nyuk-hub.amplify.app/privacidad): Tratamiento de datos de contacto.
+- [Términos y condiciones](https://nyuk-hub.amplify.app/terminos): Condiciones generales de uso e información.
+
+## Servicios
+- [Desarrollo de software y web a medida](https://nyuk-hub.amplify.app/servicios#software-web): Plataformas SaaS, portales B2B, ERPs ligeros, sistemas internos y webs de alto rendimiento (4 a 12 semanas).
+- [Automatización e IA aplicada a empresas](https://nyuk-hub.amplify.app/servicios#automatizacion-ia): Agentes conversacionales, automatización CRM/ERP/WhatsApp, extracción documental y sistemas RAG privados (2 a 6 semanas).
+- [Cloud, arquitectura e integraciones / APIs](https://nyuk-hub.amplify.app/servicios#cloud-apis): APIs REST/GraphQL, migración y optimización cloud (AWS, Vercel, GCP), colas, observabilidad y CI/CD (3 a 8 semanas).
+- [Apps móviles y producto digital (UX/UI)](https://nyuk-hub.amplify.app/servicios#apps-ux-ui): Apps iOS/Android con React Native/Expo, investigación UX, prototipos y sistemas de diseño (5 a 12 semanas).
+- [Consultoría tecnológica y transformación digital](https://nyuk-hub.amplify.app/servicios#consultoria-transformacion): Auditorías técnicas, roadmap de transformación, FinOps y CTO fraccional (2 a 4 semanas o retainer).
+
+## Contacto
+- [Agendar llamada de 30 minutos](https://cal.com/nyukhub/30min): Sesión estratégica inicial en Cal.com.
+- [WhatsApp directo](https://wa.me/51934202560): Atención comercial rápida por WhatsApp.
+- [GitHub](https://github.com/nyukproductionstack): Repositorios y proyectos de nyuk.hub.
+
+## Optional
+- [Versión extendida (llms-full.txt)](https://nyuk-hub.amplify.app/llms-full.txt): Detalle completo de entregables, stack tecnológico, casos de referencia, metodología y preguntas frecuentes.

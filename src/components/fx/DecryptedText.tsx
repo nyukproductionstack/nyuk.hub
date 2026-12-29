@@ -8,7 +8,7 @@ import {
   useState,
   type CSSProperties,
 } from "react";
-import { motion, type HTMLMotionProps } from "motion/react";
+import { m, type HTMLMotionProps } from "motion/react";
 
 const styles: Record<string, CSSProperties> = {
   wrapper: {
@@ -720,7 +720,7 @@ export function DecryptedText({
       : {};
 
   return (
-    <motion.span
+    <m.span
       className={parentClassName}
       ref={containerRef}
       style={styles.wrapper}
@@ -764,7 +764,7 @@ export function DecryptedText({
           )
         )}
       </span>
-    </motion.span>
+    </m.span>
   );
 }
 

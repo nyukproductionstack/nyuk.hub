@@ -42,7 +42,8 @@ export function CaseShowcase() {
     () => true,
     () => false
   );
-  const shouldReduceMotion = useReducedMotion();
+  const rawReduceMotion = useReducedMotion();
+  const shouldReduceMotion = isClient && Boolean(rawReduceMotion);
   const [view, setView] = useState<ViewMode>("carousel");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const selected = blueprints.find((b) => b.id === selectedId) ?? null;

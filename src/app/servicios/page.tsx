@@ -33,33 +33,70 @@ export const metadata: Metadata = {
     canonical: "/servicios",
   },
   openGraph: {
+    type: "website",
+    siteName: SITE.name,
+    locale: SITE.locale,
     title: "Servicios y proyectos tecnológicos | nyuk.hub",
     description:
       "Software a medida, automatización con IA, cloud y APIs, apps móviles y consultoría. Alcance claro y entregas cada semana.",
     url: `${SITE.url}/servicios`,
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "nyuk.hub — Servicios y proyectos tecnológicos",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Servicios y proyectos tecnológicos | nyuk.hub",
+    description:
+      "Software a medida, automatización con IA, cloud y APIs, apps móviles y consultoría. Alcance claro y entregas cada semana.",
+    images: ["/twitter-image"],
   },
 };
 
 export default function ServiciosPage() {
   const catalogJsonLd = {
     "@context": "https://schema.org",
-    "@type": "ItemList",
-    name: `Servicios de ${SITE.name}`,
-    itemListElement: SERVICES.map((service, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      item: {
-        "@type": "Service",
-        name: service.title,
-        description: service.description,
-        provider: {
-          "@type": "Organization",
-          name: SITE.name,
-          url: SITE.url,
-        },
-        url: `${SITE.url}/servicios#${service.id}`,
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Inicio",
+            item: SITE.url,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Servicios",
+            item: `${SITE.url}/servicios`,
+          },
+        ],
       },
-    })),
+      {
+        "@type": "ItemList",
+        name: `Servicios de ${SITE.name}`,
+        itemListElement: SERVICES.map((service, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          item: {
+            "@type": "Service",
+            name: service.title,
+            description: service.description,
+            provider: {
+              "@id": `${SITE.url}/#organization`,
+            },
+            url: `${SITE.url}/servicios#${service.id}`,
+          },
+        })),
+      },
+    ],
   };
 
   return (

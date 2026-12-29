@@ -1,0 +1,4 @@
+Contact: mailto:nyukhub@gmail.com
+Expires: 2027-12-28T23:59:59.000Z
+Preferred-Languages: es, en
+Canonical: https://nyuk-hub.amplify.app/.well-known/security.txt

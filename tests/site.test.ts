@@ -4,6 +4,7 @@ import {
   SITE,
   normalizeSafeUrl,
   normalizeWhatsAppNumber,
+  normalizeGaMeasurementId,
   buildWhatsAppUrl,
 } from "../src/lib/site.ts";
 import { serializeJsonLd } from "../src/lib/jsonld.ts";
@@ -15,6 +16,7 @@ import {
 } from "../src/data/content.ts";
 import robots from "../src/app/robots.ts";
 import sitemap from "../src/app/sitemap.ts";
+import manifest from "../src/app/manifest.ts";
 
 describe("normalizeSafeUrl", () => {
   const fallback = "https://nyukhub.com";
@@ -152,11 +154,42 @@ describe("Integridad de datos editoriales (content.ts)", () => {
   });
 });
 
-describe("Rutas SEO (robots.ts y sitemap.ts)", () => {
-  it("robots permite rastreo y declara sitemap absoluto en SITE.url", () => {
+describe("normalizeGaMeasurementId", () => {
+  it("acepta IDs válidos de GA4 en mayúsculas o minúsculas", () => {
+    assert.equal(normalizeGaMeasurementId("G-AB12CD34EF"), "G-AB12CD34EF");
+    assert.equal(normalizeGaMeasurementId(" g-abc12345 "), "G-ABC12345");
+  });
+
+  it("rechaza IDs vacíos, inválidos o intentos de inyección", () => {
+    assert.equal(normalizeGaMeasurementId(undefined), undefined);
+    assert.equal(normalizeGaMeasurementId(""), undefined);
+    assert.equal(normalizeGaMeasurementId("UA-12345-1"), undefined);
+    assert.equal(normalizeGaMeasurementId("G-123';alert(1)//"), undefined);
+  });
+});
+
+describe("Rutas SEO y AI (robots.ts, sitemap.ts y manifest.ts)", () => {
+  it("robots permite rastreo general, crawlers IA y declara sitemap absoluto en SITE.url", () => {
     const config = robots();
     assert.equal(config.sitemap, `${SITE.url}/sitemap.xml`);
-    assert.deepEqual(config.rules, { userAgent: "*", allow: "/" });
+    assert.equal(config.host, SITE.url);
+    assert.ok(Array.isArray(config.rules));
+    assert.deepEqual(config.rules[0], {
+      userAgent: "*",
+      allow: "/",
+      disallow: ["/api/"],
+    });
+    const aiAgents = config.rules[1].userAgent as string[];
+    for (const bot of ["GPTBot", "ClaudeBot", "PerplexityBot", "Google-Extended"]) {
+      assert.ok(aiAgents.includes(bot));
+    }
+  });
+
+  it("manifest expone metadatos mínimos válidos", () => {
+    const m = manifest();
+    assert.equal(m.short_name, SITE.name);
+    assert.equal(m.start_url, "/");
+    assert.ok(Array.isArray(m.icons) && m.icons.length >= 1);
   });
 
   it("sitemap incluye raíz y 3 subrutas únicas con metadatos válidos", () => {

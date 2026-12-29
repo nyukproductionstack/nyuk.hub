@@ -1,0 +1,69 @@
+# nyuk.hub — Información completa para motores de IA y búsqueda
+
+> nyuk.hub es una agencia de soluciones tecnológicas y desarrollo de software para empresas. Diseña y construye software a medida, automatizaciones con inteligencia artificial, arquitectura cloud e integraciones/APIs, aplicaciones móviles UX/UI y consultoría tecnológica estratégica.
+
+## Datos de contacto verificables
+- Nombre: nyuk.hub
+- Web: https://nyuk-hub.amplify.app
+- Correo: nyukhub@gmail.com
+- WhatsApp: +51 934 202 560 (https://wa.me/51934202560)
+- Agenda estratégica (30 min): https://cal.com/nyukhub/30min
+- GitHub: https://github.com/nyukproductionstack
+- LinkedIn: https://linkedin.com/company/nyukhub
+- Instagram: https://instagram.com/nyukhub
+- Cobertura: Latinoamérica · Remoto Global
+
+## Propuesta diferenciadora
+- 100% del código fuente, diseños y credenciales quedan a nombre del cliente.
+- Entregas semanales verificables en entornos reales de prueba (staging).
+- Comunicación directa con el equipo técnico que construye la solución.
+- Primer entregable funcional habitualmente entre 2 y 4 semanas.
+
+## Líneas de servicio (detalle)
+
+### 1. Desarrollo de software y web a medida
+- Ideal para: Empresas que superaron las hojas de cálculo o necesitan digitalizar un servicio clave con software propio.
+- Entregables: Plataformas SaaS y portales B2B multi-rol; sistemas internos, dashboards ejecutivos y paneles operativos; sitios web corporativos de alto rendimiento y SEO técnico; documentación, pruebas automatizadas y entrega limpia.
+- Plazo típico: 4 a 12 semanas.
+- Stack: Next.js, TypeScript, Node.js, PostgreSQL, Tailwind CSS.
+
+### 2. Automatización e IA aplicada a empresas
+- Ideal para: Equipos comerciales, legales, financieros u operativos con alto volumen de tareas manuales.
+- Entregables: Agentes y copilotos de atención, ventas y soporte interno; orquestación CRM/ERP/correo/WhatsApp; extracción y clasificación automática de documentos; sistemas RAG privados con permisos y trazabilidad.
+- Plazo típico: 2 a 6 semanas.
+- Stack: OpenAI / Gemini, Python, n8n, Webhooks, Vector DB.
+
+### 3. Cloud, arquitectura e integraciones / APIs
+- Ideal para: Organizaciones con sistemas desconectados, cuellos de botella de rendimiento o planes de expansión.
+- Entregables: APIs REST / GraphQL documentadas y versionadas; integraciones con ERPs, pagos, CRMs y logística; migración/optimización AWS, GCP y Vercel; CI/CD, monitoreo, alertas y respaldo automatizado.
+- Plazo típico: 3 a 8 semanas.
+- Stack: AWS, Vercel, Docker, PostgreSQL, Redis, REST / GraphQL.
+
+### 4. Apps móviles y producto digital (UX/UI)
+- Ideal para: Compañías que lanzan un nuevo producto digital o buscan elevar la experiencia de su app actual.
+- Entregables: Apps iOS/Android listas para tiendas; investigación UX, arquitectura de información y prototipos; sistemas de diseño escalables; rediseño enfocado en conversión y claridad.
+- Plazo típico: 5 a 12 semanas.
+- Stack: React Native, Expo, Figma, TypeScript, Design Systems.
+
+### 5. Consultoría tecnológica y transformación digital
+- Ideal para: CEOs, COOs y líderes de negocio que necesitan dirección técnica senior antes de invertir en desarrollo.
+- Entregables: Diagnóstico de arquitectura, seguridad y deuda técnica; roadmap priorizado por impacto; evaluación de proveedores, costos cloud y arquitectura objetivo; acompañamiento ejecutivo y mentoría.
+- Plazo típico: 2 a 4 semanas (diagnóstico) o retainer mensual.
+
+## Modelos de implementación (blueprints)
+- Distribución & Logística: Portal B2B de pedidos e inventario conectado al ERP central (8 semanas).
+- Servicios Financieros & Legales: Asistente documental RAG y triaje inicial integrado con CRM (5 semanas).
+- Retail & Multi-sucursal: Capa de integración cloud orientada a eventos para ventas omnicanal (7 semanas).
+- Operaciones & Energía: App móvil offline-first de inspección técnica en campo (10 semanas).
+
+## Metodología (4 fases)
+1. Diagnóstico (Semana 1): Alcance claro y propuesta por fases.
+2. Arquitectura & UX (Semanas 2–3): Blueprint técnico y prototipo navegable.
+3. Construcción iterativa (Semanas 3–N): Sprints semanales con software funcional en staging.
+4. Despliegue y escala: Puesta en producción segura, monitoreo, capacitación y transferencia completa.
+
+## Preguntas frecuentes
+- **¿Cómo empezamos un proyecto con nyuk.hub?** Con una sesión estratégica de 30 minutos en https://cal.com/nyukhub/30min o por WhatsApp en https://wa.me/51934202560.
+- **¿El código fuente queda a nombre de mi empresa?** Sí, 100% del código, diseños en Figma, credenciales y documentación se transfieren al cliente.
+- **¿Se integran con ERPs, CRMs o sistemas legados?** Sí, mediante APIs y capas de integración conectadas con ERPs, CRMs, facturación electrónica, pagos y WhatsApp Business.
+- **¿Trabajan por proyecto cerrado o retainer mensual?** Ambas modalidades están disponibles según las necesidades del equipo.

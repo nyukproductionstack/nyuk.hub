@@ -12,6 +12,7 @@ import { Footer } from "@/components/Footer";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { LanguageProvider } from "@/lib/i18n";
+import { Analytics } from "@/components/Analytics";
 
 const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
@@ -87,7 +88,7 @@ export const metadata: Metadata = {
     apple: "/images/nyuk-hub-logo.png",
   },
   title: {
-    default: `${SITE.name} — Software a medida, automatización e IA para empresas`,
+    default: `${SITE.name} — Software, automatización e IA para empresas`,
     template: `%s | ${SITE.name}`,
   },
   description:
@@ -106,31 +107,40 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: SITE.locale,
+    alternateLocale: ["en_US"],
     url: SITE.url,
     siteName: SITE.name,
-    title: `${SITE.name} — Software a medida, automatización e IA para empresas`,
+    title: `${SITE.name} — Software, automatización e IA para empresas`,
     description:
       "Creamos software a medida, plataformas web, apps móviles y automatizaciones con IA para escalar tu negocio. Agenda una llamada de 30 minutos.",
-    images: [
-      {
-        url: "/images/editorial-hero.jpg",
-        width: 960,
-        height: 1280,
-        alt: "nyuk.hub — Software a medida, automatización e IA para empresas",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${SITE.name} — Software a medida, automatización e IA para empresas`,
+    title: `${SITE.name} — Software, automatización e IA para empresas`,
     description:
       "Creamos software a medida, plataformas web, apps móviles y automatizaciones con IA para escalar tu negocio.",
-    images: ["/images/editorial-hero.jpg"],
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
+  ...(SITE.gscVerification || SITE.bingVerification
+    ? {
+        verification: {
+          ...(SITE.gscVerification ? { google: SITE.gscVerification } : {}),
+          ...(SITE.bingVerification
+            ? { other: { "msvalidate.01": SITE.bingVerification } }
+            : {}),
+        },
+      }
+    : {}),
 };
 
 export default function RootLayout({
@@ -160,6 +170,7 @@ export default function RootLayout({
             <WhatsAppFloat />
           </MotionProvider>
         </LanguageProvider>
+        <Analytics />
       </body>
     </html>
   );
