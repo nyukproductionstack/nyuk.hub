@@ -562,31 +562,41 @@ export function MagicBento() {
 
       const spotlightRadius = 300;
       const margin = spotlightRadius * 0.5;
-      const near =
-        pointer.inside &&
-        bounds &&
-        pointer.x > bounds.left - margin &&
-        pointer.x < bounds.right + margin &&
-        pointer.y > bounds.top - margin &&
-        pointer.y < bounds.bottom + margin
+      const autoOrbit = motion && visible && entered && !pointer.inside && !!bounds;
+      const tSec = now / 1000;
+      const targetX = autoOrbit
+        ? bounds!.left + bounds!.width * (0.5 + 0.36 * Math.sin(tSec * 0.55))
+        : pointer.x;
+      const targetY = autoOrbit
+        ? bounds!.top + bounds!.height * (0.5 + 0.32 * Math.sin(tSec * 1.1 + 0.8))
+        : pointer.y;
+
+      const near = autoOrbit
+        ? 0.92
+        : pointer.inside &&
+            bounds &&
+            pointer.x > bounds.left - margin &&
+            pointer.x < bounds.right + margin &&
+            pointer.y > bounds.top - margin &&
+            pointer.y < bounds.bottom + margin
           ? 1
           : 0;
 
       if (!light.ready && near) {
-        light.x = pointer.x;
-        light.y = pointer.y;
+        light.x = targetX;
+        light.y = targetY;
         light.ready = true;
       }
 
-      let busy = false;
-      const follow = 1 - Math.exp(-dt / 0.05);
-      light.x += (pointer.x - light.x) * follow;
-      light.y += (pointer.y - light.y) * follow;
+      let busy = autoOrbit;
+      const follow = 1 - Math.exp(-dt / (autoOrbit ? 0.14 : 0.05));
+      light.x += (targetX - light.x) * follow;
+      light.y += (targetY - light.y) * follow;
       const fade = 1 - Math.exp(-dt / (near > light.near ? 0.12 : 0.4));
       light.near += (near - light.near) * fade;
       if (Math.abs(near - light.near) < 0.002) light.near = near;
       else busy = true;
-      if (Math.abs(pointer.x - light.x) + Math.abs(pointer.y - light.y) > 0.3) busy = true;
+      if (Math.abs(targetX - light.x) + Math.abs(targetY - light.y) > 0.3) busy = true;
 
       let waveRadius = 0;
       let waveAlpha = 0;
@@ -607,11 +617,11 @@ export function MagicBento() {
         const st = stateFor(i);
         const lx = light.x - rect.left;
         const ly = light.y - rect.top;
-        const px = pointer.x - rect.left;
-        const py = pointer.y - rect.top;
+        const px = (autoOrbit ? light.x : pointer.x) - rect.left;
+        const py = (autoOrbit ? light.y : pointer.y) - rect.top;
         const inside =
-          pointer.inside &&
           entered &&
+          (pointer.inside || autoOrbit) &&
           px >= 0 &&
           py >= 0 &&
           px <= rect.width &&
@@ -767,6 +777,22 @@ export function MagicBento() {
     });
     visObs.observe(root);
 
+    let cycleCursor = 0;
+    const autoReplayTimer = motion
+      ? window.setInterval(() => {
+          if (!visible || !entered || document.hidden) return;
+          const total = cardRefs.current.length;
+          if (!total) return;
+          const idx = cycleCursor % total;
+          cycleCursor += 1;
+          const card = cardRefs.current[idx];
+          if (card) {
+            replay(card, card.querySelector(".magic-bento__steps") ? FLOW_NAMES : REPLAY_NAMES);
+            lastFlow[idx] = performance.now();
+          }
+        }, 4200)
+      : 0;
+
     window.addEventListener("pointermove", onMove, { passive: true });
     window.addEventListener("pointerdown", onDown, { passive: true });
     window.addEventListener("pointerup", onUp, { passive: true });
@@ -780,6 +806,7 @@ export function MagicBento() {
       cancelAnimationFrame(raf);
       window.clearTimeout(settleTimer);
       window.clearTimeout(introTimer);
+      if (autoReplayTimer) window.clearInterval(autoReplayTimer);
       gate?.disconnect();
       visObs.disconnect();
       ro.disconnect();
